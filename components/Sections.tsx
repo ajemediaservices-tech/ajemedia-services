@@ -1,5 +1,6 @@
 import Icon from './Icon';
 import { RocketMark } from './Rocket';
+import Swipe from './Swipe';
 import {
   bundles, features, gallery, plans, promises, rates, steps, testimonials, waLink,
 } from '@/lib/data';
@@ -18,7 +19,7 @@ export function Features() {
   return (
     <section id="keunggulan" className="section">
       <SectionHead eyebrow="KENAPA AJEMEDIA" title="Dikerjakan rapi, hasilnya terukur" />
-      <div className="grid-4">
+      <div className="grid-4 features">
         {features.map((f) => (
           <div key={f.title} className="card feature">
             <div className="icon-box"><Icon name={f.icon} size={26} /></div>
@@ -44,7 +45,7 @@ export function RateCard() {
         title="Satu harga, sudah siap meluncur"
         lead="Semua paket termasuk tampilan mobile, tombol WhatsApp, setup GA4 + Search Console + Google Business, SEO dasar, dan revisi 2x."
       />
-      <div className="grid-5">
+      <Swipe className="grid-5" label="Rate card website, geser untuk melihat paket lain">
         {rates.map((r) => (
           <article key={r.name} className={`rate ${r.featured ? 'is-featured' : ''}`}>
             {r.featured && <span className="badge-top">Rekomendasi</span>}
@@ -62,7 +63,7 @@ export function RateCard() {
             </a>
           </article>
         ))}
-      </div>
+      </Swipe>
       <p className="note center">
         Juga tersedia: Website Lembaga (sekolah, yayasan) Rp2.990.000 · Website custom (booking, dll.) mulai Rp4.000.000 ·
         Domain atas nama klien ±Rp150–250 ribu/tahun
@@ -82,7 +83,7 @@ export function MonthlyPlans() {
         </div>
         <p className="monthly-lead">Website jadi pintu masuk. Supaya terus ditemukan dan tetap aman, pilih layanan lanjutan.</p>
       </div>
-      <div className="grid-4">
+      <Swipe className="grid-4 plans" label="Layanan bulanan, geser untuk melihat paket lain">
         {plans.map((p) => (
           <div key={p.name} className={`plan ${p.popular ? 'is-popular' : ''}`}>
             {p.popular && <span className="badge-corner">Paling Populer</span>}
@@ -104,7 +105,7 @@ export function MonthlyPlans() {
             </a>
           </div>
         ))}
-      </div>
+      </Swipe>
     </section>
   );
 }
@@ -142,7 +143,7 @@ export function Gallery() {
   return (
     <section id="galeri" className="section">
       <SectionHead eyebrow="GALERI KARYA" title="Yang sudah pernah kami kerjakan" />
-      <div className="grid-3">
+      <Swipe className="grid-3" label="Galeri karya, geser untuk melihat proyek lain">
         {gallery.map((g, i) => (
           <figure key={g.title} className="card gallery-item">
             <div className={`gallery-cover tint-${i % 6}`}>
@@ -162,7 +163,7 @@ export function Gallery() {
             </figcaption>
           </figure>
         ))}
-      </div>
+      </Swipe>
     </section>
   );
 }
@@ -171,7 +172,7 @@ export function Testimonials() {
   return (
     <section id="testimoni" className="section">
       <SectionHead eyebrow="TESTIMONI" title="Kata mereka yang sudah bekerja sama" />
-      <div className="grid-3">
+      <Swipe className="grid-3" label="Testimoni klien, geser untuk melihat lainnya">
         {testimonials.map((t, i) => (
           <blockquote key={i} className="card testimonial">
             <span className="quote-mark" aria-hidden="true">“</span>
@@ -185,7 +186,7 @@ export function Testimonials() {
             </footer>
           </blockquote>
         ))}
-      </div>
+      </Swipe>
     </section>
   );
 }
