@@ -4,6 +4,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ajemedia-services",
   "compatibility_date": "2025-11-01",
+  // Aktifkan alamat publik <nama>.<akun>.workers.dev
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": "./out",
     "not_found_handling": "404-page"
