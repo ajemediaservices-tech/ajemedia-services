@@ -1,0 +1,11 @@
+{
+  // Konfigurasi Cloudflare Workers: website ini statis (next export → folder out/),
+  // jadi cukup upload folder out/ sebagai static assets. Tidak perlu adapter Next.js.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ajemedia-services",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
