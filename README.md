@@ -1,8 +1,10 @@
-# ajemedia services — Landing Page
+# ajemedia services: Landing Page
 
 > Helped increase brand awareness and drive business revenue.
 
-Landing page jasa website, Local SEO, Google Ads, dan maintenance. Dibuat dengan **Next.js 14 (App Router) + TypeScript**, CSS murni (tanpa Tailwind), lalu diekspor sebagai **website statis**.
+Landing page jasa website, Local SEO, Google Ads, dan maintenance. Dibuat dengan **Next.js 14 (App Router) + TypeScript**, CSS murni (tanpa Tailwind), lalu diekspor sebagai **website statis**. Font di-host sendiri lewat `@fontsource`.
+
+Desain mengikuti aturan anti AI slop: tidak ada statistik/testimoni karangan, kontras teks lolos WCAG AA, alasan tiap keputusan visual ditulis di `app/globals.css`.
 
 ## Menjalankan di laptop
 
@@ -43,7 +45,7 @@ Semua ada di `lib/data.ts` dan `.env.local`:
 
 1. **Nomor WhatsApp**: `NEXT_PUBLIC_WA_NUMBER`. Semua tombol "Pilih", "Jadwalkan Zoom", dan "Chat WhatsApp" membuka WhatsApp dengan pesan otomatis sesuai pilihan klien. Kalau nomor masih kosong, tombol hanya scroll ke bagian kontak.
 2. **Paket Tugas Kuliah**: ganti `[HARGA]` dan `[WAKTU]` di `rates` dan `jenisJasa`.
-3. **Testimoni**: isi `testimonials` dengan kutipan asli klien (minta izin untuk menampilkan nama).
+3. **Testimoni**: isi `testimonials` dengan kutipan asli klien (minta izin untuk menampilkan nama). Selama masih kosong, section dan menu Testimoni otomatis disembunyikan, supaya tidak ada testimoni palsu yang tampil.
 4. **Galeri**: simpan screenshot di `public/gallery/`, lalu isi `image: '/gallery/nama-file.jpg'`. Isi juga `url` kalau proyeknya bisa dikunjungi.
 
 ## Deploy

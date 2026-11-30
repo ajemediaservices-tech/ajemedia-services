@@ -20,8 +20,8 @@ export default function Home() {
         <Testimonials />
         <Steps />
         <Contact />
-        <Footer />
       </main>
+      <Footer />
       <ScrollTop />
       <MobileBar />
     </>

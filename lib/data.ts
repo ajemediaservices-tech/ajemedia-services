@@ -9,15 +9,23 @@ export function waLink(message: string): string {
 }
 
 export type IconName =
-  | 'bolt' | 'user' | 'building' | 'store' | 'cap'
+  | 'page' | 'user' | 'building' | 'store' | 'cap'
   | 'shield' | 'pin' | 'chart' | 'target' | 'report' | 'video' | 'key';
+
+/* ---------- Testimoni ---------- */
+// Isi HANYA dengan kutipan asli dari klien (minta izin untuk menampilkan nama mereka).
+// Selama daftar ini kosong, section Testimoni dan menu "Testimoni" otomatis disembunyikan,
+// supaya tidak ada testimoni karangan yang tampil ke pengunjung.
+export const testimonials: { quote: string; name: string; project: string }[] = [
+  // { quote: 'Websitenya cepat jadi dan ...', name: 'Budi, pemilik Bengkel X', project: 'Company Profile' },
+];
 
 export const navLinks = [
   { href: '#beranda', label: 'Beranda' },
   { href: '#keunggulan', label: 'Layanan' },
   { href: '#rate-card', label: 'Rate Card' },
   { href: '#galeri', label: 'Portofolio' },
-  { href: '#testimoni', label: 'Testimoni' },
+  ...(testimonials.length ? [{ href: '#testimoni', label: 'Testimoni' }] : []),
   { href: '#kontak', label: 'Kontak' },
 ];
 
@@ -49,7 +57,7 @@ export const features: { icon: IconName; title: string; desc: string; chips?: st
 export const rates: {
   name: string; fit: string; price: string; time: string; icon: IconName; items: string[]; featured?: boolean;
 }[] = [
-  { name: 'Landing Page', fit: 'Promo, jasa lokal, iklan', price: 'Rp990rb', time: 'Selesai 1–3 hari', icon: 'bolt', items: ['1 halaman fokus jualan', 'CTA WhatsApp & form', 'Siap dipasang iklan'] },
+  { name: 'Landing Page', fit: 'Promo, jasa lokal, iklan', price: 'Rp990rb', time: 'Selesai 1–3 hari', icon: 'page', items: ['1 halaman fokus jualan', 'CTA WhatsApp & form', 'Siap dipasang iklan'] },
   { name: 'Portfolio', fit: 'Fotografer, MUA, freelancer', price: 'Rp1,49jt', time: 'Selesai 3–5 hari', icon: 'user', items: ['Galeri karya', 'Paket & testimoni', 'Personal branding'] },
   { name: 'Company Profile', fit: 'Klinik, bengkel, kontraktor', price: 'Rp1,99jt', time: 'Selesai 5–7 hari', icon: 'building', items: ['5 halaman lengkap', 'Layanan, galeri, kontak', 'Terhubung Google Maps'], featured: true },
   { name: 'Website UMKM', fit: 'Toko kue, fashion, oleh-oleh', price: 'Rp2,49jt', time: 'Selesai 7–10 hari', icon: 'store', items: ['Katalog hingga 30 produk', 'Order via WhatsApp', 'Mudah tambah produk'] },
@@ -58,10 +66,10 @@ export const rates: {
 
 /* ---------- Layanan bulanan ---------- */
 export const plans: {
-  name: string; desc: string; price: string; hook: string; icon: IconName; items: string[]; popular?: boolean;
+  name: string; desc: string; price: string; hook: string; icon: IconName; items: string[];
 }[] = [
   { name: 'Maintenance', desc: 'Website tetap aman & cepat', price: 'Rp150rb', hook: 'Cuma Rp5rb per hari', icon: 'shield', items: ['Hosting & backup rutin', 'Update keamanan', 'Edit kecil 2x/bulan', 'Cek website down'] },
-  { name: 'Local SEO Starter', desc: 'Muncul di Google Maps', price: 'Rp750rb', hook: 'Kontrak min. 3 bulan', icon: 'pin', items: ['Kelola Google Business', '4 posting/bulan', 'Strategi ulasan', 'Laporan untuk owner'], popular: true },
+  { name: 'Local SEO Starter', desc: 'Muncul di Google Maps', price: 'Rp750rb', hook: 'Kontrak min. 3 bulan', icon: 'pin', items: ['Kelola Google Business', '4 posting/bulan', 'Strategi ulasan', 'Laporan untuk owner'] },
   { name: 'Local SEO Plus', desc: 'Maps + website naik', price: 'Rp1,5jt', hook: 'Kontrak min. 3 bulan', icon: 'chart', items: ['Semua di Starter', 'Perbaikan SEO website', 'Riset kata kunci', '2 artikel/bulan'] },
   { name: 'SEM / Google Ads', desc: 'Hasil cepat dari iklan', price: 'Rp750rb', hook: 'Budget iklan < Rp5jt', icon: 'target', items: ['Setup kampanye', 'Pelacakan konversi GA4', 'Optimasi rutin', 'Di atas Rp5jt: 15% budget'] },
 ];
@@ -83,14 +91,6 @@ export const gallery: { title: string; tag: string; desc: string; image?: string
   { title: 'Marketer ICONNET', tag: 'WEBSITE REKRUTMEN', desc: 'Pendaftaran marketer dan cek coverage.' },
   { title: 'Remira', tag: 'WEB APP · PWA', desc: 'Pengingat & catatan untuk mahasiswa kedokteran.' },
   { title: 'Branding @iconnet.jatengdiy', tag: 'KONTEN & META ADS', desc: 'Branding Instagram dan pengelolaan iklan.' },
-];
-
-/* ---------- Testimoni ---------- */
-// Isi dengan kutipan ASLI dari klien (minta izin dulu untuk menampilkan nama mereka).
-export const testimonials = [
-  { quote: '[Kutipan asli dari klien 1]', name: '[Nama klien]', project: '[Proyek / usaha klien 1]' },
-  { quote: '[Kutipan asli dari klien 2]', name: '[Nama klien]', project: '[Proyek / usaha klien 2]' },
-  { quote: '[Kutipan asli dari klien 3]', name: '[Nama klien]', project: '[Proyek / usaha klien 3]' },
 ];
 
 /* ---------- Cara kerja ---------- */

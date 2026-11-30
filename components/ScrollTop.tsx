@@ -20,7 +20,7 @@ export default function ScrollTop() {
       className={`scroll-top ${show ? 'is-visible' : ''}`}
       aria-label="Kembali ke atas"
       tabIndex={show ? 0 : -1}
-      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}
     >
       <RocketMark size={30} />
     </button>

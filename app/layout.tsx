@@ -1,4 +1,13 @@
 import type { Metadata, Viewport } from 'next';
+// Font di-host sendiri (tanpa request ke Google saat halaman dibuka):
+// Plus Jakarta Sans dirancang untuk identitas kota Jakarta, cocok untuk brand jasa lokal Indonesia.
+// Caveat dipakai hanya untuk satu baris tulisan tangan di hero, mengikuti referensi desain.
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/500.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/700.css';
+import '@fontsource/plus-jakarta-sans/800.css';
+import '@fontsource/caveat/600.css';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -13,19 +22,11 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: '#1E6FE0' };
+export const viewport: Viewport = { themeColor: '#0B4FB8' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap"
-        />
-      </head>
       <body>{children}</body>
     </html>
   );

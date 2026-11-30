@@ -26,15 +26,15 @@ export default function ConsultForm() {
     : `Halo ajemedia, saya belum punya website dan butuh: ${jenis === 'Lainnya' ? custom || 'jasa lainnya' : jenis}. Bisa jadwalkan Zoom?`;
 
   return (
-    <section id="mulai" className="consult card-lg">
-      <h2 className="consult-title">Mulai konsultasi, ceritakan kebutuhanmu</h2>
+    <section id="mulai" className="consult" aria-labelledby="mulai-title">
+      <h2 id="mulai-title" className="consult-title">Mulai konsultasi, ceritakan kebutuhanmu</h2>
 
       <div className="consult-grid">
         <fieldset className="consult-col-small">
           <legend className="field-label">1. Sudah punya website?</legend>
-          <div className="segmented" role="radiogroup" aria-label="Sudah punya website?">
+          <div className="segmented">
             {[{ label: 'Belum', v: false }, { label: 'Sudah', v: true }].map((o) => (
-              <button key={o.label} type="button" role="radio" aria-checked={hasWeb === o.v}
+              <button key={o.label} type="button" aria-pressed={hasWeb === o.v}
                 className={hasWeb === o.v ? 'is-on' : ''} onClick={() => setHasWeb(o.v)}>
                 {o.label}
               </button>

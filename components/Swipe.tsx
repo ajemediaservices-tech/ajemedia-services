@@ -22,7 +22,7 @@ export default function Swipe({ className, label, children }: { className: strin
   const goTo = (i: number) => {
     const el = ref.current;
     const child = el?.children[i] as HTMLElement | undefined;
-    if (el && child) el.scrollTo({ left: child.offsetLeft - el.offsetLeft - parseFloat(getComputedStyle(el).paddingLeft), behavior: 'smooth' });
+    if (el && child) el.scrollTo({ left: child.offsetLeft - el.offsetLeft - parseFloat(getComputedStyle(el).paddingLeft), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
 
   return (
