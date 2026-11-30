@@ -1,5 +1,6 @@
 import Hero from '@/components/Hero';
 import ConsultForm from '@/components/ConsultForm';
+import ScrollTop from '@/components/ScrollTop';
 import {
   Bundles, Contact, Features, Footer, Gallery, MonthlyPlans, RateCard, Steps, Testimonials,
 } from '@/components/Sections';
@@ -20,6 +21,7 @@ export default function Home() {
         <Contact />
         <Footer />
       </main>
+      <ScrollTop />
     </>
   );
 }

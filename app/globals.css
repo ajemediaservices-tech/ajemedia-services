@@ -28,7 +28,7 @@ a:hover { color: #08397f; }
 h1, h2, h3, p { margin: 0; }
 img { max-width: 100%; display: block; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-section[id] { scroll-margin-top: 24px; }
+section[id], #beranda { scroll-margin-top: 96px; }
 
 .container { max-width: 1280px; margin: 0 auto; padding-inline: 32px; }
 .main { padding-bottom: 64px; }
@@ -55,7 +55,7 @@ section[id] { scroll-margin-top: 24px; }
 
 /* ===== Hero ===== */
 .hero {
-  position: relative; overflow: hidden; padding-bottom: 160px;
+  position: relative; overflow: hidden; padding-top: 90px; padding-bottom: 160px;
   background: linear-gradient(180deg, #1e6fe0 0%, #4a97f0 55%, #bfdcfb 100%);
 }
 .hero-clouds {
@@ -67,7 +67,21 @@ section[id] { scroll-margin-top: 24px; }
 }
 .mountains { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 200px; }
 
-.nav { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 22px; }
+/* Navbar menempel di atas saat scroll */
+.nav-wrap {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  transition: background-color .25s ease, box-shadow .25s ease;
+}
+.nav-wrap.is-scrolled {
+  background: rgba(30, 111, 224, .94);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(11, 42, 91, .18);
+}
+.nav {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding-block: 22px; transition: padding .25s ease;
+}
+.nav-wrap.is-scrolled .nav { padding-block: 12px; }
 .brand { display: flex; align-items: center; gap: 10px; color: #fff; }
 .brand:hover { color: #fff; }
 .brand-mark {
@@ -303,13 +317,30 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .contact-box p { font-size: 15px; line-height: 1.6; }
 .contact-box .btn-white { margin-top: 18px; }
 
+/* ===== Tombol kembali ke atas ===== */
+.scroll-top {
+  position: fixed; right: 24px; bottom: 24px; z-index: 40;
+  width: 56px; height: 56px; border-radius: 50%; border: 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(160deg, var(--blue-700), var(--blue-600));
+  box-shadow: 0 10px 24px rgba(11, 42, 91, .3);
+  opacity: 0; visibility: hidden; transform: translateY(16px);
+  transition: opacity .25s ease, transform .25s ease, visibility .25s;
+}
+.scroll-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+.scroll-top:hover { transform: translateY(-4px); box-shadow: 0 16px 30px rgba(11, 42, 91, .35); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .scroll-top, .nav-wrap, .nav { transition: none; }
+}
+
 .site-footer { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
 
 /* ===== Responsif ===== */
 @media (max-width: 900px) {
   .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
   .nav-menu {
-    display: none; position: absolute; top: 84px; left: 16px; right: 16px; z-index: 10;
+    display: none; position: absolute; top: calc(100% + 4px); left: 16px; right: 16px; z-index: 10;
     flex-direction: column; align-items: stretch; gap: 12px; padding: 18px; border-radius: 16px;
     background: var(--blue-700); box-shadow: 0 20px 40px rgba(11, 42, 91, .3);
   }
@@ -320,7 +351,8 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 }
 @media (max-width: 600px) {
   .container { padding-inline: 18px; }
-  .hero { padding-bottom: 130px; }
+  .hero { padding-top: 80px; padding-bottom: 130px; }
+  .scroll-top { right: 16px; bottom: 16px; width: 50px; height: 50px; }
   .hero-script { font-size: 30px; }
   .card-lg, .consult, .monthly, .contact { padding: 22px 18px; }
   .consult-footer .btn-primary { width: 100%; }
