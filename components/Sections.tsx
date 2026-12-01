@@ -55,6 +55,7 @@ export function RateCard() {
             <h3>{r.name}</h3>
             <p className="rate-fit">{r.fit}</p>
             <p className="rate-price"><span className="rate-from">mulai</span>{r.price}</p>
+            <p className="rate-excl">belum termasuk hosting &amp; domain</p>
             <p className="rate-time">{r.time}</p>
             <ul className="checklist">
               {r.items.map((it) => <li key={it}>{it}</li>)}
@@ -65,9 +66,15 @@ export function RateCard() {
           </article>
         ))}
       </Swipe>
+      <div className="rate-notice" role="note">
+        <span className="rate-notice-icon" aria-hidden="true">i</span>
+        <p>
+          <strong>Harga belum termasuk hosting dan pembelian domain.</strong> Domain didaftarkan atas nama kamu
+          (sekitar Rp150–250 ribu/tahun, tergantung ekstensi). Hosting bisa diambil lewat paket Maintenance.
+        </p>
+      </div>
       <p className="note">
         Juga tersedia: Website Lembaga (sekolah, yayasan) Rp2.990.000, website custom (booking, dll.) mulai Rp4.000.000.
-        Domain atas nama klien, sekitar Rp150–250 ribu/tahun.
       </p>
     </section>
   );

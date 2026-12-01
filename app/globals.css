@@ -9,7 +9,7 @@
    ===================================================================== */
 
 /* Warna: 3 biru inti (navy untuk teks, biru brand, biru langit) + 1 aksen amber.
-   Amber dipakai HANYA untuk: badge rekomendasi, focus ring, api roket. */
+   Amber dipakai HANYA untuk: badge rekomendasi, focus ring, api roket, dan keterangan biaya di luar harga. */
 :root {
   --navy: #0b2a5b;      /* teks utama & section penutup */
   --brand: #0b4fb8;     /* biru brand: tombol, harga, band layanan bulanan */
@@ -180,6 +180,12 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .rate-fit { margin-top: 4px; font-size: 13px; color: var(--muted); }
 .rate-price { margin-top: 18px; font-size: 32px; font-weight: 800; line-height: 1.05; color: var(--brand); }
 .rate-from { display: block; font-size: 13px; font-weight: 600; color: var(--muted); }
+.rate-excl { margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.rate.is-featured .rate-excl { color: #c9dcf7; }
+/* Keterangan biaya di luar harga: ditampilkan jelas, bukan huruf kecil tersembunyi */
+.rate-notice { display: flex; gap: 12px; align-items: flex-start; margin-top: 20px; padding: 14px 18px; border-radius: 12px; background: #fff; border: 1.5px solid var(--accent); font-size: 14px; line-height: 1.55; color: var(--navy); }
+.rate-notice p { margin: 0; }
+.rate-notice-icon { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--navy); font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; font-style: italic; }
 .rate-time { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .checklist { list-style: none; margin: 18px 0 22px; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
 .checklist li { position: relative; padding-left: 22px; }
