@@ -1,10 +1,11 @@
 ---
-title: "Cara Agar Bisnis Muncul di Google Maps dan Pencarian Google"
-description: "Panduan langkah demi langkah membuat dan mengoptimalkan Google Business Profile supaya usahamu muncul di Google Maps dan pencarian sekitar."
+title: Cara Agar Bisnis Muncul di Google Maps dan Pencarian Google
+description: Panduan langkah demi langkah membuat dan mengoptimalkan Google Business Profile supaya usahamu muncul di Google Maps dan pencarian sekitar.
 date: 2026-12-01
+draft: false
 ---
 
-Saat orang mencari "bengkel terdekat" atau "salon di [nama kota]", hasil yang paling atas sering berupa peta dengan daftar usaha. Daftar itu berasal dari **Google Business Profile** (dulu bernama Google Bisnisku). Kabar baiknya, membuatnya gratis.
+Saat orang mencari "bengkel terdekat" atau "salon di Semarang", hasil yang paling atas sering berupa peta dengan daftar usaha. Daftar itu berasal dari **Google Business Profile** (dulu bernama Google Bisnisku). Kabar baiknya, membuatnya gratis.
 
 ## 1. Buat profil bisnis
 
