@@ -84,13 +84,14 @@ export const bundles = [
 
 /* ---------- Galeri ---------- */
 // Taruh screenshot di folder public/gallery/ lalu isi `image`, contoh: '/gallery/wfc-hunters.jpg'
-export const galleryCategories = ['Website', 'Aplikasi', 'Konten & Iklan'] as const;
+export const galleryCategories = ['Website', 'Aplikasi', 'SEO', 'Konten & Iklan'] as const;
 export type GalleryCategory = (typeof galleryCategories)[number];
 
 export const gallery: { title: string; tag: string; category: GalleryCategory; desc: string; image?: string; url?: string; mono?: string }[] = [
   { title: 'WFC Hunters', category: 'Aplikasi', tag: 'WEB APP · PWA', desc: 'Kurasi kafe ramah kerja di kota-kota Pulau Jawa.', image: '/gallery/wfc-hunters.webp' },
   { title: 'tumbasmalih.com', category: 'Website', tag: 'TOKO ONLINE', desc: 'Etalase produk dengan checkout sendiri.', image: '/gallery/tumbasmalih.webp' },
   { title: 'Landing Page Iconnet', category: 'Website', tag: 'LANDING PAGE', desc: 'Halaman promo pemasangan internet.', image: '/gallery/iconnet-landing-page.webp' },
+  { title: 'SEO WFC Hunters', category: 'SEO', tag: 'SEO · GOOGLE SEARCH CONSOLE', desc: '24.167 tayangan dan 135 klik dari Google dalam 36 hari, posisi rata-rata 7,6. Tayangan mingguan naik dari 2.679 ke 6.576.', image: '/gallery/wfchunters-seo.webp', url: '/gallery/wfchunters-seo-studi-kasus.jpg' },
   { title: 'Branding @iconnet.jatengdiy', category: 'Konten & Iklan', tag: 'KONTEN & META ADS', desc: 'Konten reels & feed Instagram Iconnet Jateng-DIY (13,5rb pengikut) dan pengelolaan iklan.', image: '/gallery/branding-iconnet-jatengdiy.webp' },
   // Proyek Ryan (sumber: ryanafri22.github.io/Portofolio). Tambahkan `image` setelah screenshot masuk ke public/gallery/.
   { title: 'Lumajang Tulen', category: 'Website', tag: 'MARKETPLACE UMKM', desc: 'Marketplace lokal Lumajang untuk jual beli produk UMKM secara online. Laravel.' },
