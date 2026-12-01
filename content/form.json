@@ -1,0 +1,48 @@
+{
+  "jenisJasa": [
+    {
+      "id": "UMKM",
+      "label": "UMKM",
+      "rec": "Website UMKM, mulai Rp2.490.000"
+    },
+    {
+      "id": "Company Profile",
+      "label": "Company Profile",
+      "rec": "Company Profile, mulai Rp1.990.000"
+    },
+    {
+      "id": "Landing Page",
+      "label": "Landing Page",
+      "rec": "Landing Page, mulai Rp990.000"
+    },
+    {
+      "id": "Portfolio",
+      "label": "Portfolio",
+      "rec": "Portfolio, mulai Rp1.490.000"
+    },
+    {
+      "id": "Tugas Kuliah",
+      "label": "Tugas Kuliah",
+      "rec": "Website Tugas Kuliah, mulai [HARGA]"
+    },
+    {
+      "id": "Lainnya",
+      "label": "Lainnya (ketik sendiri)",
+      "rec": ""
+    }
+  ],
+  "bantuanJasa": [
+    {
+      "id": "Local SEO",
+      "rec": "Local SEO mulai Rp750rb/bln"
+    },
+    {
+      "id": "SEM / Google Ads",
+      "rec": "Google Ads Rp750rb/bln"
+    },
+    {
+      "id": "Maintenance",
+      "rec": "Maintenance Rp150rb/bln"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "steps": [
+    {
+      "title": "Zoom konsultasi gratis",
+      "desc": "Ceritakan kebutuhanmu, kami cek website & profil Google-mu."
+    },
+    {
+      "title": "Pilih paket & DP 50%",
+      "desc": "Sepakati paket, harga, dan ruang lingkup kerja."
+    },
+    {
+      "title": "Website dibuat",
+      "desc": "Landing page selesai 1–3 hari, revisi 2x."
+    },
+    {
+      "title": "Meluncur & laporan",
+      "desc": "Website live siap SEO, laporan untuk owner tiap bulan."
+    }
+  ],
+  "promises": [
+    {
+      "value": "1–3 hari",
+      "label": "landing page jadi"
+    },
+    {
+      "value": "2x",
+      "label": "revisi termasuk"
+    },
+    {
+      "value": "100%",
+      "label": "akun milik klien"
+    },
+    {
+      "value": "Gratis",
+      "label": "Zoom konsultasi"
+    }
+  ]
+}

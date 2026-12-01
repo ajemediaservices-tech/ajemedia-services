@@ -1,0 +1,30 @@
+{
+  "items": [
+    {
+      "icon": "chart",
+      "title": "Teknologi yang terukur",
+      "desc": "Setiap hasil bisa dilacak, bukan kira-kira.",
+      "chips": [
+        "GA4",
+        "Search Console",
+        "Meta Ads",
+        "Google Ads"
+      ]
+    },
+    {
+      "icon": "report",
+      "title": "Laporan untuk owner",
+      "desc": "Tiap bulan: berapa kali tampil, diklik, minta rute, dan telepon. Bahasa sehari-hari, tanpa istilah ribet."
+    },
+    {
+      "icon": "video",
+      "title": "Zoom meeting dulu",
+      "desc": "Konsultasi gratis sebelum deal. Untuk area Semarang, bisa juga ketemu langsung."
+    },
+    {
+      "icon": "key",
+      "title": "Full akses untuk client",
+      "desc": "Domain, website, dan semua akun Google atas nama Anda. Kami hanya diberi akses."
+    }
+  ]
+}

@@ -37,7 +37,7 @@ export default function Gallery() {
             <div className="gallery-cover">
               {g.image
                 ? <img src={g.image} alt={`Tampilan ${g.title}`} width={640} height={400} loading="lazy" />
-                : <div className="gallery-fallback" aria-hidden="true">{g.mono ?? g.title.split(' ').slice(0, 2).map((w) => w[0]).join('').toUpperCase()}</div>}
+                : <div className="gallery-fallback" aria-hidden="true">{g.mono || g.title.split(' ').slice(0, 2).map((w) => w[0]).join('').toUpperCase()}</div>}
             </div>
             <figcaption>
               <span className="gallery-tag">{g.tag}</span>

@@ -1,6 +1,27 @@
-// Semua konten website ada di file ini. Ubah teks/harga di sini, komponen otomatis ikut.
+// Isi website ada di folder content/*.json dan bisa diedit lewat /admin (Sveltia CMS).
+// File ini hanya membaca JSON tersebut dan memberi tipe, supaya komponen tetap aman dipakai.
 
-export const WA_NUMBER = process.env.NEXT_PUBLIC_WA_NUMBER ?? '';
+import settingsJson from '@/content/settings.json';
+import galleryJson from '@/content/gallery.json';
+import pricingJson from '@/content/pricing.json';
+import formJson from '@/content/form.json';
+import featuresJson from '@/content/features.json';
+import stepsJson from '@/content/steps.json';
+import testimonialsJson from '@/content/testimonials.json';
+
+export type IconName =
+  | 'page' | 'user' | 'building' | 'store' | 'cap'
+  | 'shield' | 'pin' | 'chart' | 'target' | 'report' | 'video' | 'key';
+
+export const settings: {
+  waNumber: string; rateExcl: string; rateNoticeTitle: string; rateNoticeBody: string; rateExtraNote: string;
+} = settingsJson;
+
+// Nomor dari admin dipakai lebih dulu; variabel build NEXT_PUBLIC_WA_NUMBER sebagai cadangan.
+// Format disamakan ke 62xxxx supaya admin boleh menulis 0812..., +62 812..., atau 62812...
+const rawWa = settings.waNumber || process.env.NEXT_PUBLIC_WA_NUMBER || '';
+const digits = rawWa.replace(/\D/g, '');
+export const WA_NUMBER = digits.startsWith('0') ? `62${digits.slice(1)}` : digits;
 
 /** Link WhatsApp dengan pesan otomatis. Kalau nomor belum diisi, arahkan ke bagian kontak. */
 export function waLink(message: string): string {
@@ -8,17 +29,9 @@ export function waLink(message: string): string {
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
-export type IconName =
-  | 'page' | 'user' | 'building' | 'store' | 'cap'
-  | 'shield' | 'pin' | 'chart' | 'target' | 'report' | 'video' | 'key';
-
 /* ---------- Testimoni ---------- */
-// Isi HANYA dengan kutipan asli dari klien (minta izin untuk menampilkan nama mereka).
-// Selama daftar ini kosong, section Testimoni dan menu "Testimoni" otomatis disembunyikan,
-// supaya tidak ada testimoni karangan yang tampil ke pengunjung.
-export const testimonials: { quote: string; name: string; project: string }[] = [
-  // { quote: 'Websitenya cepat jadi dan ...', name: 'Budi, pemilik Bengkel X', project: 'Company Profile' },
-];
+// Isi HANYA dengan kutipan asli dari klien. Selama kosong, section dan menu Testimoni disembunyikan.
+export const testimonials: { quote: string; name: string; project: string }[] = testimonialsJson.items;
 
 export const navLinks = [
   { href: '#beranda', label: 'Beranda' },
@@ -30,88 +43,29 @@ export const navLinks = [
 ];
 
 /* ---------- Form konsultasi ---------- */
-export const jenisJasa = [
-  { id: 'UMKM', label: 'UMKM', rec: 'Website UMKM, mulai Rp2.490.000' },
-  { id: 'Company Profile', label: 'Company Profile', rec: 'Company Profile, mulai Rp1.990.000' },
-  { id: 'Landing Page', label: 'Landing Page', rec: 'Landing Page, mulai Rp990.000' },
-  { id: 'Portfolio', label: 'Portfolio', rec: 'Portfolio, mulai Rp1.490.000' },
-  { id: 'Tugas Kuliah', label: 'Tugas Kuliah', rec: 'Website Tugas Kuliah, mulai [HARGA]' },
-  { id: 'Lainnya', label: 'Lainnya (ketik sendiri)', rec: '' },
-];
-
-export const bantuanJasa = [
-  { id: 'Local SEO', rec: 'Local SEO mulai Rp750rb/bln' },
-  { id: 'SEM / Google Ads', rec: 'Google Ads Rp750rb/bln' },
-  { id: 'Maintenance', rec: 'Maintenance Rp150rb/bln' },
-];
+export const jenisJasa: { id: string; label: string; rec: string }[] = formJson.jenisJasa;
+export const bantuanJasa: { id: string; rec: string }[] = formJson.bantuanJasa;
 
 /* ---------- Keunggulan ---------- */
-export const features: { icon: IconName; title: string; desc: string; chips?: string[] }[] = [
-  { icon: 'chart', title: 'Teknologi yang terukur', desc: 'Setiap hasil bisa dilacak, bukan kira-kira.', chips: ['GA4', 'Search Console', 'Meta Ads', 'Google Ads'] },
-  { icon: 'report', title: 'Laporan untuk owner', desc: 'Tiap bulan: berapa kali tampil, diklik, minta rute, dan telepon. Bahasa sehari-hari, tanpa istilah ribet.' },
-  { icon: 'video', title: 'Zoom meeting dulu', desc: 'Konsultasi gratis sebelum deal. Untuk area Semarang, bisa juga ketemu langsung.' },
-  { icon: 'key', title: 'Full akses untuk client', desc: 'Domain, website, dan semua akun Google atas nama Anda. Kami hanya diberi akses.' },
-];
+export const features = featuresJson.items as { icon: IconName; title: string; desc: string; chips?: string[] }[];
 
-/* ---------- Rate card website ---------- */
-export const rates: {
+/* ---------- Rate card, layanan bulanan, bundling ---------- */
+export const rates = pricingJson.rates as {
   name: string; fit: string; price: string; time: string; icon: IconName; items: string[]; featured?: boolean;
-}[] = [
-  { name: 'Landing Page', fit: 'Promo, jasa lokal, iklan', price: 'Rp990rb', time: 'Selesai 1–3 hari', icon: 'page', items: ['1 halaman fokus jualan', 'CTA WhatsApp & form', 'Siap dipasang iklan'] },
-  { name: 'Portfolio', fit: 'Fotografer, MUA, freelancer', price: 'Rp1,49jt', time: 'Selesai 3–5 hari', icon: 'user', items: ['Galeri karya', 'Paket & testimoni', 'Personal branding'] },
-  { name: 'Company Profile', fit: 'Klinik, bengkel, kontraktor', price: 'Rp1,99jt', time: 'Selesai 5–7 hari', icon: 'building', items: ['5 halaman lengkap', 'Layanan, galeri, kontak', 'Terhubung Google Maps'], featured: true },
-  { name: 'Website UMKM', fit: 'Toko kue, fashion, oleh-oleh', price: 'Rp2,49jt', time: 'Selesai 7–10 hari', icon: 'store', items: ['Katalog hingga 30 produk', 'Order via WhatsApp', 'Mudah tambah produk'] },
-  { name: 'Tugas Kuliah', fit: 'Mahasiswa, tugas akhir', price: '[HARGA]', time: 'Waktu: [WAKTU]', icon: 'cap', items: ['Sesuai brief dosen', 'Source code diserahkan', 'Penjelasan alur kode'] },
-];
-
-/* ---------- Layanan bulanan ---------- */
-export const plans: {
+}[];
+export const plans = pricingJson.plans as {
   name: string; desc: string; price: string; hook: string; icon: IconName; items: string[];
-}[] = [
-  { name: 'Maintenance', desc: 'Website tetap aman & cepat', price: 'Rp150rb', hook: 'Cuma Rp5rb per hari', icon: 'shield', items: ['Hosting & backup rutin', 'Update keamanan', 'Edit kecil 2x/bulan', 'Cek website down'] },
-  { name: 'Local SEO Starter', desc: 'Muncul di Google Maps', price: 'Rp750rb', hook: 'Kontrak min. 3 bulan', icon: 'pin', items: ['Kelola Google Business', '4 posting/bulan', 'Strategi ulasan', 'Laporan untuk owner'] },
-  { name: 'Local SEO Plus', desc: 'Maps + website naik', price: 'Rp1,5jt', hook: 'Kontrak min. 3 bulan', icon: 'chart', items: ['Semua di Starter', 'Perbaikan SEO website', 'Riset kata kunci', '2 artikel/bulan'] },
-  { name: 'SEM / Google Ads', desc: 'Hasil cepat dari iklan', price: 'Rp750rb', hook: 'Budget iklan < Rp5jt', icon: 'target', items: ['Setup kampanye', 'Pelacakan konversi GA4', 'Optimasi rutin', 'Di atas Rp5jt: 15% budget'] },
-];
-
-/* ---------- Bundling ---------- */
-export const bundles = [
-  { name: 'Mulai Online', desc: 'Landing Page + 3 bulan Local SEO Starter', price: 'Rp2.700.000', normal: 'Rp3.240.000', save: 'Rp540rb' },
-  { name: 'Bisnis Lokal', desc: 'Company Profile + 3 bulan Local SEO Starter', price: 'Rp3.500.000', normal: 'Rp4.240.000', save: 'Rp740rb' },
-  { name: 'Iklan Cepat', desc: 'Landing Page + 1 bulan Google Ads', price: 'Rp1.500.000', normal: 'Rp1.740.000', save: 'Rp240rb' },
-  { name: 'Tenang Setahun', desc: 'Maintenance 12 bulan, bayar di muka', price: 'Rp1.500.000', normal: 'Rp1.800.000', save: '2 bulan gratis' },
-];
+}[];
+export const bundles: { name: string; desc: string; price: string; normal: string; save: string }[] = pricingJson.bundles;
 
 /* ---------- Galeri ---------- */
-// Taruh screenshot di folder public/gallery/ lalu isi `image`, contoh: '/gallery/wfc-hunters.jpg'
+// Urutan tombol filter. Pilihan kategori di admin (public/admin/config.yml) harus sama dengan daftar ini.
 export const galleryCategories = ['Website', 'Aplikasi', 'SEO', 'Konten & Iklan'] as const;
 export type GalleryCategory = (typeof galleryCategories)[number];
-
-export const gallery: { title: string; tag: string; category: GalleryCategory; desc: string; image?: string; url?: string; mono?: string }[] = [
-  { title: 'WFC Hunters', category: 'Aplikasi', tag: 'WEB APP · PWA', desc: 'Kurasi kafe ramah kerja di kota-kota Pulau Jawa.', image: '/gallery/wfc-hunters.webp' },
-  { title: 'tumbasmalih.com', category: 'Website', tag: 'TOKO ONLINE', desc: 'Etalase produk dengan checkout sendiri.', image: '/gallery/tumbasmalih.webp' },
-  { title: 'Landing Page Iconnet', category: 'Website', tag: 'LANDING PAGE', desc: 'Halaman promo pemasangan internet.', image: '/gallery/iconnet-landing-page.webp' },
-  { title: 'SEO WFC Hunters', category: 'SEO', tag: 'SEO · GOOGLE SEARCH CONSOLE', desc: '24.167 tayangan dan 135 klik dari Google dalam 36 hari, posisi rata-rata 7,6. Tayangan mingguan naik dari 2.679 ke 6.576.', image: '/gallery/wfchunters-seo.webp', url: '/gallery/wfchunters-seo-studi-kasus.jpg' },
-  { title: 'Branding @iconnet.jatengdiy', category: 'Konten & Iklan', tag: 'KONTEN & META ADS', desc: 'Konten reels & feed Instagram Iconnet Jateng-DIY (13,5rb pengikut) dan pengelolaan iklan.', image: '/gallery/branding-iconnet-jatengdiy.webp' },
-  { title: 'Portfolio Ajee', category: 'Website', tag: 'WEBSITE PORTFOLIO', desc: 'Website personal branding untuk digital marketer dan content creator, bergaya buku catatan yang playful.', image: '/gallery/portfolio-ajee.webp', url: 'https://ajewebsiteportfolio.netlify.app' },
-  // Proyek Ryan (sumber: ryanafri22.github.io/Portofolio). Tambahkan `image` setelah screenshot masuk ke public/gallery/.
-  { title: 'Lumajang Tulen', category: 'Website', tag: 'MARKETPLACE UMKM', desc: 'Marketplace lokal Lumajang untuk jual beli produk UMKM secara online. Laravel.' },
-  { title: 'Aplikasi Toko Roti', category: 'Aplikasi', tag: 'WEB APP · KASIR & STOK', desc: 'Transaksi penjualan, stok produk, dan data pelanggan untuk usaha bakery. Laravel & MySQL.' },
-  { title: 'InsurancePro', category: 'Aplikasi', mono: 'IP', tag: 'WEB APP · MULTI USER', desc: 'Kelola polis, saldo, dan klaim asuransi dengan login sesuai peran. Laravel & MySQL.' },
-  { title: 'Smart Farming App', category: 'Aplikasi', tag: 'APLIKASI MOBILE · IOT', desc: 'Pantau sensor, jadwal pakan, kondisi kandang, dan air dari HP. Firebase & IoT.' },
-];
+export const gallery = galleryJson.items as {
+  title: string; tag: string; category: GalleryCategory; desc: string; image?: string; url?: string; mono?: string;
+}[];
 
 /* ---------- Cara kerja ---------- */
-export const steps = [
-  { title: 'Zoom konsultasi gratis', desc: 'Ceritakan kebutuhanmu, kami cek website & profil Google-mu.' },
-  { title: 'Pilih paket & DP 50%', desc: 'Sepakati paket, harga, dan ruang lingkup kerja.' },
-  { title: 'Website dibuat', desc: 'Landing page selesai 1–3 hari, revisi 2x.' },
-  { title: 'Meluncur & laporan', desc: 'Website live siap SEO, laporan untuk owner tiap bulan.' },
-];
-
-export const promises = [
-  { value: '1–3 hari', label: 'landing page jadi' },
-  { value: '2x', label: 'revisi termasuk' },
-  { value: '100%', label: 'akun milik klien' },
-  { value: 'Gratis', label: 'Zoom konsultasi' },
-];
+export const steps: { title: string; desc: string }[] = stepsJson.steps;
+export const promises: { value: string; label: string }[] = stepsJson.promises;

@@ -35,18 +35,33 @@ components/
   Sections.tsx     keunggulan, rate card, bulanan, bundling, galeri, testimoni, cara kerja, kontak
   Rocket.tsx       logo roket, maskot hero, gunung low-poly
   Icon.tsx         ikon garis
+content/           SEMUA teks, harga, galeri, testimoni (JSON, diedit lewat /admin)
 lib/
-  data.ts          SEMUA teks, harga, galeri, testimoni (edit di sini)
+  data.ts          membaca content/*.json dan memberi tipe
+public/admin/      halaman admin (Sveltia CMS) + config.yml
 ```
+
+## Halaman admin (edit tanpa coding)
+
+Buka `https://ajemediaservices.com/admin`, pilih **Sign In Using Access Token**, lalu tempel token GitHub.
+
+Membuat token (sekali saja): GitHub, Settings, Developer settings, Personal access tokens, **Fine-grained tokens**, Generate new token.
+Repository access: **Only select repositories**, pilih `ajemedia-services`. Permissions: **Contents: Read and write**. Simpan tokennya di tempat aman.
+
+Setiap klik Simpan di admin = 1 commit ke `main`, lalu Cloudflare build ulang (1 sampai 3 menit).
+Yang bisa diedit: galeri (termasuk upload screenshot), rate card, layanan bulanan, bundling, nomor WhatsApp, catatan harga, testimoni, form konsultasi, keunggulan, cara kerja.
+Desain dan tata letak tetap diubah lewat kode.
+
+Kalau menambah kategori galeri baru, ubah di dua tempat: `galleryCategories` di `lib/data.ts` dan `options` kategori di `public/admin/config.yml`.
 
 ## Yang perlu diisi sebelum online
 
-Semua ada di `lib/data.ts` dan `.env.local`:
+Semua bisa diisi lewat `/admin` (atau langsung di `content/*.json`):
 
-1. **Nomor WhatsApp**: `NEXT_PUBLIC_WA_NUMBER`. Semua tombol "Pilih", "Jadwalkan Zoom", dan "Chat WhatsApp" membuka WhatsApp dengan pesan otomatis sesuai pilihan klien. Kalau nomor masih kosong, tombol hanya scroll ke bagian kontak.
-2. **Paket Tugas Kuliah**: ganti `[HARGA]` dan `[WAKTU]` di `rates` dan `jenisJasa`.
-3. **Testimoni**: isi `testimonials` dengan kutipan asli klien (minta izin untuk menampilkan nama). Selama masih kosong, section dan menu Testimoni otomatis disembunyikan, supaya tidak ada testimoni palsu yang tampil.
-4. **Galeri**: simpan screenshot di `public/gallery/`, lalu isi `image: '/gallery/nama-file.jpg'`. Isi juga `url` kalau proyeknya bisa dikunjungi.
+1. **Nomor WhatsApp**: Pengaturan di admin (cadangan: variabel build `NEXT_PUBLIC_WA_NUMBER`). Semua tombol "Pilih", "Jadwalkan Zoom", dan "Chat WhatsApp" membuka WhatsApp dengan pesan otomatis sesuai pilihan klien. Kalau nomor masih kosong, tombol hanya scroll ke bagian kontak.
+2. **Paket Tugas Kuliah**: ganti `[HARGA]` dan `[WAKTU]` di Rate Card dan Form Konsultasi.
+3. **Testimoni**: isi menu Testimoni dengan kutipan asli klien (minta izin untuk menampilkan nama). Selama masih kosong, section dan menu Testimoni otomatis disembunyikan, supaya tidak ada testimoni palsu yang tampil.
+4. **Galeri**: tambah proyek dan upload screenshot lewat menu Galeri. Isi Link kalau proyeknya bisa dikunjungi.
 
 ## Deploy
 

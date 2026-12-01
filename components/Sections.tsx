@@ -1,7 +1,7 @@
 import Icon from './Icon';
 import Swipe from './Swipe';
 import {
-  bundles, features, plans, promises, rates, steps, testimonials, waLink,
+  bundles, features, plans, settings, promises, rates, steps, testimonials, waLink,
 } from '@/lib/data';
 
 /* Judul section rata kiri dengan keterangan di kanan: memberi ritme berbeda dari hero yang besar. */
@@ -26,11 +26,11 @@ export function Features() {
             <div>
               <h3>{f.title}</h3>
               <p>{f.desc}</p>
-              {f.chips && (
+              {f.chips?.length ? (
                 <ul className="tag-row" aria-label="Tools yang dipakai">
                   {f.chips.map((c) => <li key={c} className="tag">{c}</li>)}
                 </ul>
-              )}
+              ) : null}
             </div>
           </li>
         ))}
@@ -55,7 +55,7 @@ export function RateCard() {
             <h3>{r.name}</h3>
             <p className="rate-fit">{r.fit}</p>
             <p className="rate-price"><span className="rate-from">mulai</span>{r.price}</p>
-            <p className="rate-excl">belum termasuk hosting &amp; domain</p>
+            {settings.rateExcl && <p className="rate-excl">{settings.rateExcl}</p>}
             <p className="rate-time">{r.time}</p>
             <ul className="checklist">
               {r.items.map((it) => <li key={it}>{it}</li>)}
@@ -66,16 +66,15 @@ export function RateCard() {
           </article>
         ))}
       </Swipe>
-      <div className="rate-notice" role="note">
-        <span className="rate-notice-icon" aria-hidden="true">i</span>
-        <p>
-          <strong>Harga belum termasuk hosting dan pembelian domain.</strong> Domain didaftarkan atas nama kamu
-          (sekitar Rp150–250 ribu/tahun, tergantung ekstensi). Hosting bisa diambil lewat paket Maintenance.
-        </p>
-      </div>
-      <p className="note">
-        Juga tersedia: Website Lembaga (sekolah, yayasan) Rp2.990.000, website custom (booking, dll.) mulai Rp4.000.000.
-      </p>
+      {(settings.rateNoticeTitle || settings.rateNoticeBody) && (
+        <div className="rate-notice" role="note">
+          <span className="rate-notice-icon" aria-hidden="true">i</span>
+          <p>
+            {settings.rateNoticeTitle && <strong>{settings.rateNoticeTitle}</strong>} {settings.rateNoticeBody}
+          </p>
+        </div>
+      )}
+      {settings.rateExtraNote && <p className="note">{settings.rateExtraNote}</p>}
     </section>
   );
 }

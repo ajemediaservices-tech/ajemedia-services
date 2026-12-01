@@ -1,0 +1,183 @@
+# Admin ajemedia services (Sveltia CMS)
+# Buka https://ajemediaservices.com/admin, pilih "Sign in with Token", tempel token GitHub.
+# Setiap Simpan = 1 commit ke branch main, lalu Cloudflare build ulang (1 sampai 3 menit).
+
+backend:
+  name: github
+  repo: ajayworkstudio/ajemedia-services
+  branch: main
+  commit_messages:
+    update: "Admin: ubah {{slug}}"
+    uploadMedia: "Admin: upload {{path}}"
+    deleteMedia: "Admin: hapus {{path}}"
+
+site_url: https://ajemediaservices.com
+display_url: https://ajemediaservices.com
+
+# Gambar yang diupload masuk ke public/gallery dan dipakai dengan alamat /gallery/nama-file
+media_folder: public/gallery
+public_folder: /gallery
+
+collections:
+  - name: konten
+    label: Konten Website
+    editor:
+      preview: false
+    files:
+      # ---------------- Galeri ----------------
+      - name: galeri
+        label: Galeri / Portofolio
+        file: content/gallery.json
+        fields:
+          - name: items
+            label: Proyek
+            label_singular: Proyek
+            widget: list
+            summary: "{{fields.title}} · {{fields.category}}"
+            hint: Urutan di sini = urutan tampil di website. Geser untuk mengubah urutan.
+            fields:
+              - { name: title, label: Judul, widget: string }
+              - name: category
+                label: Kategori (filter)
+                widget: select
+                options: [Website, Aplikasi, SEO, Konten & Iklan]
+              - { name: tag, label: Label kecil di atas judul, widget: string, hint: "Contoh: LANDING PAGE, WEB APP · PWA" }
+              - { name: desc, label: Deskripsi singkat, widget: text }
+              - { name: image, label: Screenshot, widget: image, required: false, hint: "Rasio 16:10 paling pas (misal 1280×800). Format webp atau jpg, di bawah 1 MB." }
+              - { name: url, label: Link (opsional), widget: string, required: false, hint: "Diisi kalau judul bisa diklik, misal https://contoh.com" }
+              - { name: mono, label: Inisial cover (opsional), widget: string, required: false, hint: "Dipakai kalau belum ada screenshot. Kosongkan untuk otomatis dari judul." }
+
+      # ---------------- Harga ----------------
+      - name: harga
+        label: Rate Card, Bulanan & Bundling
+        file: content/pricing.json
+        fields:
+          - name: rates
+            label: Rate card website
+            label_singular: Paket website
+            widget: list
+            summary: "{{fields.name}} · {{fields.price}}"
+            fields:
+              - { name: name, label: Nama paket, widget: string }
+              - { name: fit, label: Cocok untuk, widget: string }
+              - { name: price, label: Harga (mulai), widget: string, hint: "Contoh: Rp990rb atau Rp1,49jt" }
+              - { name: time, label: Lama pengerjaan, widget: string }
+              - &icon
+                name: icon
+                label: Ikon
+                widget: select
+                options: [page, user, building, store, cap, shield, pin, chart, target, report, video, key]
+              - { name: items, label: Isi paket, widget: list, field: { name: item, label: Poin, widget: string } }
+              - { name: featured, label: Tandai "Rekomendasi kami", widget: boolean, default: false, required: false }
+          - name: plans
+            label: Layanan bulanan
+            label_singular: Layanan
+            widget: list
+            summary: "{{fields.name}} · {{fields.price}}"
+            fields:
+              - { name: name, label: Nama layanan, widget: string }
+              - { name: desc, label: Deskripsi singkat, widget: string }
+              - { name: price, label: Harga per bulan, widget: string }
+              - { name: hook, label: Catatan kecil, widget: string, hint: "Contoh: Kontrak min. 3 bulan" }
+              - *icon
+              - { name: items, label: Isi layanan, widget: list, field: { name: item, label: Poin, widget: string } }
+          - name: bundles
+            label: Bundling
+            label_singular: Bundling
+            widget: list
+            summary: "{{fields.name}} · {{fields.price}}"
+            fields:
+              - { name: name, label: Nama bundling, widget: string }
+              - { name: desc, label: Isi bundling, widget: string }
+              - { name: price, label: Harga bundling, widget: string }
+              - { name: normal, label: Harga normal (dicoret), widget: string }
+              - { name: save, label: Hemat, widget: string }
+
+      # ---------------- Pengaturan ----------------
+      - name: pengaturan
+        label: Pengaturan & Catatan Harga
+        file: content/settings.json
+        fields:
+          - { name: waNumber, label: Nomor WhatsApp, widget: string, required: false, hint: "Boleh ditulis 0812..., +62 812..., atau 62812.... Semua tombol WhatsApp memakai nomor ini." }
+          - { name: rateExcl, label: Catatan kecil di tiap kartu harga, widget: string, required: false }
+          - { name: rateNoticeTitle, label: Judul kotak catatan harga, widget: string, required: false }
+          - { name: rateNoticeBody, label: Isi kotak catatan harga, widget: text, required: false }
+          - { name: rateExtraNote, label: Catatan "Juga tersedia", widget: text, required: false }
+
+      # ---------------- Testimoni ----------------
+      - name: testimoni
+        label: Testimoni
+        file: content/testimonials.json
+        fields:
+          - name: items
+            label: Testimoni
+            label_singular: Testimoni
+            widget: list
+            required: false
+            summary: "{{fields.name}}"
+            hint: Isi HANYA testimoni asli dari klien, dengan izin mereka. Selama kosong, bagian Testimoni disembunyikan otomatis.
+            fields:
+              - { name: quote, label: Kutipan, widget: text }
+              - { name: name, label: Nama & usaha, widget: string, hint: "Contoh: Budi, pemilik Bengkel X" }
+              - { name: project, label: Proyek, widget: string }
+
+      # ---------------- Form konsultasi ----------------
+      - name: form
+        label: Form Konsultasi
+        file: content/form.json
+        fields:
+          - name: jenisJasa
+            label: Pilihan jenis website (belum punya website)
+            label_singular: Pilihan
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { name: id, label: ID (dikirim ke WhatsApp), widget: string }
+              - { name: label, label: Teks tombol, widget: string }
+              - { name: rec, label: Rekomendasi harga, widget: string, required: false }
+          - name: bantuanJasa
+            label: Pilihan bantuan (sudah punya website)
+            label_singular: Pilihan
+            widget: list
+            summary: "{{fields.id}}"
+            fields:
+              - { name: id, label: Nama layanan, widget: string }
+              - { name: rec, label: Rekomendasi harga, widget: string }
+
+      # ---------------- Keunggulan ----------------
+      - name: keunggulan
+        label: Keunggulan
+        file: content/features.json
+        fields:
+          - name: items
+            label: Keunggulan
+            label_singular: Keunggulan
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - *icon
+              - { name: title, label: Judul, widget: string }
+              - { name: desc, label: Deskripsi, widget: text }
+              - { name: chips, label: Label kecil (opsional), widget: list, required: false, field: { name: chip, label: Label, widget: string } }
+
+      # ---------------- Cara kerja ----------------
+      - name: langkah
+        label: Cara Kerja & Janji Layanan
+        file: content/steps.json
+        fields:
+          - name: steps
+            label: Langkah kerja
+            label_singular: Langkah
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Judul, widget: string }
+              - { name: desc, label: Deskripsi, widget: text }
+          - name: promises
+            label: Janji layanan (di bagian kontak)
+            label_singular: Janji
+            widget: list
+            summary: "{{fields.value}} {{fields.label}}"
+            fields:
+              - { name: value, label: Nilai, widget: string, hint: "Contoh: 1–3 hari" }
+              - { name: label, label: Keterangan, widget: string }
