@@ -369,3 +369,13 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Filter galeri: pakai ulang .chip dari form konsultasi supaya satu bahasa visual. Angka kecil = jumlah proyek, membantu pengunjung tahu isinya sebelum klik. */
+.gallery-filter { margin: 0 0 20px; }
+.chip-count { margin-left: 6px; font-size: 12px; font-weight: 700; opacity: .75; }
+@media (max-width: 640px) {
+  /* Di HP chip digeser menyamping, bukan turun ke baris kedua, agar galeri tetap dekat di bawahnya */
+  .gallery-filter { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -18px; padding-right: 18px; }
+  .gallery-filter::-webkit-scrollbar { display: none; }
+  .gallery-filter .chip { flex: none; }
+}

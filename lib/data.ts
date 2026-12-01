@@ -84,16 +84,19 @@ export const bundles = [
 
 /* ---------- Galeri ---------- */
 // Taruh screenshot di folder public/gallery/ lalu isi `image`, contoh: '/gallery/wfc-hunters.jpg'
-export const gallery: { title: string; tag: string; desc: string; image?: string; url?: string; mono?: string }[] = [
-  { title: 'WFC Hunters', tag: 'WEB APP · PWA', desc: 'Kurasi kafe ramah kerja di kota-kota Pulau Jawa.', image: '/gallery/wfc-hunters.webp' },
-  { title: 'tumbasmalih.com', tag: 'TOKO ONLINE', desc: 'Etalase produk dengan checkout sendiri.', image: '/gallery/tumbasmalih.webp' },
-  { title: 'Landing Page Iconnet', tag: 'LANDING PAGE', desc: 'Halaman promo pemasangan internet.', image: '/gallery/iconnet-landing-page.webp' },
-  { title: 'Branding @iconnet.jatengdiy', tag: 'KONTEN & META ADS', desc: 'Konten reels & feed Instagram Iconnet Jateng-DIY (13,5rb pengikut) dan pengelolaan iklan.', image: '/gallery/branding-iconnet-jatengdiy.webp' },
+export const galleryCategories = ['Website', 'Aplikasi', 'Konten & Iklan'] as const;
+export type GalleryCategory = (typeof galleryCategories)[number];
+
+export const gallery: { title: string; tag: string; category: GalleryCategory; desc: string; image?: string; url?: string; mono?: string }[] = [
+  { title: 'WFC Hunters', category: 'Aplikasi', tag: 'WEB APP · PWA', desc: 'Kurasi kafe ramah kerja di kota-kota Pulau Jawa.', image: '/gallery/wfc-hunters.webp' },
+  { title: 'tumbasmalih.com', category: 'Website', tag: 'TOKO ONLINE', desc: 'Etalase produk dengan checkout sendiri.', image: '/gallery/tumbasmalih.webp' },
+  { title: 'Landing Page Iconnet', category: 'Website', tag: 'LANDING PAGE', desc: 'Halaman promo pemasangan internet.', image: '/gallery/iconnet-landing-page.webp' },
+  { title: 'Branding @iconnet.jatengdiy', category: 'Konten & Iklan', tag: 'KONTEN & META ADS', desc: 'Konten reels & feed Instagram Iconnet Jateng-DIY (13,5rb pengikut) dan pengelolaan iklan.', image: '/gallery/branding-iconnet-jatengdiy.webp' },
   // Proyek Ryan (sumber: ryanafri22.github.io/Portofolio). Tambahkan `image` setelah screenshot masuk ke public/gallery/.
-  { title: 'Lumajang Tulen', tag: 'MARKETPLACE UMKM', desc: 'Marketplace lokal Lumajang untuk jual beli produk UMKM secara online. Laravel.' },
-  { title: 'Aplikasi Toko Roti', tag: 'WEB APP · KASIR & STOK', desc: 'Transaksi penjualan, stok produk, dan data pelanggan untuk usaha bakery. Laravel & MySQL.' },
-  { title: 'InsurancePro', mono: 'IP', tag: 'WEB APP · MULTI USER', desc: 'Kelola polis, saldo, dan klaim asuransi dengan login sesuai peran. Laravel & MySQL.' },
-  { title: 'Smart Farming App', tag: 'APLIKASI MOBILE · IOT', desc: 'Pantau sensor, jadwal pakan, kondisi kandang, dan air dari HP. Firebase & IoT.' },
+  { title: 'Lumajang Tulen', category: 'Website', tag: 'MARKETPLACE UMKM', desc: 'Marketplace lokal Lumajang untuk jual beli produk UMKM secara online. Laravel.' },
+  { title: 'Aplikasi Toko Roti', category: 'Aplikasi', tag: 'WEB APP · KASIR & STOK', desc: 'Transaksi penjualan, stok produk, dan data pelanggan untuk usaha bakery. Laravel & MySQL.' },
+  { title: 'InsurancePro', category: 'Aplikasi', mono: 'IP', tag: 'WEB APP · MULTI USER', desc: 'Kelola polis, saldo, dan klaim asuransi dengan login sesuai peran. Laravel & MySQL.' },
+  { title: 'Smart Farming App', category: 'Aplikasi', tag: 'APLIKASI MOBILE · IOT', desc: 'Pantau sensor, jadwal pakan, kondisi kandang, dan air dari HP. Firebase & IoT.' },
 ];
 
 /* ---------- Cara kerja ---------- */

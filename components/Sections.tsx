@@ -1,7 +1,7 @@
 import Icon from './Icon';
 import Swipe from './Swipe';
 import {
-  bundles, features, gallery, plans, promises, rates, steps, testimonials, waLink,
+  bundles, features, plans, promises, rates, steps, testimonials, waLink,
 } from '@/lib/data';
 
 /* Judul section rata kiri dengan keterangan di kanan: memberi ritme berbeda dari hero yang besar. */
@@ -139,31 +139,7 @@ export function Bundles() {
   );
 }
 
-export function Gallery() {
-  return (
-    <section id="galeri" className="section" aria-labelledby="galeri-title">
-      <SectionHead id="galeri-title" title="Yang sudah pernah dikerjakan" />
-      <Swipe className="gallery-grid" label="Galeri karya, geser untuk melihat proyek lain">
-        {gallery.map((g) => (
-          <figure key={g.title} className="gallery-item">
-            <div className="gallery-cover">
-              {g.image
-                ? <img src={g.image} alt={`Tampilan ${g.title}`} width={640} height={400} loading="lazy" />
-                : <div className="gallery-fallback" aria-hidden="true">{g.mono ?? g.title.split(' ').slice(0, 2).map((w) => w[0]).join('').toUpperCase()}</div>}
-            </div>
-            <figcaption>
-              <span className="gallery-tag">{g.tag}</span>
-              <p className="gallery-title">
-                {g.url ? <a href={g.url} target="_blank" rel="noopener noreferrer">{g.title}</a> : g.title}
-              </p>
-              <p className="muted small">{g.desc}</p>
-            </figcaption>
-          </figure>
-        ))}
-      </Swipe>
-    </section>
-  );
-}
+export { default as Gallery } from './Gallery';
 
 /* Hanya tampil kalau sudah ada testimoni asli di lib/data.ts. */
 export function Testimonials() {
