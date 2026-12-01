@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Favicon ajemedia: roket logo di kotak brand. Roket diperbesar supaya tetap terbaca di 16px. -->
+  <rect width="64" height="64" rx="14" fill="#0B4FB8"/>
+  <g transform="translate(32 32) scale(0.2) translate(-260 -185)">
+    <path d="M234 250Q260 350 286 250Z" fill="#FFB547"/>
+    <polygon points="210,190 165,280 212,250" fill="#FFFFFF"/>
+    <polygon points="310,190 355,280 308,250" fill="#C4DDFA"/>
+    <path d="M260 40C300 80 315 150 310 240H210C205 150 220 80 260 40Z" fill="#FFFFFF"/>
+    <path d="M260 40C300 80 315 150 310 240H260Z" fill="#DCEBFF"/>
+    <circle cx="260" cy="140" r="26" fill="#1A65D6" stroke="#FFFFFF" stroke-width="10"/>
+  </g>
+</svg>
