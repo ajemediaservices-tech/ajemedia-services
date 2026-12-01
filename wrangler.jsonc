@@ -4,11 +4,16 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ajemedia-services",
   "compatibility_date": "2025-11-01",
+  // worker.js: alihkan www dan http ke https://ajemediaservices.com (301), sisanya file statis
+  "main": "worker.js",
   // Aktifkan alamat publik <nama>.<akun>.workers.dev
   "workers_dev": true,
   "preview_urls": true,
   "assets": {
     "directory": "./out",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Worker dijalankan dulu supaya pengalihan www/http berlaku juga untuk file yang ada
+    "run_worker_first": true
   }
 }

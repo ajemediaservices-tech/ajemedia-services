@@ -14,7 +14,7 @@ import { GA_ID, GSC_CODE, SITE_URL } from '@/lib/data';
 import { structuredData } from '@/lib/seo';
 
 const description =
-  'Jasa pembuatan website, SEO, dan Google Ads untuk UMKM, perusahaan, dan mahasiswa di seluruh Indonesia. Website siap SEO sejak awal, konsultasi Zoom gratis, laporan bulanan untuk owner.';
+  'Jasa pembuatan website, SEO, dan Google Ads untuk UMKM dan perusahaan di seluruh Indonesia. Siap SEO sejak awal, konsultasi Zoom gratis.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

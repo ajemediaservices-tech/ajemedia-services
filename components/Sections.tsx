@@ -44,7 +44,7 @@ export function RateCard() {
     <section id="rate-card" className="section" aria-labelledby="rate-title">
       <SectionHead
         id="rate-title"
-        title="Rate card website"
+        title="Harga jasa pembuatan website"
         lead="Semua paket sudah termasuk tampilan mobile, tombol WhatsApp, setup GA4, Search Console, Google Business, SEO dasar, dan revisi 2x."
       />
       <Swipe className="grid-5" label="Rate card website, geser untuk melihat paket lain">
