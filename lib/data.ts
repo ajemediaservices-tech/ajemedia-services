@@ -15,7 +15,17 @@ export type IconName =
 
 export const settings: {
   waNumber: string; rateExcl: string; rateNoticeTitle: string; rateNoticeBody: string; rateExtraNote: string;
+  gaId?: string; gscVerification?: string;
 } = settingsJson;
+
+export const SITE_URL = 'https://ajemediaservices.com';
+
+// GA4 hanya dipasang kalau format ID-nya benar (G-XXXXXXX), supaya salah ketik di admin tidak memuat script rusak.
+export const GA_ID = /^G-[A-Z0-9]{4,}$/i.test((settings.gaId || '').trim()) ? settings.gaId!.trim().toUpperCase() : '';
+
+// Admin boleh menempel seluruh tag <meta name="google-site-verification" content="..."> atau kodenya saja.
+const gsc = (settings.gscVerification || '').trim();
+export const GSC_CODE = (gsc.match(/content=["']([^"']+)["']/)?.[1] ?? gsc).trim();
 
 // Nomor dari admin dipakai lebih dulu; variabel build NEXT_PUBLIC_WA_NUMBER sebagai cadangan.
 // Format disamakan ke 62xxxx supaya admin boleh menulis 0812..., +62 812..., atau 62812...

@@ -114,7 +114,7 @@ button { cursor: pointer; }
 .hero-copy { flex: 1 1 520px; min-width: 0; color: #fff; }
 /* Judul besar kapital meniru referensi "TRAVEL": ini fokus utama layar pertama */
 .hero-title { font-size: clamp(56px, 8vw, 104px); font-weight: 800; line-height: .95; letter-spacing: -2px; }
-.hero-sub { margin-top: 6px; font-size: clamp(26px, 3.4vw, 42px); font-weight: 700; letter-spacing: 1px; }
+.hero-sub { display: block; margin-top: 6px; line-height: 1.1; font-size: clamp(26px, 3.4vw, 42px); font-weight: 700; letter-spacing: 1px; }
 .hero-script { margin-top: 14px; font-family: Caveat, cursive; font-size: 40px; font-weight: 600; }
 .hero-lead { margin-top: 16px; max-width: 520px; font-size: 18px; line-height: 1.6; color: #fff; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }

@@ -99,6 +99,8 @@ collections:
         file: content/settings.json
         fields:
           - { name: waNumber, label: Nomor WhatsApp, widget: string, required: false, hint: "Boleh ditulis 0812..., +62 812..., atau 62812.... Semua tombol WhatsApp memakai nomor ini." }
+          - { name: gaId, label: Google Analytics 4 (Measurement ID), widget: string, required: false, hint: "Format G-XXXXXXXXXX. Ada di GA4: Admin, Data streams, pilih stream web." }
+          - { name: gscVerification, label: Verifikasi Google Search Console, widget: string, required: false, hint: "Tempel tag meta HTML dari GSC (metode HTML tag) atau kodenya saja. Tidak perlu kalau sudah verifikasi lewat DNS." }
           - { name: rateExcl, label: Catatan kecil di tiap kartu harga, widget: string, required: false }
           - { name: rateNoticeTitle, label: Judul kotak catatan harga, widget: string, required: false }
           - { name: rateNoticeBody, label: Isi kotak catatan harga, widget: text, required: false }

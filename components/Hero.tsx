@@ -8,12 +8,14 @@ export default function Hero() {
       <Navbar />
       <div id="beranda" className="hero-body container">
         <div className="hero-copy">
-          <h1 className="hero-title">AJEMEDIA</h1>
-          <p className="hero-sub">SERVICES</p>
+          {/* H1 memuat nama brand lengkap; tampilannya tetap dua baris seperti desain */}
+          <h1 className="hero-title">
+            AJEMEDIA <span className="hero-sub">SERVICES</span>
+          </h1>
           <p className="hero-script">Luncurkan bisnismu lebih tinggi.</p>
           <p className="hero-lead">
-            Helped increase brand awareness and drive business revenue. Jasa website, SEO lokal,
-            dan iklan digital untuk UMKM, perusahaan, dan mahasiswa.
+            Jasa pembuatan website, SEO lokal, dan Google Ads dari Semarang untuk UMKM, perusahaan,
+            dan mahasiswa. Helped increase brand awareness and drive business revenue.
           </p>
           <div className="hero-actions">
             <a href="#rate-card" className="btn-white">

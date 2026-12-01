@@ -208,7 +208,7 @@ export function Contact() {
 export function Footer() {
   return (
     <footer className="site-footer container">
-      <p>© {new Date().getFullYear()} ajemedia services, Semarang, Jawa Tengah</p>
+      <p>© {new Date().getFullYear()} ajemedia services · Jasa website &amp; SEO di Semarang, Jawa Tengah. Melayani klien dari seluruh Indonesia secara online.</p>
       <p>Harga dapat berubah. Budget iklan dibayar langsung ke Google/Meta.</p>
     </footer>
   );
