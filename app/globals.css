@@ -229,7 +229,8 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .gallery-item { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .gallery-cover { aspect-ratio: 16 / 10; background: var(--sky-100); display: flex; align-items: center; justify-content: center; }
 .gallery-cover img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.gallery-empty { margin: 16px; width: calc(100% - 32px); height: calc(100% - 32px); border: 2px dashed #a9c3e6; border-radius: 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; color: var(--muted); padding: 8px; }
+/* Monogram untuk proyek yang belum punya screenshot: jujur (bukan gambar palsu), tetap sewarna brand. Amber #ffb547 di #0b4fb8 = 4,6:1, teks besar. */
+.gallery-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, var(--brand) 0%, var(--navy) 100%); color: var(--accent); font-size: 72px; font-weight: 800; letter-spacing: 2px; }
 .gallery-item figcaption { padding: 16px 18px 18px; }
 .gallery-tag { font-size: 12px; font-weight: 700; color: var(--brand); }
 .gallery-title { margin-top: 2px; font-size: 16px; font-weight: 700; }
