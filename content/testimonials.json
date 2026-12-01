@@ -1,3 +1,19 @@
 {
-  "items": []
+  "items": [
+    {
+      "quote": "Website lebih profesional dan mudah diakses. Proses pengerjaannya cukup komunikatif dan hasil websitenya sesuai dengan kebutuhan bisnis kami. Sekarang informasi usaha bisa ditampilkan lebih rapi dan mudah ditemukan secara online",
+      "name": "Aazza, Potong Rambut GenZ",
+      "project": "Web Development"
+    },
+    {
+      "quote": "Sebelumnya kami belum terlalu memahami bagaimana mengoptimalkan bisnis melalui Google. Dengan bantuan AjeMediaServices, kami mulai memiliki arah yang lebih jelas untuk mengembangkan kehadiran bisnis secara digital.",
+      "name": "Meila, Salon Cantik Surakarta",
+      "project": "SEO Optimization"
+    },
+    {
+      "quote": "Kami terbantu dalam mengelola media sosial, mulai dari perencanaan konten hingga kebutuhan promosi. Komunikasinya baik dan pengerjaannya cukup terstruktur.",
+      "name": "Binsik Pasuruan Bersatu",
+      "project": "Social Media & Ads"
+    }
+  ]
 }
