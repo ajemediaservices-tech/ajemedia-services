@@ -106,6 +106,18 @@ collections:
           - { name: rateNoticeBody, label: Isi kotak catatan harga, widget: text, required: false }
           - { name: rateExtraNote, label: Catatan "Juga tersedia", widget: text, required: false }
 
+      # ---------------- Invoice ----------------
+      - name: invoice
+        label: Pengaturan Invoice
+        file: content/invoice.json
+        fields:
+          - { name: bankName, label: Nama bank, widget: string }
+          - { name: accountNumber, label: Nomor rekening, widget: string }
+          - { name: accountName, label: Atas nama, widget: string }
+          - { name: paymentNote, label: Catatan pembayaran, widget: text }
+          - { name: terms, label: Ketentuan di invoice, widget: text }
+          - { name: prefix, label: Awalan nomor invoice, widget: string, hint: "Contoh: INV menghasilkan INV-20261201-01" }
+
       # ---------------- Testimoni ----------------
       - name: testimoni
         label: Testimoni
@@ -164,16 +176,18 @@ collections:
 
       # ---------------- Cara kerja ----------------
       - name: langkah
-        label: Cara Kerja & Janji Layanan
+        label: Route Map & Janji Layanan
         file: content/steps.json
         fields:
           - name: steps
-            label: Langkah kerja
-            label_singular: Langkah
+            label: Route map pelayanan
+            label_singular: Titik
             widget: list
             summary: "{{fields.title}}"
+            hint: Urutan di sini = urutan titik di route map. Paling enak 4 sampai 6 titik.
             fields:
               - { name: title, label: Judul, widget: string }
+              - { name: badge, label: Label kecil (opsional), widget: string, required: false, hint: "Contoh: Gratis, Revisi 2x" }
               - { name: desc, label: Deskripsi, widget: text }
           - name: promises
             label: Janji layanan (di bagian kontak)
@@ -183,3 +197,36 @@ collections:
             fields:
               - { name: value, label: Nilai, widget: string, hint: "Contoh: 1–3 hari" }
               - { name: label, label: Keterangan, widget: string }
+
+  # ---------------- Artikel ----------------
+  # Tiap artikel = 1 file markdown di content/articles. Nama file jadi alamat: /artikel/nama-file/
+  - name: artikel
+    label: Artikel
+    label_singular: Artikel
+    folder: content/articles
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} · {{date}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Judul, widget: string }
+      - { name: description, label: Ringkasan (muncul di Google), widget: text, hint: "1 sampai 2 kalimat, sekitar 120 sampai 155 karakter." }
+      - { name: date, label: Tanggal terbit, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+      - { name: draft, label: Simpan sebagai draft (belum tampil), widget: boolean, default: false, required: false }
+      - { name: body, label: Isi artikel, widget: markdown }
+
+  # ---------------- Halaman ----------------
+  - name: halaman
+    label: Halaman
+    files:
+      - name: ketentuan
+        label: Ketentuan & Hak Cipta
+        file: content/pages/ketentuan.md
+        format: frontmatter
+        fields:
+          - { name: title, label: Judul, widget: string }
+          - { name: description, label: Ringkasan, widget: text }
+          - { name: updated, label: Berlaku sejak, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+          - { name: body, label: Isi, widget: markdown }

@@ -1,8 +1,15 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/data';
+import { getArticles } from '@/lib/content';
 
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: `${SITE_URL}/`, lastModified: new Date(), changeFrequency: 'weekly', priority: 1 }];
+  const articles = getArticles();
+  return [
+    { url: `${SITE_URL}/`, lastModified: new Date(), changeFrequency: 'weekly', priority: 1 },
+    { url: `${SITE_URL}/artikel/`, changeFrequency: 'weekly', priority: 0.7 },
+    ...articles.map((a) => ({ url: `${SITE_URL}/artikel/${a.slug}/`, lastModified: a.date ? new Date(a.date) : undefined, changeFrequency: 'monthly' as const, priority: 0.6 })),
+    { url: `${SITE_URL}/ketentuan/`, changeFrequency: 'yearly', priority: 0.3 },
+  ];
 }

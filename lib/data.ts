@@ -77,5 +77,5 @@ export const gallery = galleryJson.items as {
 }[];
 
 /* ---------- Cara kerja ---------- */
-export const steps: { title: string; desc: string }[] = stepsJson.steps;
+export const steps: { title: string; desc: string; badge?: string }[] = stepsJson.steps;
 export const promises: { value: string; label: string }[] = stepsJson.promises;

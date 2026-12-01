@@ -1,20 +1,34 @@
 {
   "steps": [
     {
-      "title": "Zoom konsultasi gratis",
-      "desc": "Ceritakan kebutuhanmu, kami cek website & profil Google-mu."
+      "title": "Konsultasi gratis",
+      "badge": "Gratis",
+      "desc": "Ceritakan bisnis dan kebutuhanmu lewat Zoom atau WhatsApp. Kami cek juga website dan profil Google-mu."
     },
     {
-      "title": "Pilih paket & DP 50%",
-      "desc": "Sepakati paket, harga, dan ruang lingkup kerja."
+      "title": "Penawaran & DP 50%",
+      "badge": "Invoice online",
+      "desc": "Paket, harga, ruang lingkup, dan jadwal disepakati tertulis. Invoice dikirim sebagai link."
     },
     {
-      "title": "Website dibuat",
-      "desc": "Landing page selesai 1–3 hari, revisi 2x."
+      "title": "Brief & bahan",
+      "badge": "Domain atas namamu",
+      "desc": "Kirim logo, foto, dan teks. Domain didaftarkan atas nama kamu sejak awal."
     },
     {
-      "title": "Meluncur & laporan",
-      "desc": "Website live siap SEO, laporan untuk owner tiap bulan."
+      "title": "Desain & pengembangan",
+      "badge": "Revisi 2x",
+      "desc": "Website dibangun sesuai paket. Landing page 1 sampai 3 hari, company profile 5 sampai 7 hari."
+    },
+    {
+      "title": "Cek kualitas & meluncur",
+      "badge": "Serah akses",
+      "desc": "Kami cek tampilan HP, kecepatan, tombol WhatsApp, GA4, dan Search Console. Setelah pelunasan, semua akses diserahkan."
+    },
+    {
+      "title": "Rawat & berkembang",
+      "badge": "Opsional",
+      "desc": "Lanjut maintenance, SEO, atau Google Ads, dengan laporan untuk owner setiap bulan."
     }
   ],
   "promises": [

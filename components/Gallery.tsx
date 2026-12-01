@@ -6,9 +6,14 @@ import { gallery, galleryCategories, type GalleryCategory } from '@/lib/data';
 
 type Filter = 'Semua' | GalleryCategory;
 
+// Tampilan awal ringkas: satu baris kartu, sisanya dibuka lewat tombol.
+const LIMIT = 3;
+
 export default function Gallery() {
   const [filter, setFilter] = useState<Filter>('Semua');
-  const items = filter === 'Semua' ? gallery : gallery.filter((g) => g.category === filter);
+  const [expanded, setExpanded] = useState(false);
+  const all = filter === 'Semua' ? gallery : gallery.filter((g) => g.category === filter);
+  const items = expanded ? all : all.slice(0, LIMIT);
   // Kategori tanpa proyek tidak ditampilkan, supaya tidak ada tombol yang hasilnya kosong.
   const options: Filter[] = ['Semua', ...galleryCategories.filter((c) => gallery.some((g) => g.category === c))];
 
@@ -22,16 +27,16 @@ export default function Gallery() {
         {options.map((o) => {
           const n = o === 'Semua' ? gallery.length : gallery.filter((g) => g.category === o).length;
           return (
-            <button key={o} type="button" className={`chip${filter === o ? ' is-on' : ''}`} aria-pressed={filter === o} onClick={() => setFilter(o)}>
+            <button key={o} type="button" className={`chip${filter === o ? ' is-on' : ''}`} aria-pressed={filter === o} onClick={() => { setFilter(o); setExpanded(false); }}>
               {o} <span className="chip-count">{n}</span>
             </button>
           );
         })}
       </div>
-      <p className="sr-only" aria-live="polite">{`Menampilkan ${items.length} proyek`}</p>
+      <p className="sr-only" aria-live="polite">{`Menampilkan ${items.length} dari ${all.length} proyek`}</p>
 
       {/* key memaksa carousel HP mulai dari awal dan titiknya dihitung ulang tiap ganti kategori */}
-      <Swipe key={filter} className="gallery-grid" label="Galeri karya, geser untuk melihat proyek lain">
+      <Swipe id="galeri-list" key={`${filter}-${expanded}`} className="gallery-grid" label="Galeri karya, geser untuk melihat proyek lain">
         {items.map((g) => (
           <figure key={g.title} className="gallery-item">
             <div className="gallery-cover">
@@ -49,6 +54,14 @@ export default function Gallery() {
           </figure>
         ))}
       </Swipe>
+
+      {all.length > LIMIT && (
+        <div className="gallery-more">
+          <button type="button" className="btn-outline" aria-expanded={expanded} aria-controls="galeri-list" onClick={() => setExpanded((v) => !v)}>
+            {expanded ? 'Tampilkan lebih sedikit' : `Lihat selengkapnya (${all.length - LIMIT} lagi)`}
+          </button>
+        </div>
+      )}
     </section>
   );
 }

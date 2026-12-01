@@ -1,4 +1,5 @@
 import Icon from './Icon';
+import { RocketMark } from './Rocket';
 import Swipe from './Swipe';
 import {
   bundles, features, plans, settings, promises, rates, steps, testimonials, waLink,
@@ -147,35 +148,62 @@ export function Testimonials() {
     <section id="testimoni" className="section" aria-labelledby="testimoni-title">
       <SectionHead id="testimoni-title" title="Kata mereka yang sudah bekerja sama" />
       <Swipe className="grid-3" label="Testimoni klien, geser untuk melihat lainnya">
-        {testimonials.map((t) => (
-          <figure key={t.name + t.project} className="testimonial">
-            <blockquote><p>{t.quote}</p></blockquote>
-            <figcaption>
-              <strong>{t.name}</strong>
-              <span className="muted small">{t.project}</span>
-            </figcaption>
-          </figure>
-        ))}
+        {testimonials.map((t) => {
+          const [person, ...biz] = t.name.split(',');
+          return (
+            <figure key={t.name + t.project} className="testimonial">
+              <span className="testimonial-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote><p>{t.quote}</p></blockquote>
+              <figcaption>
+                <span className="testimonial-avatar" aria-hidden="true">{person.trim().charAt(0).toUpperCase()}</span>
+                <span className="testimonial-who">
+                  <strong>{person.trim()}</strong>
+                  {biz.length > 0 && <span className="muted small">{biz.join(',').trim()}</span>}
+                </span>
+                {t.project && <span className="testimonial-tag">{t.project}</span>}
+              </figcaption>
+            </figure>
+          );
+        })}
       </Swipe>
     </section>
   );
 }
 
+/* Route map pelayanan: jalur bernomor dari konsultasi sampai klien bulanan.
+   Desktop: dua baris berkelok (baris kedua dibaca dari kanan), HP: satu jalur vertikal. */
 export function Steps() {
+  const half = Math.ceil(steps.length / 2);
   return (
-    <section className="section" aria-labelledby="steps-title">
-      <SectionHead id="steps-title" title="Cara kerja" />
-      <ol className="steps">
-        {steps.map((s, i) => (
-          <li key={s.title}>
-            <span className="step-num" aria-hidden="true">{i + 1}</span>
-            <div>
-              <h3 className="step-title">{s.title}</h3>
-              <p className="muted small">{s.desc}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
+    <section id="alur" className="section" aria-labelledby="steps-title">
+      <SectionHead
+        id="steps-title"
+        title="Route map pelayanan"
+        lead="Dari obrolan pertama sampai website meluncur, kamu tahu sedang di titik mana."
+      />
+      <div className="route" style={{ ['--half' as string]: half, ['--n' as string]: steps.length }}>
+        <ol className="route-list">
+          {steps.map((s, i) => (
+            <li
+              key={s.title}
+              className="route-stop"
+              style={{
+                gridRow: i < half ? 1 : 2,
+                gridColumn: i < half ? i + 1 : half - (i - half),
+              }}
+            >
+              <span className={`route-num${i === steps.length - 1 ? ' is-last' : ''}`} aria-hidden="true">
+                {i === steps.length - 1 ? <RocketMark size={24} /> : i + 1}
+              </span>
+              <div className="route-card">
+                {s.badge && <span className="route-badge">{s.badge}</span>}
+                <h3 className="step-title">{s.title}</h3>
+                <p className="muted small">{s.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }
@@ -208,7 +236,12 @@ export function Contact() {
 export function Footer() {
   return (
     <footer className="site-footer container">
-      <p>© {new Date().getFullYear()} ajemedia services · Jasa website, SEO &amp; Google Ads untuk seluruh Indonesia, berbasis di Semarang.</p>
+      <nav aria-label="Tautan footer" className="footer-links">
+        <a href="/artikel/">Artikel</a>
+        <a href="/ketentuan/">Ketentuan &amp; Hak Cipta</a>
+        <a href="/#rate-card">Harga</a>
+      </nav>
+      <p>© {new Date().getFullYear()} ajemedia services. Hak cipta dilindungi. Jasa website, SEO &amp; Google Ads untuk seluruh Indonesia, berbasis di Semarang.</p>
       <p>Harga dapat berubah. Budget iklan dibayar langsung ke Google/Meta.</p>
     </footer>
   );

@@ -6,7 +6,7 @@ import { Children, useRef, useState, type ReactNode } from 'react';
  * Grid biasa di desktop, berubah jadi carousel geser (scroll-snap) di HP.
  * Titik indikator di bawahnya hanya tampil di HP.
  */
-export default function Swipe({ className, label, children }: { className: string; label: string; children: ReactNode }) {
+export default function Swipe({ className, label, children, id }: { className: string; label: string; children: ReactNode; id?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const count = Children.count(children);
@@ -27,7 +27,7 @@ export default function Swipe({ className, label, children }: { className: strin
 
   return (
     <>
-      <div ref={ref} className={`${className} swipe`} onScroll={onScroll} aria-label={label} role="region" tabIndex={-1}>
+      <div ref={ref} id={id} className={`${className} swipe`} onScroll={onScroll} aria-label={label} role="region" tabIndex={-1}>
         {children}
       </div>
       <div className="swipe-dots" aria-hidden="true">
