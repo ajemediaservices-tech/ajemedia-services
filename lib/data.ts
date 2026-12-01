@@ -93,6 +93,7 @@ export const gallery: { title: string; tag: string; category: GalleryCategory; d
   { title: 'Landing Page Iconnet', category: 'Website', tag: 'LANDING PAGE', desc: 'Halaman promo pemasangan internet.', image: '/gallery/iconnet-landing-page.webp' },
   { title: 'SEO WFC Hunters', category: 'SEO', tag: 'SEO · GOOGLE SEARCH CONSOLE', desc: '24.167 tayangan dan 135 klik dari Google dalam 36 hari, posisi rata-rata 7,6. Tayangan mingguan naik dari 2.679 ke 6.576.', image: '/gallery/wfchunters-seo.webp', url: '/gallery/wfchunters-seo-studi-kasus.jpg' },
   { title: 'Branding @iconnet.jatengdiy', category: 'Konten & Iklan', tag: 'KONTEN & META ADS', desc: 'Konten reels & feed Instagram Iconnet Jateng-DIY (13,5rb pengikut) dan pengelolaan iklan.', image: '/gallery/branding-iconnet-jatengdiy.webp' },
+  { title: 'Portfolio Ajee', category: 'Website', tag: 'WEBSITE PORTFOLIO', desc: 'Website personal branding untuk digital marketer dan content creator, bergaya buku catatan yang playful.', image: '/gallery/portfolio-ajee.webp', url: 'https://ajewebsiteportfolio.netlify.app' },
   // Proyek Ryan (sumber: ryanafri22.github.io/Portofolio). Tambahkan `image` setelah screenshot masuk ke public/gallery/.
   { title: 'Lumajang Tulen', category: 'Website', tag: 'MARKETPLACE UMKM', desc: 'Marketplace lokal Lumajang untuk jual beli produk UMKM secara online. Laravel.' },
   { title: 'Aplikasi Toko Roti', category: 'Aplikasi', tag: 'WEB APP · KASIR & STOK', desc: 'Transaksi penjualan, stok produk, dan data pelanggan untuk usaha bakery. Laravel & MySQL.' },
