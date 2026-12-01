@@ -45,11 +45,8 @@ export function structuredData() {
         description:
           'Jasa pembuatan website, Local SEO, Google Ads, dan maintenance website untuk UMKM, perusahaan, dan mahasiswa.',
         address: { '@type': 'PostalAddress', addressLocality: 'Semarang', addressRegion: 'Jawa Tengah', addressCountry: 'ID' },
-        areaServed: [
-          { '@type': 'City', name: 'Semarang' },
-          { '@type': 'AdministrativeArea', name: 'Jawa Tengah' },
-          { '@type': 'Country', name: 'Indonesia' },
-        ],
+        // Basis di Semarang, melayani seluruh Indonesia secara online
+        areaServed: { '@type': 'Country', name: 'Indonesia' },
         knowsLanguage: 'id',
         ...(WA_NUMBER ? { telephone: `+${WA_NUMBER}` } : {}),
         hasOfferCatalog: {

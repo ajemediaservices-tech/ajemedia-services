@@ -14,8 +14,8 @@ export default function Hero() {
           </h1>
           <p className="hero-script">Luncurkan bisnismu lebih tinggi.</p>
           <p className="hero-lead">
-            Jasa pembuatan website, SEO lokal, dan Google Ads dari Semarang untuk UMKM, perusahaan,
-            dan mahasiswa. Helped increase brand awareness and drive business revenue.
+            Jasa pembuatan website, SEO, dan Google Ads untuk UMKM, perusahaan, dan mahasiswa
+            di seluruh Indonesia. Helped increase brand awareness and drive business revenue.
           </p>
           <div className="hero-actions">
             <a href="#rate-card" className="btn-white">

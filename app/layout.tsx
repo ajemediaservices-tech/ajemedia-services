@@ -14,17 +14,17 @@ import { GA_ID, GSC_CODE, SITE_URL } from '@/lib/data';
 import { structuredData } from '@/lib/seo';
 
 const description =
-  'Jasa pembuatan website, Local SEO, dan Google Ads di Semarang untuk UMKM, perusahaan, dan mahasiswa. Website siap SEO sejak awal, konsultasi Zoom gratis, laporan bulanan untuk owner.';
+  'Jasa pembuatan website, SEO, dan Google Ads untuk UMKM, perusahaan, dan mahasiswa di seluruh Indonesia. Website siap SEO sejak awal, konsultasi Zoom gratis, laporan bulanan untuk owner.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Jasa Pembuatan Website & SEO Semarang | ajemedia services',
+  title: 'Jasa Pembuatan Website, SEO & Google Ads | ajemedia services',
   description,
   applicationName: 'ajemedia services',
   alternates: { canonical: '/' },
   robots: { index: true, follow: true },
   openGraph: {
-    title: 'ajemedia services: Jasa Website, SEO Lokal & Google Ads Semarang',
+    title: 'ajemedia services: Jasa Website, SEO & Google Ads',
     description,
     url: '/',
     siteName: 'ajemedia services',
@@ -42,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="id">
       <body>
         {children}
-        {/* Data terstruktur: membantu Google memahami bahwa ini bisnis jasa di Semarang beserta layanannya */}
+        {/* Data terstruktur: membantu Google memahami jenis bisnis dan layanannya */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData()) }} />
         {GA_ID && (
           <>
