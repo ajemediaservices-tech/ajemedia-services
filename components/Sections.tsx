@@ -136,7 +136,7 @@ export function Gallery() {
   return (
     <section id="galeri" className="section" aria-labelledby="galeri-title">
       <SectionHead id="galeri-title" title="Yang sudah pernah dikerjakan" />
-      <Swipe className="grid-3" label="Galeri karya, geser untuk melihat proyek lain">
+      <Swipe className="gallery-grid" label="Galeri karya, geser untuk melihat proyek lain">
         {gallery.map((g) => (
           <figure key={g.title} className="gallery-item">
             <div className="gallery-cover">

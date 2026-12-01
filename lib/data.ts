@@ -88,9 +88,7 @@ export const gallery: { title: string; tag: string; desc: string; image?: string
   { title: 'WFC Hunters', tag: 'WEB APP · PWA', desc: 'Kurasi kafe ramah kerja di kota-kota Pulau Jawa.', image: '/gallery/wfc-hunters.webp' },
   { title: 'tumbasmalih.com', tag: 'TOKO ONLINE', desc: 'Etalase produk dengan checkout sendiri.', image: '/gallery/tumbasmalih.webp' },
   { title: 'Landing Page Iconnet', tag: 'LANDING PAGE', desc: 'Halaman promo pemasangan internet.', image: '/gallery/iconnet-landing-page.webp' },
-  { title: 'Marketer ICONNET', tag: 'WEBSITE REKRUTMEN', desc: 'Pendaftaran marketer dan cek coverage.' },
-  { title: 'Remira', tag: 'WEB APP · PWA', desc: 'Pengingat & catatan untuk mahasiswa kedokteran.' },
-  { title: 'Branding @iconnet.jatengdiy', tag: 'KONTEN & META ADS', desc: 'Branding Instagram dan pengelolaan iklan.' },
+  { title: 'Branding @iconnet.jatengdiy', tag: 'KONTEN & META ADS', desc: 'Konten reels & feed Instagram Iconnet Jateng-DIY (13,5rb pengikut) dan pengelolaan iklan.', image: '/gallery/branding-iconnet-jatengdiy.webp' },
 ];
 
 /* ---------- Cara kerja ---------- */
