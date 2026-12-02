@@ -15,13 +15,16 @@ export type IconName =
 
 export const settings: {
   waNumber: string; rateExcl: string; rateNoticeTitle: string; rateNoticeBody: string; rateExtraNote: string;
-  gaId?: string; gscVerification?: string;
+  gaId?: string; gscVerification?: string; gtmId?: string;
 } = settingsJson;
 
 export const SITE_URL = 'https://ajemediaservices.com';
 
 // GA4 hanya dipasang kalau format ID-nya benar (G-XXXXXXX), supaya salah ketik di admin tidak memuat script rusak.
 export const GA_ID = /^G-[A-Z0-9]{4,}$/i.test((settings.gaId || '').trim()) ? settings.gaId!.trim().toUpperCase() : '';
+
+// GTM hanya dipasang kalau formatnya benar (GTM-XXXXXXX). Admin boleh menempel seluruh snippet, ID-nya diambil.
+export const GTM_ID = ((settings.gtmId || '').match(/GTM-[A-Z0-9]{4,}/i)?.[0] ?? '').toUpperCase();
 
 // Admin boleh menempel seluruh tag <meta name="google-site-verification" content="..."> atau kodenya saja.
 const gsc = (settings.gscVerification || '').trim();
