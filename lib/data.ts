@@ -67,6 +67,8 @@ export const features = featuresJson.items as { icon: IconName; title: string; d
 export const rates = pricingJson.rates as {
   name: string; fit: string; price: string; time: string; icon: IconName; items: string[]; featured?: boolean;
 }[];
+// Add-on yang bisa ditambahkan ke paket mana pun (contoh: halaman tambahan)
+export const addons: { name: string; price: string; unit: string; desc: string }[] = pricingJson.addons ?? [];
 export const plans = pricingJson.plans as {
   name: string; desc: string; price: string; hook: string; icon: IconName; items: string[];
 }[];

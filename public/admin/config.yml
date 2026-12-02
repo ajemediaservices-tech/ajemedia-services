@@ -69,6 +69,17 @@ collections:
                 options: [page, user, building, store, cap, shield, pin, chart, target, report, video, key]
               - { name: items, label: Isi paket, widget: list, field: { name: item, label: Poin, widget: string } }
               - { name: featured, label: Tandai "Rekomendasi kami", widget: boolean, default: false, required: false }
+          - name: addons
+            label: Add-on rate card
+            label_singular: Add-on
+            widget: list
+            required: false
+            summary: "{{fields.name}} · mulai {{fields.price}}"
+            fields:
+              - { name: name, label: Nama add-on, widget: string, hint: "Contoh: Halaman tambahan" }
+              - { name: price, label: Harga (mulai), widget: string, hint: "Contoh: Rp50rb" }
+              - { name: unit, label: Satuan, widget: string, required: false, hint: "Contoh: /halaman" }
+              - { name: desc, label: Keterangan, widget: text }
           - name: plans
             label: Layanan bulanan
             label_singular: Layanan

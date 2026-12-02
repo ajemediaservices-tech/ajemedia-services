@@ -66,6 +66,14 @@
       "featured": false
     }
   ],
+  "addons": [
+    {
+      "name": "Halaman tambahan",
+      "price": "Rp50rb",
+      "unit": "/halaman",
+      "desc": "Untuk semua paket. Harga menyesuaikan tingkat kesulitan dan fitur halamannya, misalnya halaman teks dan foto biasa lebih murah daripada halaman dengan galeri, form, atau katalog. Harga pastinya kami sampaikan setelah melihat brief."
+    }
+  ],
   "plans": [
     {
       "name": "Maintenance",
