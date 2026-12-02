@@ -177,7 +177,9 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .rate { position: relative; display: flex; flex-direction: column; padding: 24px 20px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
 .rate-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: var(--sky-100); color: var(--brand); flex: none; }
 .rate h3 { margin-top: 14px; font-size: 18px; font-weight: 800; }
-.rate-fit { margin-top: 4px; font-size: 13px; color: var(--muted); }
+/* Tinggi deskripsi disamakan (4 baris) supaya harga di semua kartu sejajar */
+.rate-fit { margin-top: 4px; font-size: 13px; line-height: 1.25; color: var(--muted); min-height: calc(4 * 1.25em); }
+@media (max-width: 640px) { .rate-fit { min-height: 0; } }
 .rate-price { margin-top: 18px; font-size: 32px; font-weight: 800; line-height: 1.05; color: var(--brand); }
 .rate-from { display: block; font-size: 13px; font-weight: 600; color: var(--muted); }
 .rate-excl { margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
@@ -577,3 +579,62 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .contact-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
 .contact-copy p.contact-note { margin: 12px 0 0; font-size: 14px; color: #d6e6fb; }
 @media (max-width: 640px) { .contact-ctas > a { flex: 1 1 100%; } }
+
+/* ================= Domain & hosting ================= */
+/* Tab bergaris bawah (bukan pill) supaya beda dari chip filter di dalamnya: dua level navigasi, dua bentuk */
+.dh-tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--line); margin-bottom: 20px; overflow-x: auto; scrollbar-width: none; }
+.dh-tabs::-webkit-scrollbar { display: none; }
+.dh-tab { flex: none; font: inherit; font-weight: 700; font-size: 15px; color: var(--muted); background: none; border: none; border-bottom: 3px solid transparent; margin-bottom: -2px; padding: 12px 16px; min-height: 48px; cursor: pointer; }
+.dh-tab span { font-weight: 500; font-size: 12px; margin-left: 4px; }
+.dh-tab:hover { color: var(--navy); }
+.dh-tab.is-on { color: var(--brand); border-bottom-color: var(--brand); }
+.dh-tab:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: 8px; }
+.dh-cats { margin-bottom: 16px; }
+
+.dh-domains { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.dh-domain { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "ext order" "desc desc" "price price"; align-items: center; gap: 4px 8px; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.dh-ext { grid-area: ext; font-size: 24px; font-weight: 800; color: var(--brand); letter-spacing: -.3px; }
+.dh-desc { grid-area: desc; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+.dh-domain .dh-price { grid-area: price; margin-top: 4px; }
+.dh-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; color: var(--navy); }
+.dh-price s { width: 100%; font-size: 12px; color: var(--muted); }
+.dh-price strong { font-size: 20px; font-weight: 800; }
+.dh-price small { font-size: 12px; color: var(--muted); }
+.dh-order { grid-area: order; display: inline-flex; align-items: center; justify-content: center; min-height: 36px; min-width: 64px; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--brand); background: var(--sky-50); border: 1.5px solid #b9cde8; }
+.dh-order:hover { background: var(--brand); color: #fff; text-decoration: none; border-color: var(--brand); }
+
+.dh-shared { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.dh-plan { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 22px 20px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+.dh-plan.is-featured { border: 2px solid var(--brand); background: var(--sky-50); }
+.dh-flag { position: absolute; top: -12px; left: 20px; padding: 3px 12px; border-radius: 999px; background: var(--accent); color: var(--navy); font-size: 12px; font-weight: 800; }
+.dh-plan h3 { font-size: 20px; font-weight: 800; color: var(--navy); }
+.dh-fit { font-size: 13.5px; color: var(--muted); min-height: 38px; }
+.dh-plan .dh-price strong { font-size: 26px; }
+.dh-plan ul { list-style: none; margin: 10px 0 16px; padding: 0; display: grid; gap: 8px; flex: 1; font-size: 14px; color: var(--navy); }
+.dh-plan li { padding-left: 22px; position: relative; }
+.dh-plan li::before { content: ''; position: absolute; left: 2px; top: 6px; width: 10px; height: 6px; border-left: 2px solid var(--brand); border-bottom: 2px solid var(--brand); transform: rotate(-45deg); }
+.dh-plan > a { align-self: stretch; text-align: center; }
+
+.dh-cloud-lead { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+.dh-table-wrap { position: relative; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+.dh-table { width: 100%; border-collapse: collapse; font-size: 14px; color: var(--navy); }
+.dh-table th, .dh-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.dh-table thead th { font-size: 12px; color: var(--muted); font-weight: 700; background: var(--sky-50); }
+.dh-table tbody tr:last-child th, .dh-table tbody tr:last-child td { border-bottom: none; }
+.dh-num { font-weight: 800; }
+.dh-note { margin-top: 16px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 960px) { .dh-shared { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .dh-shared { grid-template-columns: 1fr; }
+  .dh-domains { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .dh-domain { padding: 12px; grid-template-areas: "ext ext" "desc desc" "price price" "order order"; }
+  .dh-ext { font-size: 20px; }
+  .dh-order { width: 100%; min-height: 40px; }
+  .dh-price strong { font-size: 18px; }
+}
+.rate-notice a { color: var(--brand); font-weight: 700; text-decoration: underline; white-space: nowrap; }
+@media (max-width: 640px) {
+  /* HP: nama paket diringkas supaya kolom harga & spesifikasi muat tanpa geser */
+  .dh-table th, .dh-table td { padding: 10px 8px; font-size: 13px; }
+  .dh-table td:last-child { padding-right: 10px; }
+}

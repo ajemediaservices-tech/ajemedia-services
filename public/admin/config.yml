@@ -93,6 +93,50 @@ collections:
               - { name: normal, label: Harga normal (dicoret), widget: string }
               - { name: save, label: Hemat, widget: string }
 
+      # ---------------- Domain & hosting ----------------
+      - name: domainhosting
+        label: Harga Domain & Hosting
+        file: content/hosting.json
+        fields:
+          - { name: updated, label: Terakhir diperbarui, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+          - { name: note, label: Catatan di bawah daftar harga, widget: text }
+          - { name: domainCategories, label: Urutan kategori domain, widget: list, field: { name: c, label: Kategori, widget: string } }
+          - name: domains
+            label: Domain (harga per tahun)
+            label_singular: Domain
+            widget: list
+            summary: "{{fields.ext}} · Rp{{fields.price}}"
+            fields:
+              - { name: ext, label: Ekstensi, widget: string, hint: "Contoh: .com" }
+              - { name: category, label: Kategori, widget: string, hint: "Harus sama persis dengan salah satu kategori di atas" }
+              - { name: price, label: Harga (angka saja), widget: number, value_type: int }
+              - { name: normal, label: Harga normal dicoret (0 = tidak ada), widget: number, value_type: int, required: false }
+              - { name: desc, label: Keterangan singkat, widget: string, required: false }
+          - name: shared
+            label: Hosting (harga per bulan)
+            label_singular: Paket hosting
+            widget: list
+            summary: "{{fields.name}} · Rp{{fields.price}}"
+            fields:
+              - { name: name, label: Nama paket, widget: string }
+              - { name: fit, label: Cocok untuk, widget: string }
+              - { name: price, label: Harga per bulan, widget: number, value_type: int }
+              - { name: normal, label: Harga normal dicoret (0 = tidak ada), widget: number, value_type: int, required: false }
+              - { name: featured, label: Tandai "Rekomendasi kami", widget: boolean, default: false, required: false }
+              - { name: items, label: Fitur, widget: list, field: { name: item, label: Fitur, widget: string } }
+          - name: cloud
+            label: Cloud hosting (harga per bulan)
+            label_singular: Paket cloud
+            widget: list
+            summary: "{{fields.name}} · Rp{{fields.price}}"
+            fields:
+              - { name: name, label: Nama paket, widget: string }
+              - { name: cpu, label: vCPU, widget: string }
+              - { name: ram, label: RAM, widget: string }
+              - { name: ssd, label: SSD, widget: string }
+              - { name: price, label: Harga per bulan, widget: number, value_type: int }
+          - { name: cloudItems, label: Fitur semua paket cloud, widget: list, field: { name: item, label: Fitur, widget: string } }
+
       # ---------------- Pengaturan ----------------
       - name: pengaturan
         label: Pengaturan & Catatan Harga

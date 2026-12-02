@@ -1,0 +1,266 @@
+{
+  "updated": "2026-12-02",
+  "note": "Harga mengikuti penyedia dan bisa berubah sewaktu-waktu. Harga coret adalah harga normal sebelum promo. *Gratis domain mengikuti syarat penyedia.",
+  "domainCategories": [
+    "Indonesia",
+    "Populer",
+    "Bisnis & Toko",
+    "Kreatif & Personal",
+    "Teknologi"
+  ],
+  "domains": [
+    {
+      "ext": ".id",
+      "category": "Indonesia",
+      "price": 219000,
+      "normal": 0,
+      "desc": "Identitas Indonesia, butuh KTP"
+    },
+    {
+      "ext": ".co.id",
+      "category": "Indonesia",
+      "price": 300000,
+      "normal": 0,
+      "desc": "Badan usaha, butuh dokumen legal"
+    },
+    {
+      "ext": ".com",
+      "category": "Populer",
+      "price": 225000,
+      "normal": 0,
+      "desc": "Paling populer di dunia"
+    },
+    {
+      "ext": ".net",
+      "category": "Populer",
+      "price": 229000,
+      "normal": 0,
+      "desc": "Alternatif klasik"
+    },
+    {
+      "ext": ".org",
+      "category": "Populer",
+      "price": 175000,
+      "normal": 239000,
+      "desc": "Organisasi & komunitas"
+    },
+    {
+      "ext": ".xyz",
+      "category": "Populer",
+      "price": 41000,
+      "normal": 297000,
+      "desc": "Modern & serbaguna"
+    },
+    {
+      "ext": ".online",
+      "category": "Bisnis & Toko",
+      "price": 33000,
+      "normal": 672000,
+      "desc": "Bisnis & kehadiran digital"
+    },
+    {
+      "ext": ".store",
+      "category": "Bisnis & Toko",
+      "price": 53000,
+      "normal": 1027000,
+      "desc": "Toko online & e-commerce"
+    },
+    {
+      "ext": ".site",
+      "category": "Bisnis & Toko",
+      "price": 33000,
+      "normal": 672000,
+      "desc": "Website serbaguna"
+    },
+    {
+      "ext": ".ink",
+      "category": "Kreatif & Personal",
+      "price": 576000,
+      "normal": 0,
+      "desc": "Desainer, penulis, tato"
+    },
+    {
+      "ext": ".pink",
+      "category": "Kreatif & Personal",
+      "price": 249000,
+      "normal": 461000,
+      "desc": "Brand feminin & kreatif"
+    },
+    {
+      "ext": ".black",
+      "category": "Kreatif & Personal",
+      "price": 416000,
+      "normal": 1175000,
+      "desc": "Kesan elegan & eksklusif"
+    },
+    {
+      "ext": ".social",
+      "category": "Kreatif & Personal",
+      "price": 149000,
+      "normal": 752000,
+      "desc": "Komunitas & kreator"
+    },
+    {
+      "ext": ".news",
+      "category": "Kreatif & Personal",
+      "price": 250000,
+      "normal": 585000,
+      "desc": "Media & portal berita"
+    },
+    {
+      "ext": ".cloud",
+      "category": "Teknologi",
+      "price": 32000,
+      "normal": 478000,
+      "desc": "Layanan cloud & SaaS"
+    },
+    {
+      "ext": ".io",
+      "category": "Teknologi",
+      "price": 679000,
+      "normal": 978000,
+      "desc": "Startup & produk teknologi"
+    },
+    {
+      "ext": ".it.com",
+      "category": "Teknologi",
+      "price": 83000,
+      "normal": 548000,
+      "desc": "Alternatif .com untuk IT"
+    },
+    {
+      "ext": ".ac",
+      "category": "Teknologi",
+      "price": 525000,
+      "normal": 978000,
+      "desc": "Sering dipakai untuk akademik"
+    },
+    {
+      "ext": ".sbs",
+      "category": "Teknologi",
+      "price": 35000,
+      "normal": 320000,
+      "desc": "Alternatif hemat & serbaguna"
+    }
+  ],
+  "shared": [
+    {
+      "name": "Entry",
+      "fit": "Blog pribadi & portofolio mahasiswa",
+      "price": 15000,
+      "normal": 25000,
+      "featured": false,
+      "items": [
+        "3 website",
+        "Storage 1 GB",
+        "Email tanpa batas",
+        "SSL gratis (Let's Encrypt)"
+      ]
+    },
+    {
+      "name": "Small",
+      "fit": "Website bisnis rintisan",
+      "price": 17900,
+      "normal": 50000,
+      "featured": false,
+      "items": [
+        "6 website",
+        "Storage tanpa batas",
+        "Gratis domain*",
+        "Email & database tanpa batas",
+        "SSL gratis"
+      ]
+    },
+    {
+      "name": "Medium",
+      "fit": "UMKM & toko online",
+      "price": 29900,
+      "normal": 90000,
+      "featured": true,
+      "items": [
+        "Website tanpa batas",
+        "Gratis domain*",
+        "Akses SSH, Python & Node.js",
+        "Redis object cache",
+        "Backup mingguan"
+      ]
+    },
+    {
+      "name": "Large",
+      "fit": "Trafik besar & agensi",
+      "price": 49900,
+      "normal": 140000,
+      "featured": false,
+      "items": [
+        "Website tanpa batas",
+        "Gratis domain*",
+        "Performa cloud lebih besar",
+        "Akses SSH, Python & Node.js",
+        "Backup mingguan"
+      ]
+    }
+  ],
+  "cloud": [
+    {
+      "name": "Cloud 1 vCPU",
+      "cpu": "1",
+      "ram": "2 GB",
+      "ssd": "30 GB",
+      "price": 470000
+    },
+    {
+      "name": "Cloud 1.5 vCPU",
+      "cpu": "1,5",
+      "ram": "3 GB",
+      "ssd": "45 GB",
+      "price": 705000
+    },
+    {
+      "name": "Cloud 2 vCPU",
+      "cpu": "2",
+      "ram": "4 GB",
+      "ssd": "50 GB",
+      "price": 940000
+    },
+    {
+      "name": "Cloud 3 vCPU",
+      "cpu": "3",
+      "ram": "6 GB",
+      "ssd": "90 GB",
+      "price": 1410000
+    },
+    {
+      "name": "Cloud 4 vCPU",
+      "cpu": "4",
+      "ram": "8 GB",
+      "ssd": "120 GB",
+      "price": 1980000
+    },
+    {
+      "name": "Cloud 6 vCPU",
+      "cpu": "6",
+      "ram": "12 GB",
+      "ssd": "180 GB",
+      "price": 2820000
+    },
+    {
+      "name": "Cloud 8 vCPU",
+      "cpu": "8",
+      "ram": "16 GB",
+      "ssd": "240 GB",
+      "price": 3760000
+    },
+    {
+      "name": "Cloud 12 vCPU",
+      "cpu": "12",
+      "ram": "30 GB",
+      "ssd": "500 GB",
+      "price": 6800000
+    }
+  ],
+  "cloudItems": [
+    "vCPU & RAM dedicated",
+    "Akses SSH",
+    "Jaminan backup"
+  ]
+}

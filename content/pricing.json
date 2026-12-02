@@ -2,7 +2,7 @@
   "rates": [
     {
       "name": "Landing Page",
-      "fit": "Promo, jasa lokal, iklan",
+      "fit": "Website promosi produk, jasa, event, dan kampanye digital",
       "price": "Rp990rb",
       "time": "Selesai 1–3 hari",
       "icon": "page",
@@ -15,7 +15,7 @@
     },
     {
       "name": "Portfolio",
-      "fit": "Fotografer, MUA, freelancer",
+      "fit": "Website personal, CV online, freelancer, dan showcase karya",
       "price": "Rp1,49jt",
       "time": "Selesai 3–5 hari",
       "icon": "user",
@@ -28,7 +28,7 @@
     },
     {
       "name": "Company Profile",
-      "fit": "Klinik, bengkel, kontraktor",
+      "fit": "Website perusahaan, UMKM, startup, dan organisasi",
       "price": "Rp1,99jt",
       "time": "Selesai 5–7 hari",
       "icon": "building",
@@ -40,8 +40,8 @@
       "featured": true
     },
     {
-      "name": "Website UMKM",
-      "fit": "Toko kue, fashion, oleh-oleh",
+      "name": "E-commerce",
+      "fit": "Toko online, katalog produk, fashion, dan marketplace",
       "price": "Rp2,49jt",
       "time": "Selesai 7–10 hari",
       "icon": "store",
@@ -53,10 +53,10 @@
       "featured": false
     },
     {
-      "name": "Tugas Kuliah",
-      "fit": "Mahasiswa, tugas akhir",
-      "price": "500rb",
-      "time": "1-3 hari",
+      "name": "Coursework",
+      "fit": "Website tugas kuliah, sistem pembelajaran, project akademik, dan media edukasi",
+      "price": "Rp500rb",
+      "time": "Selesai 1–3 hari",
       "icon": "cap",
       "items": [
         "Sesuai brief dosen",

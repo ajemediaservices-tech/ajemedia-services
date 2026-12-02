@@ -22,9 +22,9 @@ Ini biaya terbesar di awal, dan besarnya tergantung jenis website:
 
 - **Landing page**: satu halaman untuk satu tujuan, misalnya promo atau pendaftaran. Paling cepat dan paling hemat.
 - **Company profile**: beberapa halaman berisi profil, layanan, galeri, dan kontak. Cocok untuk klinik, bengkel, atau kontraktor.
-- **Website UMKM / katalog**: ada daftar produk dan tombol pesan lewat WhatsApp.
+- **E-commerce / toko online**: ada katalog produk dan tombol pesan lewat WhatsApp.
 
-Sebagai gambaran, di ajemedia paket dimulai dari Rp990 ribu untuk landing page sampai Rp2,49 juta untuk website UMKM. Rincian lengkapnya ada di [rate card](/#rate-card).
+Sebagai gambaran, di ajemedia paket dimulai dari Rp990 ribu untuk landing page sampai Rp2,49 juta untuk website e-commerce. Rincian lengkapnya ada di [rate card](/#rate-card), termasuk [harga domain dan hosting](/#domain-hosting).
 
 Saat membandingkan harga antar penyedia, jangan hanya lihat angkanya. Tanyakan juga:
 

@@ -31,7 +31,7 @@ const DOMAIN = ['Sudah punya', 'Belum, minta dibantu'];
 const ZOOM_TIMES = ['09.00', '10.00', '13.00', '15.00', '16.00', '19.00', '20.00'];
 const STEPS = ['Bisnis', 'Tujuan & paket', 'Konten & desain', 'Domain & jadwal', 'Cek & kirim'];
 
-const PKG_OPTIONS = [...rates.filter((r) => r.name !== 'Tugas Kuliah').map((r) => `${r.name} (mulai ${r.price})`), 'Belum yakin, minta disarankan'];
+const PKG_OPTIONS = [...rates.map((r) => `${r.name} (mulai ${r.price})`), 'Belum yakin, minta disarankan'];
 const EXTRA_OPTIONS = plans.map((p) => `${p.name} (${p.price})`);
 
 function empty(): Brief {

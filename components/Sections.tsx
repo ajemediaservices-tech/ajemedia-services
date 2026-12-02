@@ -71,7 +71,7 @@ export function RateCard() {
         <div className="rate-notice" role="note">
           <span className="rate-notice-icon" aria-hidden="true">i</span>
           <p>
-            {settings.rateNoticeTitle && <strong>{settings.rateNoticeTitle}</strong>} {settings.rateNoticeBody}
+            {settings.rateNoticeTitle && <strong>{settings.rateNoticeTitle}</strong>} {settings.rateNoticeBody} <a href="#domain-hosting">Lihat harga domain &amp; hosting</a>
           </p>
         </div>
       )}

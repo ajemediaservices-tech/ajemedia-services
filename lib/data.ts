@@ -8,6 +8,7 @@ import formJson from '@/content/form.json';
 import featuresJson from '@/content/features.json';
 import stepsJson from '@/content/steps.json';
 import testimonialsJson from '@/content/testimonials.json';
+import hostingJson from '@/content/hosting.json';
 
 export type IconName =
   | 'page' | 'user' | 'building' | 'store' | 'cap'
@@ -82,3 +83,12 @@ export const gallery = galleryJson.items as {
 /* ---------- Cara kerja ---------- */
 export const steps: { title: string; desc: string; badge?: string }[] = stepsJson.steps;
 export const promises: { value: string; label: string }[] = stepsJson.promises;
+
+/* ---------- Domain & hosting (harga penyedia, diedit di admin) ---------- */
+export const hosting = hostingJson as {
+  updated: string; note: string; domainCategories: string[];
+  domains: { ext: string; category: string; price: number; normal?: number; desc?: string }[];
+  shared: { name: string; fit: string; price: number; normal?: number; featured?: boolean; items: string[] }[];
+  cloud: { name: string; cpu: string; ram: string; ssd: string; price: number }[];
+  cloudItems: string[];
+};

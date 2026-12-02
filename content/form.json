@@ -1,16 +1,6 @@
 {
   "jenisJasa": [
     {
-      "id": "UMKM",
-      "label": "UMKM",
-      "rec": "Website UMKM, mulai Rp2.490.000"
-    },
-    {
-      "id": "Company Profile",
-      "label": "Company Profile",
-      "rec": "Company Profile, mulai Rp1.990.000"
-    },
-    {
       "id": "Landing Page",
       "label": "Landing Page",
       "rec": "Landing Page, mulai Rp990.000"
@@ -21,9 +11,19 @@
       "rec": "Portfolio, mulai Rp1.490.000"
     },
     {
-      "id": "Tugas Kuliah",
-      "label": "Tugas Kuliah",
-      "rec": "Website Tugas Kuliah, mulai [HARGA]"
+      "id": "Company Profile",
+      "label": "Company Profile",
+      "rec": "Company Profile, mulai Rp1.990.000"
+    },
+    {
+      "id": "E-commerce",
+      "label": "E-commerce",
+      "rec": "Website E-commerce, mulai Rp2.490.000"
+    },
+    {
+      "id": "Coursework",
+      "label": "Coursework",
+      "rec": "Website Coursework, mulai Rp500.000"
     },
     {
       "id": "Lainnya",
