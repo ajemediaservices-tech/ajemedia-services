@@ -140,7 +140,11 @@ function BriefSheet({ b }: { b: Brief }) {
   );
 }
 
-export default function BriefApp() {
+/*
+  area "form" (/brief/, publik): klien mengisi brief.
+  area "team" (/brief/lihat/, dikunci password di worker.js): tim membaca brief & membuat invoice.
+*/
+export default function BriefApp({ area = 'form' }: { area?: 'form' | 'team' }) {
   const [mode, setMode] = useState<'loading' | 'form' | 'view' | 'bad'>('loading');
   const [b, setB] = useState<Brief>(empty);
   const [step, setStep] = useState(0);
@@ -157,14 +161,16 @@ export default function BriefApp() {
 
   useEffect(() => {
     const h = window.location.hash;
-    if (h.startsWith('#d=')) {
-      const v = decodeShare<Brief>(h.slice(3));
+    // Link brief lama (/brief/#d=...) dibuka di halaman tim yang dikunci
+    if (area === 'form' && h.startsWith('#d=')) { window.location.replace(`/brief/lihat/${h}`); return; }
+    if (area === 'team') {
+      const v = h.startsWith('#d=') ? decodeShare<Brief>(h.slice(3)) : null;
       if (v && typeof v.business === 'string') { setB({ ...empty(), ...v }); setMode('view'); } else setMode('bad');
       return;
     }
     try { const raw = localStorage.getItem(DRAFT_KEY); if (raw) setB({ ...empty(), ...JSON.parse(raw) }); } catch { /* storage tidak tersedia */ }
     setMode('form');
-  }, []);
+  }, [area]);
 
   useEffect(() => {
     if (mode !== 'form') return;
@@ -175,7 +181,7 @@ export default function BriefApp() {
   useEffect(() => { if (mode === 'form') headRef.current?.focus(); }, [step, mode]);
 
   const set = <K extends keyof Brief>(k: K, v: Brief[K]) => { setB((p) => ({ ...p, [k]: v })); setErrors((e) => { const n = { ...e }; delete n[k as string]; return n; }); };
-  const link = useMemo(() => `${SITE_URL}/brief/#d=${encodeShare(b)}`, [b]);
+  const link = useMemo(() => `${SITE_URL}/brief/lihat/#d=${encodeShare(b)}`, [b]);
   const flash = (t: string) => { setMsg(t); window.setTimeout(() => setMsg(''), 3000); };
 
   function next() {

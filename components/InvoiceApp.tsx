@@ -128,7 +128,12 @@ function InvoiceDoc({ inv }: { inv: Inv }) {
   );
 }
 
-export default function InvoiceApp() {
+/*
+  Dua pintu untuk satu komponen:
+  - area "admin" (/invoice/, dikunci password di worker.js): membuat & mengedit invoice.
+  - area "client" (/tagihan/, publik): klien hanya bisa melihat & mencetak invoice dari link #d=.
+*/
+export default function InvoiceApp({ area = 'admin' }: { area?: 'admin' | 'client' }) {
   const [mode, setMode] = useState<'loading' | 'edit' | 'view' | 'bad'>('loading');
   const [inv, setInv] = useState<Inv>(fresh);
   const [msg, setMsg] = useState('');
@@ -142,6 +147,13 @@ export default function InvoiceApp() {
 
   useEffect(() => {
     const h = window.location.hash;
+    // Link lihat yang terbuka di halaman admin dipindah ke halaman klien
+    if (area === 'admin' && h.startsWith('#d=')) { window.location.replace(`/tagihan/${h}`); return; }
+    if (area === 'client') {
+      const v = h.startsWith('#d=') ? decode(h.slice(3)) : null;
+      if (v) { setInv(v); setMode('view'); } else setMode('bad');
+      return;
+    }
     if (h.startsWith('#d=')) {
       const v = decode(h.slice(3));
       if (v) { setInv(v); setMode('view'); } else setMode('bad');
@@ -160,14 +172,14 @@ export default function InvoiceApp() {
     }
     try { const raw = localStorage.getItem(DRAFT_KEY); if (raw) setInv({ ...fresh(), ...JSON.parse(raw) }); } catch { /* storage tidak tersedia */ }
     setMode('edit');
-  }, []);
+  }, [area]);
 
   useEffect(() => {
     if (mode !== 'edit') return;
     try { localStorage.setItem(DRAFT_KEY, JSON.stringify(inv)); } catch { /* abaikan */ }
   }, [inv, mode]);
 
-  const link = useMemo(() => `${SITE_URL}/invoice/#d=${encode(inv)}`, [inv]);
+  const link = useMemo(() => `${SITE_URL}/tagihan/#d=${encode(inv)}`, [inv]);
   const bankMissing = [invoiceSettings.bankName, invoiceSettings.accountNumber, invoiceSettings.accountName].some(hasPlaceholder);
   const set = <K extends keyof Inv>(k: K, v: Inv[K]) => setInv((p) => ({ ...p, [k]: v }));
   const setItem = (i: number, patch: Partial<Item>) => setInv((p) => ({ ...p, items: p.items.map((it, j) => (j === i ? { ...it, ...patch } : it)) }));
