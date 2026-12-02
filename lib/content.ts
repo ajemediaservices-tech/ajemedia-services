@@ -46,6 +46,43 @@ export function getArticle(slug: string) {
   return getArticles().find((a) => a.slug === slug);
 }
 
+export type Service = {
+  slug: string; order: number; title: string; seoTitle: string; description: string; lead: string;
+  rates: string[]; plans: string[]; related: string[]; html: string;
+};
+
+/** Halaman per layanan (content/layanan/*.md): judul, ringkasan, paket yang ditampilkan, artikel terkait */
+export function getServices(): Service[] {
+  const dir = path.join(ROOT, 'layanan');
+  if (!fs.existsSync(dir)) return [];
+  const list = (v: unknown) => (Array.isArray(v) ? v.map(String).filter(Boolean) : []);
+  return fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith('.md'))
+    .map((f) => {
+      const { data, html } = readMd(path.join(dir, f));
+      if (data.draft) return null;
+      return {
+        slug: f.replace(/\.md$/, ''),
+        order: Number(data.order ?? 99),
+        title: String(data.title ?? ''),
+        seoTitle: String(data.seoTitle || data.title || ''),
+        description: String(data.description ?? ''),
+        lead: String(data.lead ?? ''),
+        rates: list(data.rates),
+        plans: list(data.plans),
+        related: list(data.related),
+        html,
+      };
+    })
+    .filter((x): x is Service => !!x && !!x.title)
+    .sort((a, b) => a.order - b.order);
+}
+
+export function getService(slug: string) {
+  return getServices().find((x) => x.slug === slug);
+}
+
 export function getPage(name: string) {
   const { data, html } = readMd(path.join(ROOT, 'pages', `${name}.md`));
   return { title: String(data.title ?? ''), description: String(data.description ?? ''), updated: toDate(data.updated), html };

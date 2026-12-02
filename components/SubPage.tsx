@@ -14,6 +14,7 @@ export default function SubPage({ children, wide = false }: { children: React.Re
             </span>
           </Link>
           <nav aria-label="Navigasi halaman" className="sub-nav">
+            <Link href="/layanan/">Layanan</Link>
             <Link href="/artikel/">Artikel</Link>
             <Link href="/#rate-card">Harga</Link>
             <Link href="/#mulai" className="sub-cta">Konsultasi gratis</Link>

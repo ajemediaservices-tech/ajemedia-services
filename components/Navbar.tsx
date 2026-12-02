@@ -18,7 +18,9 @@ export default function Navbar() {
 
   // Tandai menu sesuai section yang sedang terlihat
   useEffect(() => {
+    // Hanya link ke section di halaman ini (#...); link halaman lain seperti /layanan/ dilewati
     const sections = navLinks
+      .filter((l) => l.href.startsWith('#'))
       .map((l) => document.querySelector(l.href))
       .filter((el): el is Element => !!el);
     const observer = new IntersectionObserver(

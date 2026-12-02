@@ -273,6 +273,31 @@ collections:
       - { name: draft, label: Simpan sebagai draft (belum tampil), widget: boolean, default: false, required: false }
       - { name: body, label: Isi artikel, widget: markdown }
 
+  # ---------------- Halaman layanan ----------------
+  # Tiap layanan = 1 file markdown di content/layanan. Nama file jadi alamat: /layanan/nama-file/
+  # Nama paket di "Paket website" dan "Layanan bulanan" harus sama persis dengan nama di menu Harga.
+  - name: layanan
+    label: Halaman Layanan
+    label_singular: Layanan
+    folder: content/layanan
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    summary: "{{order}}. {{title}}"
+    sortable_fields: [order, title]
+    fields:
+      - { name: order, label: Urutan, widget: number, value_type: int, default: 9 }
+      - { name: title, label: Judul halaman (H1), widget: string, hint: "Sebut layanannya dengan kata yang dicari orang, contoh: Jasa Pembuatan Website" }
+      - { name: seoTitle, label: Judul di Google, widget: string, required: false, hint: "Sekitar 50 sampai 60 karakter. Kosong = pakai judul halaman." }
+      - { name: description, label: Ringkasan di Google, widget: text, hint: "1 sampai 2 kalimat, sekitar 120 sampai 155 karakter." }
+      - { name: lead, label: Kalimat pembuka, widget: text }
+      - { name: rates, label: Paket website yang ditampilkan, widget: list, required: false, hint: "Contoh: Landing Page" }
+      - { name: plans, label: Layanan bulanan yang ditampilkan, widget: list, required: false, hint: "Contoh: Local SEO Starter" }
+      - { name: related, label: Artikel terkait (nama file tanpa .md), widget: list, required: false }
+      - { name: draft, label: Simpan sebagai draft (belum tampil), widget: boolean, default: false, required: false }
+      - { name: body, label: Isi halaman, widget: markdown }
+
   # ---------------- Halaman ----------------
   - name: halaman
     label: Halaman
@@ -280,6 +305,15 @@ collections:
       - name: ketentuan
         label: Ketentuan & Hak Cipta
         file: content/pages/ketentuan.md
+        format: frontmatter
+        fields:
+          - { name: title, label: Judul, widget: string }
+          - { name: description, label: Ringkasan, widget: text }
+          - { name: updated, label: Berlaku sejak, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+          - { name: body, label: Isi, widget: markdown }
+      - name: privasi
+        label: Kebijakan Privasi
+        file: content/pages/privasi.md
         format: frontmatter
         fields:
           - { name: title, label: Judul, widget: string }

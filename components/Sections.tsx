@@ -41,6 +41,48 @@ export function Features() {
   );
 }
 
+/* Kartu paket website & kartu layanan bulanan, dipakai di beranda dan di halaman /layanan/ */
+export function RateItem({ r }: { r: (typeof rates)[number] }) {
+  return (
+    <article className={`rate ${r.featured ? 'is-featured' : ''}`}>
+      {r.featured && <span className="badge-top">Rekomendasi kami</span>}
+      <span className="rate-icon"><Icon name={r.icon} size={24} /></span>
+      <h3>{r.name}</h3>
+      <p className="rate-fit">{r.fit}</p>
+      <p className="rate-price"><span className="rate-from">mulai</span>{r.price}</p>
+      {settings.rateExcl && <p className="rate-excl">{settings.rateExcl}</p>}
+      <p className="rate-time">{r.time}</p>
+      <ul className="checklist">
+        {r.items.map((it) => <li key={it}>{it}</li>)}
+      </ul>
+      <OrderButton rate={r.name} className="rate-btn" />
+    </article>
+  );
+}
+
+export function PlanItem({ p, onLight = false }: { p: (typeof plans)[number]; onLight?: boolean }) {
+  return (
+    <div className={`plan${onLight ? ' on-light' : ''}`}>
+      <div className="plan-head">
+        <span className="rate-icon"><Icon name={p.icon} size={22} /></span>
+        <div>
+          <h3>{p.name}</h3>
+          <p className="muted small">{p.desc}</p>
+        </div>
+      </div>
+      <p className="plan-price">{p.price}<span> /bulan</span></p>
+      <p className="plan-hook">{p.hook}</p>
+      <ul className="checklist">
+        {p.items.map((it) => <li key={it}>{it}</li>)}
+      </ul>
+      <a href={waLink(`Halo ajemedia, saya tertarik layanan ${p.name}.`)} target="_blank" rel="noopener noreferrer"
+        className="btn-outline block">
+        Ambil {p.name}
+      </a>
+    </div>
+  );
+}
+
 export function RateCard() {
   return (
     <section id="rate-card" className="section" aria-labelledby="rate-title">
@@ -50,21 +92,7 @@ export function RateCard() {
         lead="Semua paket sudah termasuk tampilan mobile, tombol WhatsApp, setup GA4, Search Console, Google Business, SEO dasar, dan revisi 2x."
       />
       <Swipe className="grid-5" label="Rate card website, geser untuk melihat paket lain">
-        {rates.map((r) => (
-          <article key={r.name} className={`rate ${r.featured ? 'is-featured' : ''}`}>
-            {r.featured && <span className="badge-top">Rekomendasi kami</span>}
-            <span className="rate-icon"><Icon name={r.icon} size={24} /></span>
-            <h3>{r.name}</h3>
-            <p className="rate-fit">{r.fit}</p>
-            <p className="rate-price"><span className="rate-from">mulai</span>{r.price}</p>
-            {settings.rateExcl && <p className="rate-excl">{settings.rateExcl}</p>}
-            <p className="rate-time">{r.time}</p>
-            <ul className="checklist">
-              {r.items.map((it) => <li key={it}>{it}</li>)}
-            </ul>
-            <OrderButton rate={r.name} className="rate-btn" />
-          </article>
-        ))}
+        {rates.map((r) => <RateItem key={r.name} r={r} />)}
       </Swipe>
       {(settings.rateNoticeTitle || settings.rateNoticeBody) && (
         <div className="rate-notice" role="note">
@@ -88,26 +116,7 @@ export function MonthlyPlans() {
         <p className="monthly-lead">Website jadi pintu masuk. Supaya terus ditemukan dan tetap aman, pilih layanan bulanan.</p>
       </div>
       <Swipe className="grid-4" label="Layanan bulanan, geser untuk melihat paket lain">
-        {plans.map((p) => (
-          <div key={p.name} className="plan">
-            <div className="plan-head">
-              <span className="rate-icon"><Icon name={p.icon} size={22} /></span>
-              <div>
-                <h3>{p.name}</h3>
-                <p className="muted small">{p.desc}</p>
-              </div>
-            </div>
-            <p className="plan-price">{p.price}<span> /bulan</span></p>
-            <p className="plan-hook">{p.hook}</p>
-            <ul className="checklist">
-              {p.items.map((it) => <li key={it}>{it}</li>)}
-            </ul>
-            <a href={waLink(`Halo ajemedia, saya tertarik layanan ${p.name}.`)} target="_blank" rel="noopener noreferrer"
-              className="btn-outline block">
-              Ambil {p.name}
-            </a>
-          </div>
-        ))}
+        {plans.map((p) => <PlanItem key={p.name} p={p} />)}
       </Swipe>
     </section>
   );
@@ -115,7 +124,7 @@ export function MonthlyPlans() {
 
 export function Bundles() {
   return (
-    <section className="section" aria-labelledby="bundle-title">
+    <section id="paket-hemat" className="section" aria-labelledby="bundle-title">
       <SectionHead id="bundle-title" title="Lebih hemat kalau sekalian" lead="Paket bundling ditawarkan saat serah terima website." />
       <div className="grid-2">
         {bundles.map((b) => (
@@ -242,8 +251,10 @@ export function Footer() {
     <footer className="site-footer container">
       <nav aria-label="Tautan footer" className="footer-links">
         <a href="/brief/">Brief proyek</a>
+        <a href="/layanan/">Layanan</a>
         <a href="/artikel/">Artikel</a>
         <a href="/ketentuan/">Ketentuan &amp; Hak Cipta</a>
+        <a href="/privasi/">Kebijakan Privasi</a>
         <a href="/#rate-card">Harga</a>
       </nav>
       <p>© {new Date().getFullYear()} ajemedia services. Hak cipta dilindungi. Jasa website, SEO &amp; Google Ads untuk seluruh Indonesia, berbasis di Semarang.</p>
