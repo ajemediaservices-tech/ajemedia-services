@@ -9,7 +9,8 @@ import { decodeShare, encodeShare, waDigits } from '@/lib/share';
 /*
   Invoice online tanpa server:
   - Mode buat: form + pratinjau, draft disimpan di browser ini.
-  - "Salin link" menaruh isi invoice di bagian # pada URL. Bagian # tidak dikirim ke server mana pun.
+  - "Salin link" memberi link pendek /t/<kode>: isi invoice disimpan di Cloudflare KV lewat /api/tagihan (khusus admin).
+    Kalau penyimpanan gagal, dipakai link panjang yang isinya ada di bagian # pada URL.
   - Mode lihat (buka link): klien hanya melihat invoice, bisa cetak / simpan PDF.
   - Rekening SELALU dari pengaturan admin (content/invoice.json), tidak pernah dari link,
     supaya link tidak bisa dipalsukan untuk mengarahkan pembayaran ke rekening lain.
@@ -179,7 +180,34 @@ export default function InvoiceApp({ area = 'admin' }: { area?: 'admin' | 'clien
     try { localStorage.setItem(DRAFT_KEY, JSON.stringify(inv)); } catch { /* abaikan */ }
   }, [inv, mode]);
 
-  const link = useMemo(() => `${SITE_URL}/tagihan/#d=${encode(inv)}`, [inv]);
+  const longLink = useMemo(() => `${SITE_URL}/tagihan/#d=${encode(inv)}`, [inv]);
+  // Link pendek (/t/<kode>) dibuat otomatis 1 detik setelah admin berhenti mengetik.
+  // Kalau gagal (misal penyimpanan belum siap), link panjang tetap bisa dipakai.
+  const [short, setShort] = useState<{ d: string; url: string } | null>(null);
+  const [shortState, setShortState] = useState<'idle' | 'busy' | 'failed'>('idle');
+  const payload = useMemo(() => encode(inv), [inv]);
+  useEffect(() => {
+    if (mode !== 'edit') return;
+    setShortState('busy');
+    const ctrl = new AbortController();
+    const t = window.setTimeout(async () => {
+      try {
+        const res = await fetch('/api/tagihan', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ d: payload }), signal: ctrl.signal,
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        const j = await res.json();
+        setShort({ d: payload, url: j.url });
+        setShortState('idle');
+      } catch (e) {
+        if (!ctrl.signal.aborted) setShortState('failed');
+      }
+    }, 1000);
+    return () => { ctrl.abort(); window.clearTimeout(t); };
+  }, [payload, mode]);
+  const shortReady = short?.d === payload;
+  const link = shortReady ? short!.url : longLink;
+  const linkPending = !shortReady && shortState === 'busy';
   const bankMissing = [invoiceSettings.bankName, invoiceSettings.accountNumber, invoiceSettings.accountName].some(hasPlaceholder);
   const set = <K extends keyof Inv>(k: K, v: Inv[K]) => setInv((p) => ({ ...p, [k]: v }));
   const setItem = (i: number, patch: Partial<Item>) => setInv((p) => ({ ...p, items: p.items.map((it, j) => (j === i ? { ...it, ...patch } : it)) }));
@@ -276,17 +304,20 @@ export default function InvoiceApp({ area = 'admin' }: { area?: 'admin' | 'clien
         </fieldset>
 
         <div className="inv-actions">
-          <button type="button" className="btn-primary" onClick={copyLink}>Salin link invoice</button>
-          {inv.clientWa ? (
+          <button type="button" className="btn-primary" onClick={copyLink} disabled={linkPending}>Salin link invoice</button>
+          {inv.clientWa && !linkPending ? (
             <a className="btn-outline" href={`https://wa.me/${waNumber(inv.clientWa)}?text=${waText}`} target="_blank" rel="noopener noreferrer">Kirim ke WhatsApp klien</a>
           ) : (
-            <button type="button" className="btn-outline" disabled title="Isi WhatsApp klien dulu">Kirim ke WhatsApp klien</button>
+            <button type="button" className="btn-outline" disabled title={inv.clientWa ? 'Menyiapkan link pendek' : 'Isi WhatsApp klien dulu'}>Kirim ke WhatsApp klien</button>
           )}
           <button type="button" className="btn-outline" onClick={() => window.print()}>Cetak / Simpan PDF</button>
           <button type="button" className="inv-reset" onClick={() => { setInv(fresh()); flash('Form dikosongkan untuk invoice baru.'); }}>Invoice baru</button>
         </div>
         <p className="inv-msg" role="status" aria-live="polite">{msg}</p>
-        <label className="inv-link">Link invoice<input readOnly value={link} onFocus={(e) => e.currentTarget.select()} /></label>
+        <label className="inv-link">Link invoice<input readOnly value={linkPending ? 'Menyiapkan link pendek...' : link} onFocus={(e) => e.currentTarget.select()} /></label>
+        {shortState === 'failed' && !shortReady && (
+          <p className="bf-hint" role="note">Link pendek gagal dibuat, jadi dipakai link panjang (tetap bisa dibuka klien).</p>
+        )}
       </div>
 
       <div className="inv-preview">

@@ -9,6 +9,8 @@
   // Aktifkan alamat publik <nama>.<akun>.workers.dev
   "workers_dev": true,
   "preview_urls": true,
+  // Penyimpanan link invoice pendek (/t/<kode>). Tanpa "id": Cloudflare membuat KV-nya otomatis saat deploy.
+  "kv_namespaces": [{ "binding": "TAGIHAN" }],
   "assets": {
     "directory": "./out",
     "binding": "ASSETS",
