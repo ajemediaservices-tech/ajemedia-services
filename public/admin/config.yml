@@ -319,6 +319,15 @@ collections:
           - { name: title, label: Judul, widget: string }
           - { name: description, label: Ringkasan di Google, widget: text }
           - { name: lead, label: Kalimat pembuka, widget: text }
+          - name: facts
+            label: Fakta singkat
+            label_singular: Fakta
+            widget: list
+            required: false
+            summary: "{{fields.label}}: {{fields.value}}"
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: value, label: Isi, widget: string }
           - name: team
             label: Tim
             label_singular: Anggota

@@ -1,35 +1,46 @@
 ---
-title: Tentang ajemedia services
-description: ajemedia services adalah tim kecil di Semarang yang membuat website, mengelola SEO, dan Google Ads untuk UMKM, perusahaan, freelancer, dan mahasiswa di seluruh Indonesia.
-lead: Kami tim kecil dari Semarang yang membantu bisnis dan personal punya website yang mudah ditemukan di Google, lalu terus berkembang setelahnya.
+title: Tentang Kami
+description: ajemedia services adalah penyedia jasa pembuatan website, SEO, dan Google Ads yang berbasis di Semarang dan melayani klien di seluruh Indonesia.
+lead: ajemedia services adalah penyedia jasa pembuatan website, SEO, dan Google Ads yang berbasis di Semarang dan melayani klien di seluruh Indonesia. Klien kami meliputi UMKM, perusahaan, lembaga, freelancer, dan mahasiswa.
+facts:
+  - label: Kantor
+    value: Semarang, Jawa Tengah
+  - label: Area layanan
+    value: Seluruh Indonesia
+  - label: Bidang
+    value: Website, SEO, Google Ads
 team:
   - name: Fajar
     nickname: Ajay
     role: Marketing & Sales
-    desc: Teman ngobrol pertamamu. Mendengarkan kebutuhan bisnis, menyusun penawaran, dan memastikan proyek berjalan sesuai kesepakatan.
+    desc: Konsultasi klien, penawaran, dan manajemen proyek.
   - name: Ryan
     role: Teknis & Marketing
-    desc: Membangun website dan ikut menyusun strategi supaya website tidak hanya jadi, tapi juga dilihat orang.
+    desc: Pengembangan website dan strategi pemasaran digital.
   - name: Romi
     role: Teknis & Administrasi
-    desc: Mengerjakan sisi teknis sekaligus mengurus administrasi, dari invoice sampai serah terima akses.
+    desc: Pengembangan website, invoice, dan serah terima akses.
 ---
 
-## Cerita kami
+## Layanan
 
-Banyak pemilik usaha sudah tahu bahwa website penting, tapi ragu memulai: takut mahal, bingung soal domain dan hosting, atau pernah punya website yang akhirnya terbengkalai dan tidak menghasilkan apa-apa.
+- [Pembuatan website](/layanan/jasa-pembuatan-website/): landing page, company profile, toko online, website portfolio, dan website tugas kuliah.
+- [SEO lokal dan Google Maps](/layanan/jasa-seo-google-maps/): pengelolaan Google Business Profile dan optimasi website untuk pencarian.
+- [Google Ads](/layanan/jasa-google-ads/): penyusunan kampanye, pelacakan konversi, dan optimasi berkala.
+- [Maintenance website](/layanan/jasa-maintenance-website/): hosting, backup, pembaruan keamanan, dan perubahan konten rutin.
 
-ajemedia services hadir untuk membuat prosesnya sederhana dan jujur. Harga kami tampilkan terbuka di website. Kamu bisa konsultasi gratis lewat Zoom sebelum memutuskan, dan setiap kesepakatan ditulis jelas: paket, ruang lingkup, jadwal, dan invoice.
+## Cara kerja
 
-Tagline kami: *Helped increase brand awareness and drive business revenue.* Website hanyalah pintu masuk. Yang kami kejar adalah bisnismu lebih mudah ditemukan dan lebih banyak dihubungi calon pelanggan.
+1. Konsultasi awal tanpa biaya melalui Zoom atau WhatsApp, atau tatap muka untuk area Semarang.
+2. Penawaran tertulis yang memuat paket, ruang lingkup, jadwal, dan biaya. Pengerjaan dimulai setelah pembayaran DP 50%.
+3. Pengerjaan sesuai paket, termasuk dua kali revisi.
+4. Pemeriksaan sebelum rilis: tampilan di perangkat seluler, kecepatan, tombol WhatsApp, Google Analytics 4, dan Search Console.
+5. Serah terima seluruh akses setelah pelunasan.
 
-## Prinsip yang kami pegang
+## Kepemilikan aset
 
-- **Semua milikmu.** Domain, website, dan akun Google didaftarkan atas namamu sejak awal. Kami hanya diberi akses.
-- **Tidak ada janji kosong.** Kami tidak menjanjikan ranking nomor 1 di Google. Yang kami janjikan adalah pekerjaan yang jelas dan laporan apa adanya.
-- **Bahasa yang mudah dipahami.** Laporan dibuat untuk owner, tanpa istilah teknis yang membingungkan.
-- **Bisa dilacak.** Setiap website kami pasang Google Analytics dan Search Console, supaya hasilnya terlihat dari data, bukan kira-kira.
+Domain, website, dan akun Google (Analytics, Search Console, dan Business Profile) didaftarkan atas nama klien. Kami bekerja menggunakan akses yang diberikan klien, dan akses tersebut dapat dicabut sewaktu-waktu.
 
-## Di mana kami
+## Pelaporan
 
-Kami berbasis di Semarang dan melayani klien dari seluruh Indonesia secara online. Untuk area Semarang, kita juga bisa bertemu langsung.
+Klien layanan bulanan menerima laporan setiap bulan yang memuat jumlah tampilan, klik, permintaan rute, dan panggilan telepon dari Google.

@@ -734,4 +734,19 @@ body:has(.order[open]) { overflow: hidden; }
 .team-name { margin: 0; font-size: 17px; font-weight: 800; color: var(--navy); }
 .team-role { margin: 2px 0 0; font-size: 13px; font-weight: 700; color: var(--brand); }
 .team-desc { margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
-.about-body { max-width: 760px; margin-top: 12px; }
+.about-body { max-width: 760px; margin-top: 8px; }
+/* Fakta singkat & kontak: label kecil di atas nilai, dalam kotak bergaris */
+.about-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0; margin: 24px 0 0; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; overflow: hidden; }
+.about-facts div { padding: 16px 20px; border-right: 1px solid var(--line); }
+.about-facts div:last-child { border-right: 0; }
+.about-facts dt { font-size: 12px; font-weight: 700; color: var(--muted); }
+.about-facts dd { margin: 4px 0 0; font-size: 16px; font-weight: 700; color: var(--navy); overflow-wrap: anywhere; }
+.about-facts a { color: var(--brand); }
+.about-contact { margin-top: 36px; }
+@media (max-width: 640px) { .about-facts div { border-right: 0; border-bottom: 1px solid var(--line); } .about-facts div:last-child { border-bottom: 0; } }
+/* Kartu tim di kolom sempit: avatar di atas supaya teks tidak terjepit */
+.team-card { flex-direction: column; gap: 12px; }
+/* Kontak: lebar kolom mengikuti isi supaya alamat email tidak terpotong */
+.about-contact .about-facts { display: flex; flex-wrap: wrap; }
+.about-contact .about-facts div { flex: 1 1 auto; }
+.about-contact .about-facts dd { overflow-wrap: normal; }
