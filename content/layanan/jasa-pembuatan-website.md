@@ -32,7 +32,7 @@ Domain didaftarkan atas nama kamu sejak awal, dan semua akun Google (Analytics, 
 
 Domain dan hosting dibayar terpisah dari jasa pembuatan. Harganya bisa kamu lihat di [daftar harga domain & hosting](/#domain-hosting), dan bisa langsung ditambahkan saat memesan paket.
 
-## Cara kerjanya
+## Alur pelayanan
 
 1. **Konsultasi gratis** lewat Zoom atau WhatsApp. Untuk area Semarang, bisa juga bertemu langsung.
 2. **Penawaran dan DP 50%.** Paket, harga, ruang lingkup, dan jadwal disepakati tertulis, invoice dikirim sebagai link.

@@ -96,7 +96,7 @@ export default function Tentang() {
 
       {steps.length > 0 && (
         <section className="ab-section" aria-labelledby="ab-proses">
-          <h2 id="ab-proses" className="svc-h2">Cara kerja</h2>
+          <h2 id="ab-proses" className="svc-h2">Alur Pelayanan</h2>
           <ol className="ab-flow" style={{ '--n': steps.length } as React.CSSProperties}>
             {steps.map((s, i) => (
               <li key={s.title} className="ab-flow-step">
