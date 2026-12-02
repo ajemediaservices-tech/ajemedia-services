@@ -45,4 +45,4 @@ Seluruh isi situs ajemediaservices.com, termasuk teks, desain, maskot roket, log
 
 Ketentuan ini mengacu pada Undang-Undang Nomor 28 Tahun 2014 tentang Hak Cipta. Kami dapat memperbarui ketentuan ini sewaktu-waktu. Perubahan tidak berlaku surut untuk proyek yang sudah disepakati sebelumnya.
 
-Ada pertanyaan tentang ketentuan ini? Hubungi kami lewat WhatsApp 0813-3964-6353 atau email ajemediaservices@gmail.com.
+Ada pertanyaan tentang ketentuan ini? Hubungi kami lewat WhatsApp 0851-1731-3583 atau email ajemediaservices@gmail.com.
