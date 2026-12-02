@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import invoiceSettings from '@/content/invoice.json';
 import { RocketMark } from './Rocket';
 import { SITE_URL, WA_NUMBER } from '@/lib/data';
+import { decodeShare, encodeShare, waDigits } from '@/lib/share';
 
 /*
   Invoice online tanpa server:
@@ -41,19 +42,10 @@ function fresh(): Inv {
   };
 }
 
-function encode(inv: Inv) {
-  const bytes = new TextEncoder().encode(JSON.stringify(inv));
-  let bin = ''; bytes.forEach((b) => { bin += String.fromCharCode(b); });
-  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-}
+const encode = (inv: Inv) => encodeShare(inv);
 function decode(s: string): Inv | null {
-  try {
-    const b64 = s.replace(/-/g, '+').replace(/_/g, '/');
-    const bin = atob(b64);
-    const json = new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
-    const v = JSON.parse(json);
-    return Array.isArray(v.items) ? { ...fresh(), ...v } : null;
-  } catch { return null; }
+  const v = decodeShare<Partial<Inv>>(s);
+  return v && Array.isArray(v.items) ? { ...fresh(), ...v } : null;
 }
 
 function totals(inv: Inv) {
@@ -66,10 +58,7 @@ function totals(inv: Inv) {
   return { subtotal, total, due };
 }
 
-function waNumber(raw: string) {
-  const d = raw.replace(/\D/g, '');
-  return d.startsWith('0') ? '62' + d.slice(1) : d;
-}
+const waNumber = waDigits;
 
 /* Dokumen invoice: dipakai di pratinjau, mode lihat, dan saat dicetak */
 function InvoiceDoc({ inv }: { inv: Inv }) {
@@ -157,6 +146,17 @@ export default function InvoiceApp() {
       const v = decode(h.slice(3));
       if (v) { setInv(v); setMode('view'); } else setMode('bad');
       return;
+    }
+    // Dari halaman brief (#b=...): isi klien & paket otomatis, lalu bersihkan URL
+    if (h.startsWith('#b=')) {
+      const v = decodeShare<Partial<Inv>>(h.slice(3));
+      if (v) {
+        setInv({ ...fresh(), ...v, items: Array.isArray(v.items) && v.items.length ? v.items : fresh().items });
+        window.history.replaceState(null, '', window.location.pathname);
+        setMode('edit');
+        setMsg('Data klien dan paket diisi dari brief. Cek harga sebelum mengirim.');
+        return;
+      }
     }
     try { const raw = localStorage.getItem(DRAFT_KEY); if (raw) setInv({ ...fresh(), ...JSON.parse(raw) }); } catch { /* storage tidak tersedia */ }
     setMode('edit');

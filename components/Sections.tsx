@@ -217,9 +217,13 @@ export function Contact() {
           Kami tidak menjanjikan ranking 1. Yang kami janjikan: bisnismu lebih mudah ditemukan, dan setiap bulan
           kamu tahu persis hasilnya.
         </p>
-        <a href={waLink('Halo ajemedia, saya mau konsultasi.')} target="_blank" rel="noopener noreferrer" className="btn-white">
-          Chat WhatsApp
-        </a>
+        <div className="contact-ctas">
+          <a href="/brief/" className="btn-white">Isi brief proyek</a>
+          <a href={waLink('Halo ajemedia, saya mau konsultasi.')} target="_blank" rel="noopener noreferrer" className="btn-ghost-light">
+            Chat WhatsApp
+          </a>
+        </div>
+        <p className="contact-note">Sudah tahu kebutuhanmu? Isi brief 5 menit, kirim lewat WhatsApp, lalu kita jadwalkan Zoom.</p>
       </div>
       <dl className="promises">
         {promises.map((p) => (
@@ -237,6 +241,7 @@ export function Footer() {
   return (
     <footer className="site-footer container">
       <nav aria-label="Tautan footer" className="footer-links">
+        <a href="/brief/">Brief proyek</a>
         <a href="/artikel/">Artikel</a>
         <a href="/ketentuan/">Ketentuan &amp; Hak Cipta</a>
         <a href="/#rate-card">Harga</a>
