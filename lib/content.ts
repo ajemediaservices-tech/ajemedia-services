@@ -85,7 +85,7 @@ export function getService(slug: string) {
 
 export function getPage(name: string) {
   const { data, html } = readMd(path.join(ROOT, 'pages', `${name}.md`));
-  return { title: String(data.title ?? ''), description: String(data.description ?? ''), updated: toDate(data.updated), html };
+  return { title: String(data.title ?? ''), description: String(data.description ?? ''), updated: toDate(data.updated), html, data };
 }
 
 export function formatDate(iso: string) {

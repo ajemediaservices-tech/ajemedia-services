@@ -49,7 +49,7 @@ export const testimonials: { quote: string; name: string; project: string }[] = 
 
 export const navLinks = [
   { href: '#beranda', label: 'Beranda' },
-  { href: '/layanan/', label: 'Layanan' },
+  { href: '/tentang/', label: 'Tentang Kami' },
   { href: '#rate-card', label: 'Rate Card' },
   { href: '#galeri', label: 'Portofolio' },
   ...(testimonials.length ? [{ href: '#testimoni', label: 'Testimoni' }] : []),

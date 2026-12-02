@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const services = getServices();
   return [
     { url: `${SITE_URL}/`, lastModified: new Date(), changeFrequency: 'weekly', priority: 1 },
+    { url: `${SITE_URL}/tentang/`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/layanan/`, changeFrequency: 'monthly', priority: 0.8 },
     ...services.map((s) => ({ url: `${SITE_URL}/layanan/${s.slug}/`, changeFrequency: 'monthly' as const, priority: 0.8 })),
     { url: `${SITE_URL}/artikel/`, changeFrequency: 'weekly', priority: 0.7 },

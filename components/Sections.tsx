@@ -251,6 +251,7 @@ export function Footer() {
     <footer className="site-footer container">
       <nav aria-label="Tautan footer" className="footer-links">
         <a href="/brief/">Brief proyek</a>
+        <a href="/tentang/">Tentang kami</a>
         <a href="/layanan/">Layanan</a>
         <a href="/artikel/">Artikel</a>
         <a href="/ketentuan/">Ketentuan &amp; Hak Cipta</a>

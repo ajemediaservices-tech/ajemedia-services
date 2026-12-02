@@ -311,6 +311,26 @@ collections:
           - { name: description, label: Ringkasan, widget: text }
           - { name: updated, label: Berlaku sejak, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
           - { name: body, label: Isi, widget: markdown }
+      - name: tentang
+        label: Tentang Kami
+        file: content/pages/tentang.md
+        format: frontmatter
+        fields:
+          - { name: title, label: Judul, widget: string }
+          - { name: description, label: Ringkasan di Google, widget: text }
+          - { name: lead, label: Kalimat pembuka, widget: text }
+          - name: team
+            label: Tim
+            label_singular: Anggota
+            widget: list
+            required: false
+            summary: "{{fields.name}} · {{fields.role}}"
+            fields:
+              - { name: name, label: Nama, widget: string }
+              - { name: nickname, label: Nama panggilan, widget: string, required: false }
+              - { name: role, label: Peran, widget: string }
+              - { name: desc, label: Keterangan singkat, widget: text, required: false }
+          - { name: body, label: Isi, widget: markdown }
       - name: privasi
         label: Kebijakan Privasi
         file: content/pages/privasi.md
