@@ -10,15 +10,19 @@ const TABS = [
   { id: 'cloud', label: 'Cloud Hosting', sub: 'per bulan' },
 ] as const;
 type Tab = (typeof TABS)[number]['id'];
+const DOMAIN_LIMIT = 5;
 
 /* Domain & hosting: tab bergaya ARIA tablist (panah kiri/kanan untuk pindah tab), filter kategori domain,
    tiap item punya tombol pesan lewat WhatsApp dengan pesan otomatis. */
 export default function DomainHosting() {
   const [tab, setTab] = useState<Tab>('domain');
   const [cat, setCat] = useState('Semua');
+  const [allDomains, setAllDomains] = useState(false);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const cats = ['Semua', ...hosting.domainCategories.filter((c) => hosting.domains.some((d) => d.category === c))];
-  const domains = cat === 'Semua' ? hosting.domains : hosting.domains.filter((d) => d.category === cat);
+  const filtered = cat === 'Semua' ? hosting.domains : hosting.domains.filter((d) => d.category === cat);
+  // Awalnya cukup satu baris domain (urutan di admin = urutan prioritas), sisanya lewat "Lihat selengkapnya"
+  const domains = allDomains ? filtered : filtered.slice(0, DOMAIN_LIMIT);
 
   function onKey(e: React.KeyboardEvent, i: number) {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
@@ -59,12 +63,13 @@ export default function DomainHosting() {
         <div role="tabpanel" id="dh-panel-domain" aria-labelledby="dh-tab-domain" className="dh-panel">
           <div className="chips dh-cats" role="group" aria-label="Kategori domain">
             {cats.map((c) => (
-              <button key={c} type="button" className={`chip${cat === c ? ' is-on' : ''}`} aria-pressed={cat === c} onClick={() => setCat(c)}>
+              <button key={c} type="button" className={`chip${cat === c ? ' is-on' : ''}`} aria-pressed={cat === c} onClick={() => { setCat(c); setAllDomains(false); }}>
                 {c}
               </button>
             ))}
           </div>
-          <ul className="dh-domains">
+          <p className="sr-only" aria-live="polite">{allDomains ? `Menampilkan semua ${filtered.length} domain` : `Menampilkan sebagian dari ${filtered.length} domain`}</p>
+          <ul id="dh-domain-list" className={`dh-domains${allDomains ? '' : ' is-short'}`}>
             {domains.map((d) => (
               <li key={d.ext} className="dh-domain">
                 <span className="dh-ext">{d.ext}</span>
@@ -79,6 +84,13 @@ export default function DomainHosting() {
               </li>
             ))}
           </ul>
+          {filtered.length > DOMAIN_LIMIT && (
+            <div className="gallery-more">
+              <button type="button" className="btn-outline" aria-expanded={allDomains} aria-controls="dh-domain-list" onClick={() => setAllDomains((v) => !v)}>
+                {allDomains ? 'Tampilkan lebih sedikit' : `Lihat semua domain (${filtered.length})`}
+              </button>
+            </div>
+          )}
         </div>
       )}
 

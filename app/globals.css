@@ -707,3 +707,5 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   .order-panel, .order::backdrop, .order-opt { animation: none !important; }
 }
 body:has(.order[open]) { overflow: hidden; }
+/* Daftar domain ringkas: di HP (2 kolom) cukup 4 kartu supaya tidak ada kartu sendirian di baris terakhir */
+@media (max-width: 640px) { .dh-domains.is-short .dh-domain:nth-child(n+5) { display: none; } }
