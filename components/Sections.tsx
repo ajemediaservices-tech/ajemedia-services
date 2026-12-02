@@ -3,7 +3,7 @@ import { RocketMark } from './Rocket';
 import Swipe from './Swipe';
 import OrderDialog, { OrderButton } from './OrderDialog';
 import {
-  addons, bundles, features, plans, settings, promises, rates, steps, testimonials, waLink,
+  bundles, features, plans, settings, promises, rates, steps, testimonials, waLink,
 } from '@/lib/data';
 
 /* Judul section rata kiri dengan keterangan di kanan: memberi ritme berbeda dari hero yang besar. */
@@ -66,25 +66,6 @@ export function RateCard() {
           </article>
         ))}
       </Swipe>
-      {addons.length > 0 && (
-        <div className="addons" aria-labelledby="addons-title">
-          <h3 id="addons-title" className="addons-title">Add-on</h3>
-          <ul className="addons-list">
-            {addons.map((a) => (
-              <li key={a.name} className="addon">
-                <div className="addon-main">
-                  <p className="addon-name">{a.name}</p>
-                  <p className="addon-desc">{a.desc}</p>
-                </div>
-                <p className="addon-price"><span className="rate-from">mulai</span>{a.price}{a.unit && <small>{a.unit}</small>}</p>
-                <a className="btn-outline addon-btn" href={waLink(`Halo ajemedia, saya butuh ${a.name.toLowerCase()} untuk website saya. Bisa dibantu hitung harganya?`)} target="_blank" rel="noopener noreferrer">
-                  Tanya harga {a.name.toLowerCase()}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
       {(settings.rateNoticeTitle || settings.rateNoticeBody) && (
         <div className="rate-notice" role="note">
           <span className="rate-notice-icon" aria-hidden="true">i</span>

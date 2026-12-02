@@ -185,22 +185,6 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .rate-excl { margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
 .rate.is-featured .rate-excl { color: #c9dcf7; }
 /* Keterangan biaya di luar harga: ditampilkan jelas, bukan huruf kecil tersembunyi */
-/* Add-on di bawah rate card: satu baris per add-on (nama + keterangan, harga, tombol tanya), bertumpuk di HP */
-.addons { margin-top: 24px; }
-.addons-title { margin: 0 0 10px; font-size: 18px; font-weight: 800; color: var(--navy); }
-.addons-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.addon { display: grid; grid-template-columns: 1fr auto auto; gap: 20px; align-items: center; padding: 18px 20px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
-.addon-main { min-width: 0; }
-.addon-name { margin: 0 0 4px; font-size: 16px; font-weight: 800; color: var(--navy); }
-.addon-desc { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
-.addon-price { margin: 0; font-size: 26px; font-weight: 800; color: var(--brand); white-space: nowrap; }
-.addon-price .rate-from { display: block; }
-.addon-price small { font-size: 14px; font-weight: 600; color: var(--muted); margin-left: 2px; }
-.addon-btn { white-space: nowrap; }
-@media (max-width: 760px) {
-  .addon { grid-template-columns: 1fr; gap: 12px; }
-  .addon-btn { white-space: normal; text-align: center; }
-}
 .rate-notice { display: flex; gap: 12px; align-items: flex-start; margin-top: 20px; padding: 14px 18px; border-radius: 12px; background: #fff; border: 1.5px solid var(--accent); font-size: 14px; line-height: 1.55; color: var(--navy); }
 .rate-notice p { margin: 0; }
 .rate-notice-icon { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--navy); font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; font-style: italic; }
