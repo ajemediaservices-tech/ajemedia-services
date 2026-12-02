@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { RocketMark } from './Rocket';
 import { Footer } from './Sections';
 
 /* Kerangka halaman turunan (artikel, ketentuan, invoice): header ringkas + footer yang sama dengan beranda. */
@@ -9,7 +8,6 @@ export default function SubPage({ children, wide = false }: { children: React.Re
       <header className="sub-header">
         <div className="container sub-header-in">
           <Link href="/" className="brand" aria-label="ajemedia services, ke beranda">
-            <span className="brand-mark"><RocketMark /></span>
             <span className="brand-text">
               <span className="brand-name">ajemedia</span>
               <span className="brand-sub">SERVICES</span>

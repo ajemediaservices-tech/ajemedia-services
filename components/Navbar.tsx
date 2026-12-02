@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { navLinks } from '@/lib/data';
-import { RocketMark } from './Rocket';
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -38,7 +37,6 @@ export default function Navbar() {
     <div className={`nav-wrap ${scrolled ? 'is-scrolled' : ''}`}>
       <nav className="nav container">
         <a href="#beranda" className="brand" aria-label="ajemedia services, ke beranda">
-          <span className="brand-mark"><RocketMark /></span>
           <span className="brand-text">
             <span className="brand-name">ajemedia</span>
             <span className="brand-sub">SERVICES</span>
