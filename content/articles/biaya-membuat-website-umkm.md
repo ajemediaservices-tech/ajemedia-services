@@ -2,6 +2,7 @@
 title: "Berapa Biaya Membuat Website untuk UMKM? Ini Rinciannya"
 description: "Rincian biaya membuat website UMKM: domain, hosting, jasa pembuatan, dan perawatan bulanan, supaya kamu bisa menyiapkan anggaran tanpa kejutan."
 date: 2026-12-01
+category: "Biaya & Paket"
 ---
 
 Pertanyaan pertama hampir semua pemilik usaha sebelum punya website biasanya sama: *habisnya berapa?* Jawabannya tergantung kebutuhan. Tapi komponen biayanya selalu sama, dan kalau sudah paham komponennya, kamu bisa menyusun anggaran dengan tenang.

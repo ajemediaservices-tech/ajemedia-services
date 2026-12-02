@@ -6,7 +6,15 @@ import { marked } from 'marked';
 
 const ROOT = path.join(process.cwd(), 'content');
 
-export type Article = { slug: string; title: string; description: string; date: string; html: string; minutes: number; toc: TocItem[] };
+export type Article = {
+  slug: string; title: string; description: string; date: string; html: string; minutes: number; toc: TocItem[];
+  category: string; city: string;
+};
+
+/** "SEO & Google Maps" -> "seo-google-maps", "Yogyakarta" -> "yogyakarta" */
+export function slugify(v: string) {
+  return v.toLowerCase().normalize('NFKD').replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
 
 function toDate(v: unknown): string {
   const d = v instanceof Date ? v : new Date(String(v ?? ''));
@@ -54,6 +62,8 @@ export function getArticles(): Article[] {
         html,
         minutes,
         toc,
+        category: String(data.category ?? '').trim(),
+        city: String(data.city ?? '').trim(),
       };
     })
     .filter((a): a is Article => !!a && !!a.title)
@@ -62,6 +72,23 @@ export function getArticles(): Article[] {
 
 export function getArticle(slug: string) {
   return getArticles().find((a) => a.slug === slug);
+}
+
+export type Group = { name: string; slug: string; count: number };
+
+// Kategori topik & kota diambil dari artikel yang ada, jadi tidak ada halaman filter yang kosong
+function groupBy(key: 'category' | 'city'): Group[] {
+  const map = new Map<string, number>();
+  getArticles().forEach((a) => { if (a[key]) map.set(a[key], (map.get(a[key]) ?? 0) + 1); });
+  return [...map.entries()].map(([name, count]) => ({ name, slug: slugify(name), count })).sort((a, b) => a.name.localeCompare(b.name, 'id'));
+}
+export const getCategories = () => groupBy('category');
+export const getCities = () => groupBy('city');
+
+/** Artikel lain yang paling dekat: kota yang sama dulu, lalu kategori yang sama, lalu terbaru */
+export function getRelatedArticles(a: Article, n = 3) {
+  const score = (x: Article) => (a.city && x.city === a.city ? 2 : 0) + (a.category && x.category === a.category ? 1 : 0);
+  return getArticles().filter((x) => x.slug !== a.slug).sort((x, y) => score(y) - score(x)).slice(0, n);
 }
 
 export type Service = {

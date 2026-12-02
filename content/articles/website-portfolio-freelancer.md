@@ -2,6 +2,7 @@
 title: "Website Portfolio Freelancer: Isi Wajib supaya Klien Langsung Percaya"
 description: "Isi wajib website portfolio freelancer: galeri karya, paket harga, testimoni, dan tombol kontak supaya calon klien cepat percaya dan order."
 date: 2026-12-02
+category: "Personal Branding"
 ---
 
 Bagi freelancer, portfolio adalah etalase toko. Calon klien tidak bisa mencoba jasamu sebelum membayar, jadi mereka menilai dari karya yang kamu tampilkan. Instagram dan marketplace jasa memang membantu, tapi **website portfolio** memberi satu hal yang tidak dimiliki keduanya: tempat milikmu sendiri, dengan aturanmu sendiri.

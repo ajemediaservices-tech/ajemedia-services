@@ -2,6 +2,7 @@
 title: "Website Portfolio untuk Mahasiswa: Bekal Magang dan Kerja Pertama"
 description: "Kenapa mahasiswa perlu website portfolio, apa saja isinya, dan cara menyusunnya supaya dilirik perekrut saat melamar magang atau kerja pertama."
 date: 2026-12-02
+category: "Personal Branding"
 ---
 
 Saat melamar magang atau kerja pertama, CV mahasiswa sering terlihat mirip satu sama lain: IPK, organisasi, dan beberapa pelatihan. **Website portfolio** membantu kamu tampil beda, karena perekrut bisa langsung melihat apa yang pernah kamu kerjakan, bukan hanya membaca daftar keterampilan.

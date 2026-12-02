@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import SubPage from '@/components/SubPage';
 import { CtaBanner, IconCard, PageBanner, Toc } from '@/components/PageParts';
 import { SITE_URL } from '@/lib/data';
-import { formatDate, getArticle, getArticles } from '@/lib/content';
+import { formatDate, getArticle, getArticles, getRelatedArticles, slugify } from '@/lib/content';
 
 export const dynamicParams = false;
 
@@ -27,7 +27,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 export default function ArticlePage({ params }: { params: { slug: string } }) {
   const a = getArticle(params.slug);
   if (!a) notFound();
-  const others = getArticles().filter((x) => x.slug !== a.slug).slice(0, 3);
+  const others = getRelatedArticles(a, 3);
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -43,9 +43,11 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
     <SubPage wide>
       <nav aria-label="Breadcrumb" className="crumbs">
         <Link href="/">Beranda</Link> / <Link href="/artikel/">Artikel</Link>
+        {a.city && <> / <Link href={`/artikel/kota/${slugify(a.city)}/`}>{a.city}</Link></>}
+        {!a.city && a.category && <> / <Link href={`/artikel/kategori/${slugify(a.category)}/`}>{a.category}</Link></>}
       </nav>
       <PageBanner eyebrow="Artikel" title={a.title} lead={a.description} art={null} compact
-        meta={[formatDate(a.date), `${a.minutes} menit baca`, 'ajemedia services']} />
+        meta={[a.city, a.category, formatDate(a.date), `${a.minutes} menit baca`].filter(Boolean)} />
 
       <div className={`ab-two${a.toc.length >= 3 ? '' : ' is-single'}`}>
         <article className="ab-panel prose" dangerouslySetInnerHTML={{ __html: a.html }} />
@@ -61,7 +63,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
           <h2 id="lainnya" className="svc-h2">Artikel lainnya</h2>
           <ul className="ab-services">
             {others.map((o) => (
-              <li key={o.slug}><IconCard href={`/artikel/${o.slug}/`} icon="page" meta={`${o.minutes} menit baca`} title={o.title} desc={o.description} /></li>
+              <li key={o.slug}><IconCard href={`/artikel/${o.slug}/`} icon={o.city ? 'pin' : 'page'} meta={[o.city, `${o.minutes} menit baca`].filter(Boolean).join(' · ')} title={o.title} desc={o.description} /></li>
             ))}
           </ul>
         </section>

@@ -264,12 +264,14 @@ collections:
     format: frontmatter
     create: true
     slug: "{{slug}}"
-    summary: "{{title}} · {{date}}"
+    summary: "{{title}} · {{city}} · {{date}}"
     sortable_fields: [date, title]
     fields:
       - { name: title, label: Judul, widget: string }
       - { name: description, label: Ringkasan (muncul di Google), widget: text, hint: "1 sampai 2 kalimat, sekitar 120 sampai 155 karakter." }
       - { name: date, label: Tanggal terbit, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+      - { name: category, label: Topik, widget: select, options: ["Website", "Toko Online", "SEO & Google Maps", "Google Ads", "Biaya & Paket", "Personal Branding"] }
+      - { name: city, label: Kota (kosongkan kalau umum), widget: select, required: false, options: ["Surabaya", "Malang", "Semarang", "Jember", "Yogyakarta"], hint: "Kota baru: minta ditambahkan ke daftar ini." }
       - { name: draft, label: Simpan sebagai draft (belum tampil), widget: boolean, default: false, required: false }
       - { name: body, label: Isi artikel, widget: markdown }
 

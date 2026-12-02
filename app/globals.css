@@ -913,3 +913,18 @@ body:has(.order[open]) { overflow: hidden; }
   .ab-facts div:last-child, .ab-facts div:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
   .ab-facts dd { font-size: 15px; }
 }
+/* Filter artikel: dua baris chip (topik, kota) dengan label kecil di kiri */
+.ab-filters { display: grid; gap: 12px; margin-bottom: 22px; }
+.ab-filter-row { display: flex; align-items: center; gap: 12px; }
+.ab-filter-label { flex: none; width: 48px; font-size: 13px; font-weight: 800; color: var(--muted); }
+.ab-filter-row .chips { flex: 1; min-width: 0; }
+.ab-filters .chip:hover { text-decoration: none; }
+@media (max-width: 640px) {
+  .ab-filter-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .ab-filter-row .chips { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 4px; scrollbar-width: none; }
+  .ab-filter-row .chip { flex: none; }
+}
+/* Chip filter berupa link: teks di tengah, dan baris chip tidak boleh melebarkan halaman di HP */
+.ab-filters { grid-template-columns: minmax(0, 1fr); }
+.ab-filter-row { min-width: 0; }
+.ab-filters .chip { display: inline-flex; align-items: center; justify-content: center; }

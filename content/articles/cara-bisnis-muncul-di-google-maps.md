@@ -2,6 +2,7 @@
 title: Cara Agar Bisnis Muncul di Google Maps dan Pencarian Google
 description: Panduan langkah demi langkah membuat dan mengoptimalkan Google Business Profile supaya usahamu muncul di Google Maps dan pencarian sekitar.
 date: 2026-12-01
+category: "SEO & Google Maps"
 draft: false
 ---
 

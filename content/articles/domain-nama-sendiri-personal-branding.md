@@ -2,6 +2,7 @@
 title: "Domain Nama Sendiri untuk Personal Branding: Perlu atau Tidak?"
 description: "Manfaat domain nama sendiri untuk mahasiswa dan freelancer, cara memilih nama dan ekstensi, dan bedanya dengan link Instagram atau Linktree."
 date: 2026-12-02
+category: "Personal Branding"
 ---
 
 Banyak mahasiswa dan freelancer membagikan karya lewat link profil Instagram, Linktree, Behance, atau Google Drive. Semua itu sah dan berguna. Tapi pada titik tertentu, muncul pertanyaan: **perlukah punya domain dengan nama sendiri**, misalnya `namakamu.com`?

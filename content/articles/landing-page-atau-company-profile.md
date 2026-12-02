@@ -2,6 +2,7 @@
 title: "Landing Page atau Company Profile: Mana yang Cocok untuk Bisnismu?"
 description: "Beda landing page dan website company profile, kapan memilih masing-masing, dan cara memutuskan sesuai tujuan bisnis serta anggaran."
 date: 2026-12-01
+category: "Website"
 ---
 
 Dua jenis website yang paling sering ditanyakan pemilik usaha adalah **landing page** dan **company profile**. Keduanya sama-sama website, tapi tujuannya berbeda. Memilih yang tepat bisa menghemat biaya dan membuat hasilnya lebih terasa.
