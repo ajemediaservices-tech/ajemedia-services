@@ -1,6 +1,7 @@
 import Icon from './Icon';
 import { RocketMark } from './Rocket';
 import Swipe from './Swipe';
+import OrderDialog, { OrderButton } from './OrderDialog';
 import {
   addons, bundles, features, plans, settings, promises, rates, steps, testimonials, waLink,
 } from '@/lib/data';
@@ -61,9 +62,7 @@ export function RateCard() {
             <ul className="checklist">
               {r.items.map((it) => <li key={it}>{it}</li>)}
             </ul>
-            <a href={waLink(`Halo ajemedia, saya tertarik paket ${r.name}.`)} target="_blank" rel="noopener noreferrer" className="rate-btn">
-              Pesan {r.name}
-            </a>
+            <OrderButton rate={r.name} className="rate-btn" />
           </article>
         ))}
       </Swipe>
@@ -95,6 +94,7 @@ export function RateCard() {
         </div>
       )}
       {settings.rateExtraNote && <p className="note">{settings.rateExtraNote}</p>}
+      <OrderDialog />
     </section>
   );
 }

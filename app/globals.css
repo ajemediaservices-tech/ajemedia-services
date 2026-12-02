@@ -654,3 +654,72 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   .dh-table th, .dh-table td { padding: 10px 8px; font-size: 13px; }
   .dh-table td:last-child { padding-right: 10px; }
 }
+
+/* Panel add-on saat memesan paket: muncul dari bawah (sheet) di HP, melayang di tengah di laptop.
+   Pilihan masuk berurutan (--i) supaya mata mengikuti daftar dari atas; semua animasi mati saat reduced motion. */
+.order { padding: 0; border: 0; background: transparent; max-width: 560px; width: calc(100% - 32px); max-height: calc(100dvh - 32px); color: var(--navy); overflow: visible; }
+.order::backdrop { background: rgba(11, 42, 91, .55); animation: order-fade .2s ease-out; }
+.order[open] .order-panel { animation: order-in .26s cubic-bezier(.2, .8, .2, 1); }
+.order.is-closing .order-panel { animation: order-out .18s ease-in forwards; }
+.order.is-closing::backdrop { animation: order-fade .18s ease-in reverse forwards; }
+.order-panel { display: flex; flex-direction: column; max-height: calc(100dvh - 32px); background: #fff; border-radius: var(--radius-lg, 20px); box-shadow: var(--elev); overflow: hidden; }
+.order-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; padding: 22px 24px 8px; }
+.order-kicker { margin: 0 0 2px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.order-title { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.4px; }
+.order-x { flex: none; width: 44px; height: 44px; border: 0; border-radius: 12px; background: var(--sky-100); color: var(--navy); font-size: 24px; line-height: 1; cursor: pointer; }
+.order-x:hover { background: var(--line); }
+.order-list { list-style: none; margin: 0; padding: 8px 24px 16px; display: grid; gap: 10px; overflow-y: auto; counter-reset: opt; }
+.order-opt { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1.5px solid var(--line); border-radius: var(--radius-md, 12px); background: #fff; transition: border-color .15s, background-color .15s; animation: order-item .3s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 45ms + 60ms); }
+.order-opt.is-on { border-color: var(--brand); background: var(--sky-50); }
+.order-opt-col { flex-direction: column; align-items: stretch; gap: 0; }
+.order-opt-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.order-opt-name { margin: 0; font-size: 15px; font-weight: 800; }
+.order-opt-desc { margin: 2px 0 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+.order-opt-price { flex: none; font-size: 15px; font-weight: 800; color: var(--brand); white-space: nowrap; }
+.order-opt-price small { font-size: 12px; font-weight: 600; color: var(--muted); }
+.order-check { flex: 1; display: flex; align-items: center; gap: 12px; cursor: pointer; min-height: 44px; }
+.order-check input { flex: none; width: 22px; height: 22px; accent-color: var(--brand); cursor: pointer; }
+.order-stepper { flex: none; display: flex; align-items: center; border: 1.5px solid var(--control-border, #b9cde8); border-radius: 12px; overflow: hidden; }
+.order-stepper button { width: 44px; height: 44px; border: 0; background: #fff; color: var(--brand); font-size: 22px; font-weight: 700; cursor: pointer; }
+.order-stepper button:hover:not(:disabled) { background: var(--sky-100); }
+.order-stepper button:disabled { color: var(--muted); opacity: .45; cursor: not-allowed; }
+.order-stepper output { min-width: 32px; text-align: center; font-weight: 800; font-size: 16px; }
+/* Pilihan domain & hosting membuka dengan tinggi mengalir (grid 0fr -> 1fr), tanpa angka tinggi tetap */
+.order-reveal { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s ease; }
+.order-opt.is-on .order-reveal { grid-template-rows: 1fr; }
+.order-reveal-inner { overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-left: 34px; }
+.order-opt.is-on .order-reveal-inner { padding-top: 12px; }
+.order-field { display: grid; gap: 4px; font-size: 13px; font-weight: 700; }
+.order-field select { font: inherit; font-size: 14px; font-weight: 500; min-height: 44px; padding: 0 10px; border: 1.5px solid var(--control-border, #b9cde8); border-radius: 10px; background: #fff; color: var(--navy); width: 100%; }
+.order-foot { padding: 16px 24px 22px; border-top: 1px solid var(--line); background: #fff; }
+.order-sum { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.order-sum div { display: flex; flex-direction: column; }
+.order-sum dt { font-size: 12px; font-weight: 600; color: var(--muted); }
+.order-sum dd { margin: 0; font-size: 18px; font-weight: 800; color: var(--brand); }
+.order-note { margin: 6px 0 14px; font-size: 12.5px; color: var(--muted); }
+.order-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.order-actions a { flex: 1 1 auto; text-align: center; white-space: nowrap; }
+@keyframes order-in { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes order-out { to { opacity: 0; transform: translateY(14px) scale(.98); } }
+@keyframes order-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes order-item { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) {
+  .order { width: 100%; max-width: none; margin: auto 0 0; max-height: 92dvh; }
+  .order-panel { max-height: 92dvh; border-radius: 20px 20px 0 0; }
+  .order[open] .order-panel { animation-name: order-sheet-in; }
+  .order.is-closing .order-panel { animation-name: order-sheet-out; }
+  .order-head, .order-list, .order-foot { padding-left: 16px; padding-right: 16px; }
+  .order-reveal-inner { grid-template-columns: 1fr; padding-left: 0; }
+  .order-title { font-size: 21px; }
+  .order-foot { padding-top: 12px; padding-bottom: 16px; }
+  .order-sum { gap: 4px 14px; }
+  .order-sum dd { font-size: 15px; }
+  .order-note { margin: 4px 0 10px; }
+  .order-actions a { white-space: normal; flex-basis: 100%; }
+}
+@keyframes order-sheet-in { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes order-sheet-out { to { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .order-panel, .order::backdrop, .order-opt { animation: none !important; }
+}
+body:has(.order[open]) { overflow: hidden; }
