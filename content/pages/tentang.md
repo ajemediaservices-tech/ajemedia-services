@@ -1,7 +1,7 @@
 ---
 title: Tentang Kami
 description: ajemedia services adalah penyedia jasa pembuatan website, SEO, dan Google Ads yang berbasis di Semarang dan melayani klien di seluruh Indonesia.
-lead: ajemedia services adalah penyedia jasa pembuatan website, SEO, dan Google Ads yang berbasis di Semarang dan melayani klien di seluruh Indonesia. Klien kami meliputi UMKM, perusahaan, lembaga, freelancer, dan mahasiswa.
+lead: Penyedia jasa pembuatan website, SEO, dan Google Ads yang berbasis di Semarang dan melayani klien di seluruh Indonesia, dari UMKM, perusahaan, dan lembaga sampai freelancer dan mahasiswa.
 facts:
   - label: Kantor
     value: Semarang, Jawa Tengah
@@ -9,6 +9,25 @@ facts:
     value: Seluruh Indonesia
   - label: Bidang
     value: Website, SEO, Google Ads
+services:
+  - icon: layout
+    title: Pembuatan website
+    desc: Landing page, company profile, toko online, portfolio, dan website tugas kuliah.
+    href: /layanan/jasa-pembuatan-website/
+  - icon: pin
+    title: SEO lokal & Google Maps
+    desc: Pengelolaan Google Business Profile dan optimasi website untuk pencarian.
+    href: /layanan/jasa-seo-google-maps/
+  - icon: target
+    title: Google Ads
+    desc: Penyusunan kampanye, pelacakan konversi, dan optimasi berkala.
+    href: /layanan/jasa-google-ads/
+  - icon: shield
+    title: Maintenance website
+    desc: Hosting, backup, pembaruan keamanan, dan perubahan konten rutin.
+    href: /layanan/jasa-maintenance-website/
+ownership: Domain, website, dan akun Google didaftarkan atas nama klien. Kami bekerja menggunakan akses yang diberikan klien, dan akses tersebut dapat dicabut sewaktu-waktu.
+reporting: Klien layanan bulanan menerima laporan setiap bulan dari data Google, disusun dalam bahasa sehari-hari untuk pemilik usaha.
 team:
   - name: Fajar
     nickname: Ajay
@@ -21,26 +40,3 @@ team:
     role: Teknis & Administrasi
     desc: Pengembangan website, invoice, dan serah terima akses.
 ---
-
-## Layanan
-
-- [Pembuatan website](/layanan/jasa-pembuatan-website/): landing page, company profile, toko online, website portfolio, dan website tugas kuliah.
-- [SEO lokal dan Google Maps](/layanan/jasa-seo-google-maps/): pengelolaan Google Business Profile dan optimasi website untuk pencarian.
-- [Google Ads](/layanan/jasa-google-ads/): penyusunan kampanye, pelacakan konversi, dan optimasi berkala.
-- [Maintenance website](/layanan/jasa-maintenance-website/): hosting, backup, pembaruan keamanan, dan perubahan konten rutin.
-
-## Cara kerja
-
-1. Konsultasi awal tanpa biaya melalui Zoom atau WhatsApp, atau tatap muka untuk area Semarang.
-2. Penawaran tertulis yang memuat paket, ruang lingkup, jadwal, dan biaya. Pengerjaan dimulai setelah pembayaran DP 50%.
-3. Pengerjaan sesuai paket, termasuk dua kali revisi.
-4. Pemeriksaan sebelum rilis: tampilan di perangkat seluler, kecepatan, tombol WhatsApp, Google Analytics 4, dan Search Console.
-5. Serah terima seluruh akses setelah pelunasan.
-
-## Kepemilikan aset
-
-Domain, website, dan akun Google (Analytics, Search Console, dan Business Profile) didaftarkan atas nama klien. Kami bekerja menggunakan akses yang diberikan klien, dan akses tersebut dapat dicabut sewaktu-waktu.
-
-## Pelaporan
-
-Klien layanan bulanan menerima laporan setiap bulan yang memuat jumlah tampilan, klik, permintaan rute, dan panggilan telepon dari Google.

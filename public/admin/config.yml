@@ -318,7 +318,7 @@ collections:
         fields:
           - { name: title, label: Judul, widget: string }
           - { name: description, label: Ringkasan di Google, widget: text }
-          - { name: lead, label: Kalimat pembuka, widget: text }
+          - { name: lead, label: Kalimat pembuka (di banner biru), widget: text }
           - name: facts
             label: Fakta singkat
             label_singular: Fakta
@@ -328,6 +328,19 @@ collections:
             fields:
               - { name: label, label: Label, widget: string }
               - { name: value, label: Isi, widget: string }
+          - name: services
+            label: Kartu layanan
+            label_singular: Layanan
+            widget: list
+            required: false
+            summary: "{{fields.title}}"
+            fields:
+              - { name: icon, label: Ikon, widget: select, options: [layout, page, pin, target, shield, chart, report, globe, store, building, user, cap, key, video] }
+              - { name: title, label: Nama layanan, widget: string }
+              - { name: desc, label: Keterangan, widget: text }
+              - { name: href, label: Link, widget: string, hint: "Contoh: /layanan/jasa-pembuatan-website/" }
+          - { name: ownership, label: Teks kepemilikan aset, widget: text }
+          - { name: reporting, label: Teks pelaporan bulanan, widget: text }
           - name: team
             label: Tim
             label_singular: Anggota
@@ -339,7 +352,7 @@ collections:
               - { name: nickname, label: Nama panggilan, widget: string, required: false }
               - { name: role, label: Peran, widget: string }
               - { name: desc, label: Keterangan singkat, widget: text, required: false }
-          - { name: body, label: Isi, widget: markdown }
+          - { name: body, label: Teks tambahan (opsional), widget: markdown, required: false }
       - name: privasi
         label: Kebijakan Privasi
         file: content/pages/privasi.md
