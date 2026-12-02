@@ -1,6 +1,15 @@
 ---
 order: 3
 title: Jasa Google Ads untuk Hasil yang Lebih Cepat
+icon: target
+short: Google Ads
+facts:
+  - label: Budget iklan
+    value: Dibayar langsung ke Google
+  - label: Budget di atas Rp5 juta
+    value: Jasa 15% dari budget
+  - label: Akun iklan
+    value: Atas nama kamu
 seoTitle: Jasa Google Ads (SEM) Mulai Rp750rb/bulan | ajemedia services
 description: Jasa pengelolaan Google Ads untuk UMKM dan perusahaan. Setup kampanye, pelacakan konversi GA4, dan optimasi rutin. Budget iklan dibayar langsung ke Google.
 lead: SEO butuh waktu, sedangkan iklan Google bisa langsung menampilkan bisnismu ke orang yang sedang mencari. Kami siapkan kampanyenya dan memastikan setiap rupiah bisa dilacak hasilnya.

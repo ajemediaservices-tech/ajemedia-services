@@ -836,3 +836,80 @@ body:has(.order[open]) { overflow: hidden; }
   .ab-panel { padding: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .ab-service:hover { transform: none; } }
+
+/* ===== Halaman turunan bergaya Tentang Kami (layanan, artikel, ketentuan, privasi) ===== */
+.ab-title.is-text { font-size: clamp(28px, 3.6vw, 46px); line-height: 1.15; letter-spacing: -.6px; max-width: 760px; }
+.ab-hero:not(.has-facts) { padding-bottom: 48px; }
+.ab-hero.is-compact { padding-top: 36px; padding-bottom: 40px; }
+.ab-hero.is-compact .ab-eyebrow { font-size: 26px; margin-bottom: 6px; }
+.ab-hero.is-compact .ab-lead { font-size: 16px; }
+.ab-hero-art.is-icon { flex: 0 0 auto; padding: 0 24px; }
+/* Ikon besar di lingkaran kaca: pengganti maskot untuk halaman yang punya topik sendiri */
+.ab-hero-badge { display: grid; place-items: center; width: 150px; height: 150px; border-radius: 50%; background: rgba(255, 255, 255, .14); border: 2px solid rgba(255, 255, 255, .35); color: #fff; box-shadow: 0 0 0 14px rgba(255, 255, 255, .06); }
+.ab-meta { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ab-meta li { padding: 6px 12px; border-radius: 999px; background: rgba(11, 42, 91, .28); font-size: 13px; font-weight: 600; color: #fff; }
+
+.ab-card-meta { margin-top: 14px; font-size: 12.5px; font-weight: 700; color: var(--brand); }
+.ab-service .ab-service-title { margin: 14px 0 0; line-height: 1.3; }
+.ab-card-meta + .ab-service-title { margin-top: 4px; }
+.ab-articles { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+
+/* Isi panjang di panel putih + kolom samping (konsultasi / daftar isi) */
+.ab-two { margin-top: 44px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+.ab-two.is-single { grid-template-columns: minmax(0, 860px); }
+.ab-two > .ab-panel.prose { padding: 36px 40px; }
+.ab-panel.prose > :first-child { margin-top: 0; }
+.prose h2[id] { scroll-margin-top: 96px; }
+.ab-aside { position: sticky; top: 92px; display: grid; gap: 16px; }
+.ab-aside-card { padding: 22px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
+.ab-aside-card.is-blue { border: 0; background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; display: grid; gap: 10px; }
+.ab-aside-title { margin: 0; font-size: 17px; font-weight: 800; color: inherit; }
+.ab-aside-card:not(.is-blue) .ab-aside-title { color: var(--navy); }
+.ab-aside-text { margin: 0 0 4px; font-size: 14px; line-height: 1.55; color: #fff; }
+.ab-aside-card .block { display: flex; justify-content: center; width: 100%; }
+.ab-aside-links { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 4px; }
+.ab-aside-links a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 8px; border-radius: 10px; color: var(--navy); font-size: 14px; font-weight: 700; }
+.ab-aside-links a:hover { background: var(--sky-50); text-decoration: none; }
+.ab-mini-icon { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--sky-100); color: var(--brand); }
+.ab-toc { padding: 22px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
+.ab-toc-title { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .3px; color: var(--muted); }
+.ab-toc ol { margin: 10px 0 0; padding: 0; list-style: none; counter-reset: toc; display: grid; gap: 2px; }
+.ab-toc li { counter-increment: toc; }
+.ab-toc a { display: flex; gap: 10px; padding: 7px 8px; border-radius: 8px; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--navy); }
+.ab-toc a::before { content: counter(toc); flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--sky-100); color: var(--brand); font-size: 12px; font-weight: 800; }
+.ab-toc a:hover { background: var(--sky-50); text-decoration: none; }
+
+/* Banner ajakan konsultasi: navy ke biru brand, maskot kecil, satu tombol */
+.ab-cta { position: relative; overflow: hidden; margin-top: 52px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; padding: 30px 34px; border-radius: var(--radius-lg, 20px); background: linear-gradient(120deg, var(--navy) 0%, var(--brand) 100%); color: #fff; }
+.ab-cta-mark { position: relative; flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 18px; background: rgba(255, 255, 255, .12); }
+.ab-cta-copy { position: relative; flex: 1 1 320px; min-width: 0; }
+.ab-cta h2 { margin: 0; font-size: 22px; font-weight: 800; color: #fff; }
+.ab-cta p { margin: 6px 0 0; font-size: 15px; color: var(--on-dark-muted, #c9dcf7); }
+.ab-cta .btn-white { position: relative; }
+
+@media (max-width: 960px) {
+  .ab-two { grid-template-columns: minmax(0, 1fr); }
+  .ab-aside { position: static; }
+  .ab-aside .ab-toc { display: none; }
+}
+@media (max-width: 640px) {
+  .ab-hero-art.is-icon { display: none; }
+  .ab-two > .ab-panel.prose { padding: 22px 18px; }
+  .ab-cta { padding: 24px 20px; }
+  .ab-cta .btn-white { width: 100%; justify-content: center; }
+  .ab-articles { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  /* Kartu berikon di HP: ikon di kolom kiri setinggi kartu, semua teks (meta, judul, keterangan) di kolom kanan */
+  .ab-service-icon { grid-row: 1 / span 3; align-self: start; }
+  .ab-service > :not(.ab-service-icon) { grid-column: 2; }
+  .ab-card-meta { margin-top: 0; }
+  /* Fakta di HP: 2 kolom supaya tidak memanjang ke bawah */
+  .ab-facts { display: grid; grid-template-columns: 1fr 1fr; }
+  .ab-facts div { border-right: 0; border-bottom: 1px solid var(--line); padding: 14px 16px; }
+  .ab-facts div:nth-child(odd) { border-right: 1px solid var(--line); }
+  .ab-facts div:last-child:nth-child(odd) { grid-column: span 2; border-right: 0; }
+  /* Baris terakhir tanpa garis bawah: item terakhir, dan pasangannya kalau baris itu berisi dua */
+  .ab-facts div:last-child, .ab-facts div:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
+  .ab-facts dd { font-size: 15px; }
+}

@@ -289,6 +289,17 @@ collections:
     fields:
       - { name: order, label: Urutan, widget: number, value_type: int, default: 9 }
       - { name: title, label: Judul halaman (H1), widget: string, hint: "Sebut layanannya dengan kata yang dicari orang, contoh: Jasa Pembuatan Website" }
+      - { name: short, label: Nama singkat (di kartu), widget: string, required: false }
+      - { name: icon, label: Ikon, widget: select, options: [layout, page, pin, target, shield, user, chart, report, globe, store, building, cap, key, video] }
+      - name: facts
+        label: Fakta singkat (di bawah banner)
+        label_singular: Fakta
+        widget: list
+        required: false
+        summary: "{{fields.label}}: {{fields.value}}"
+        fields:
+          - { name: label, label: Label, widget: string }
+          - { name: value, label: Isi, widget: string }
       - { name: seoTitle, label: Judul di Google, widget: string, required: false, hint: "Sekitar 50 sampai 60 karakter. Kosong = pakai judul halaman." }
       - { name: description, label: Ringkasan di Google, widget: text, hint: "1 sampai 2 kalimat, sekitar 120 sampai 155 karakter." }
       - { name: lead, label: Kalimat pembuka, widget: text }

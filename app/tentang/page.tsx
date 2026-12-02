@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import SubPage from '@/components/SubPage';
 import Icon from '@/components/Icon';
-import { RocketHero, RocketMark } from '@/components/Rocket';
-import { SITE_URL, settings, steps, waLink, type IconName } from '@/lib/data';
+import { RocketMark } from '@/components/Rocket';
+import { FlowSteps, PageBanner } from '@/components/PageParts';
+import { SITE_URL, settings, waLink, type IconName } from '@/lib/data';
 import { getPage } from '@/lib/content';
 
 const page = getPage('tentang');
@@ -53,29 +54,7 @@ export default function Tentang() {
     <SubPage wide>
       <nav aria-label="Breadcrumb" className="crumbs"><Link href="/">Beranda</Link></nav>
 
-      <header className="ab-hero">
-        <svg className="ab-poly" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <polygon points="0,0 260,0 120,140" />
-          <polygon points="260,0 520,0 380,110" />
-          <polygon points="120,140 380,110 230,300" />
-          <polygon points="760,0 1000,0 900,120" />
-          <polygon points="1000,0 1200,0 1200,160" />
-          <polygon points="900,120 1200,160 1040,300" />
-          <polygon className="ab-poly-mtn" points="0,420 0,330 180,260 360,340 560,250 760,345 960,270 1200,330 1200,420" />
-        </svg>
-        <div className="ab-hero-copy">
-          <p className="ab-eyebrow">Tentang kami</p>
-          <h1 className="ab-title">ajemedia <span>services</span></h1>
-          {lead && <p className="ab-lead">{lead}</p>}
-        </div>
-        <div className="ab-hero-art"><RocketHero /></div>
-      </header>
-
-      {facts.length > 0 && (
-        <dl className="about-facts ab-facts">
-          {facts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
-        </dl>
-      )}
+      <PageBanner eyebrow="Tentang kami" brandTitle title={<>ajemedia <span>services</span></>} lead={lead} facts={facts} />
 
       {services.length > 0 && (
         <section className="ab-section" aria-labelledby="ab-layanan">
@@ -94,22 +73,7 @@ export default function Tentang() {
         </section>
       )}
 
-      {steps.length > 0 && (
-        <section className="ab-section" aria-labelledby="ab-proses">
-          <h2 id="ab-proses" className="svc-h2">Alur Pelayanan</h2>
-          <ol className="ab-flow" style={{ '--n': steps.length } as React.CSSProperties}>
-            {steps.map((s, i) => (
-              <li key={s.title} className="ab-flow-step">
-                <span className={`ab-flow-dot${i === steps.length - 1 ? ' is-last' : ''}`} aria-hidden="true">
-                  {i === steps.length - 1 ? <RocketMark size={24} /> : i + 1}
-                </span>
-                <span className="ab-flow-title">{s.title}</span>
-                {s.badge && <span className="ab-flow-badge">{s.badge}</span>}
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
+      <FlowSteps />
 
       <div className="ab-split">
         {ownership && (

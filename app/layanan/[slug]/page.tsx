@@ -3,9 +3,12 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import SubPage from '@/components/SubPage';
 import Swipe from '@/components/Swipe';
+import Icon from '@/components/Icon';
 import OrderDialog from '@/components/OrderDialog';
 import { PlanItem, RateItem } from '@/components/Sections';
-import { plans, rates, SITE_URL, waLink } from '@/lib/data';
+import { CtaBanner, FlowSteps, IconCard, PageBanner } from '@/components/PageParts';
+import { plans, rates, SITE_URL, waLink, type IconName } from '@/lib/data';
+import { priceFromLabel } from '@/lib/share';
 import { getArticle, getService, getServices } from '@/lib/content';
 
 export const dynamicParams = false;
@@ -26,8 +29,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 }
 
 /*
-  Halaman satu layanan: judul + ringkasan, isi dari markdown (content/layanan/<slug>.md),
-  kartu harga yang sama dengan beranda (paket website membuka panel add-on), artikel terkait, dan ajakan konsultasi.
+  Halaman satu layanan, gaya sama dengan Tentang Kami: banner biru + ikon layanan, fakta singkat (harga mulai dihitung
+  dari paket yang ditampilkan), kartu harga, isi markdown di panel putih + kotak konsultasi, alur pelayanan, artikel terkait.
 */
 export default function ServicePage({ params }: { params: { slug: string } }) {
   const s = getService(params.slug);
@@ -38,17 +41,17 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
   const others = getServices().filter((x) => x.slug !== s.slug);
   const url = `${SITE_URL}/layanan/${s.slug}/`;
 
+  // "Mulai dari": harga terendah di antara paket yang tampil di halaman ini
+  const prices = [
+    ...myRates.map((r) => ({ label: r.price, n: priceFromLabel(r.price) })),
+    ...myPlans.map((p) => ({ label: `${p.price}/bulan`, n: priceFromLabel(p.price) })),
+  ].filter((x) => x.n > 0).sort((a, b) => a.n - b.n);
+  const facts = [...(prices[0] ? [{ label: 'Mulai dari', value: prices[0].label }] : []), ...s.facts].slice(0, 4);
+
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'Service',
-        name: s.title,
-        description: s.description,
-        url,
-        areaServed: { '@type': 'Country', name: 'Indonesia' },
-        provider: { '@id': `${SITE_URL}/#business` },
-      },
+      { '@type': 'Service', name: s.title, description: s.description, url, areaServed: { '@type': 'Country', name: 'Indonesia' }, provider: { '@id': `${SITE_URL}/#business` } },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
@@ -66,19 +69,10 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
         <Link href="/">Beranda</Link> / <Link href="/layanan/">Layanan</Link>
       </nav>
 
-      <header className="svc-hero">
-        <h1 className="sub-title">{s.title}</h1>
-        {s.lead && <p className="svc-lead">{s.lead}</p>}
-        <div className="svc-actions">
-          <a className="btn-primary" href={waLink(`Halo ajemedia, saya mau konsultasi soal ${s.title.toLowerCase()}.`)} target="_blank" rel="noopener noreferrer">
-            Konsultasi gratis lewat WhatsApp
-          </a>
-          <Link className="btn-outline" href="/brief/">Isi brief proyek</Link>
-        </div>
-      </header>
+      <PageBanner eyebrow="Layanan" title={s.title} lead={s.lead} art={s.icon as IconName} facts={facts} />
 
       {(myRates.length > 0 || myPlans.length > 0) && (
-        <section className="svc-prices" aria-labelledby="svc-harga">
+        <section className="ab-section" aria-labelledby="svc-harga">
           <h2 id="svc-harga" className="svc-h2">Paket dan harga</h2>
           {myRates.length > 0 && (
             <Swipe className="grid-5 svc-grid" label="Paket website, geser untuk melihat paket lain">
@@ -94,39 +88,42 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
         </section>
       )}
 
-      <article className="prose svc-body" dangerouslySetInnerHTML={{ __html: s.html }} />
+      <div className="ab-two">
+        <article className="ab-panel prose" dangerouslySetInnerHTML={{ __html: s.html }} />
+        <aside className="ab-aside" aria-label="Konsultasi dan layanan lain">
+          <div className="ab-aside-card is-blue">
+            <p className="ab-aside-title">Konsultasi gratis</p>
+            <p className="ab-aside-text">Ceritakan kebutuhanmu, kami bantu pilihkan paket yang pas.</p>
+            <a className="btn-white block" href={waLink(`Halo ajemedia, saya mau konsultasi soal ${s.short.toLowerCase()}.`)} target="_blank" rel="noopener noreferrer">Chat WhatsApp</a>
+            <Link className="btn-ghost-light block" href="/brief/">Isi brief proyek</Link>
+          </div>
+          {others.length > 0 && (
+            <nav className="ab-aside-card" aria-label="Layanan lainnya">
+              <p className="ab-aside-title">Layanan lainnya</p>
+              <ul className="ab-aside-links">
+                {others.map((o) => (
+                  <li key={o.slug}><Link href={`/layanan/${o.slug}/`}><span className="ab-mini-icon"><Icon name={o.icon as IconName} size={18} /></span>{o.short}</Link></li>
+                ))}
+              </ul>
+            </nav>
+          )}
+        </aside>
+      </div>
+
+      <FlowSteps />
 
       {related.length > 0 && (
-        <section aria-labelledby="svc-baca" className="article-others">
-          <h2 id="svc-baca">Baca juga</h2>
-          <ul className="article-list">
+        <section aria-labelledby="svc-baca" className="ab-section">
+          <h2 id="svc-baca" className="svc-h2">Baca juga</h2>
+          <ul className="ab-services">
             {related.map((a) => (
-              <li key={a.slug}>
-                <Link href={`/artikel/${a.slug}/`} className="article-card">
-                  <h3>{a.title}</h3>
-                  <p>{a.description}</p>
-                </Link>
-              </li>
+              <li key={a.slug}><IconCard href={`/artikel/${a.slug}/`} icon="page" meta={`${a.minutes} menit baca`} title={a.title} desc={a.description} /></li>
             ))}
           </ul>
         </section>
       )}
 
-      <aside className="article-cta" aria-label="Konsultasi">
-        <h2>Belum yakin paket mana yang cocok?</h2>
-        <p>Ceritakan bisnismu, konsultasi lewat Zoom gratis.</p>
-        <Link href="/#mulai" className="btn-white">Mulai konsultasi</Link>
-      </aside>
-
-      {others.length > 0 && (
-        <nav aria-label="Layanan lainnya" className="svc-others">
-          <h2 className="svc-h2">Layanan lainnya</h2>
-          <ul>
-            {others.map((o) => <li key={o.slug}><Link href={`/layanan/${o.slug}/`}>{o.title}</Link></li>)}
-          </ul>
-        </nav>
-      )}
-
+      <CtaBanner title="Belum yakin paket mana yang cocok?" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
     </SubPage>
   );

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import SubPage from '@/components/SubPage';
+import { CtaBanner, FlowSteps, IconCard, PageBanner } from '@/components/PageParts';
+import type { IconName } from '@/lib/data';
 import { getServices } from '@/lib/content';
 
 export const metadata: Metadata = {
@@ -12,20 +14,22 @@ export const metadata: Metadata = {
 export default function LayananIndex() {
   const services = getServices();
   return (
-    <SubPage>
+    <SubPage wide>
       <nav aria-label="Breadcrumb" className="crumbs"><Link href="/">Beranda</Link></nav>
-      <h1 className="sub-title">Layanan ajemedia services</h1>
-      <p className="svc-lead">Dari website pertama sampai membuat bisnismu mudah ditemukan di Google. Pilih layanan untuk melihat paket, harga, dan cara kerjanya.</p>
-      <ul className="article-list svc-index">
-        {services.map((s) => (
-          <li key={s.slug}>
-            <Link href={`/layanan/${s.slug}/`} className="article-card">
-              <h2>{s.title}</h2>
-              <p>{s.description}</p>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <PageBanner
+        eyebrow="Layanan kami"
+        title="Website, SEO, dan Google Ads dalam satu tim"
+        lead="Dari website pertama sampai bisnismu mudah ditemukan di Google. Pilih layanan untuk melihat paket, harga, dan alur pengerjaannya."
+      />
+      <section className="ab-section" aria-label="Daftar layanan">
+        <ul className="ab-services">
+          {services.map((s) => (
+            <li key={s.slug}><IconCard href={`/layanan/${s.slug}/`} icon={s.icon as IconName} title={s.short} desc={s.description} headingLevel={2} /></li>
+          ))}
+        </ul>
+      </section>
+      <FlowSteps />
+      <CtaBanner />
     </SubPage>
   );
 }

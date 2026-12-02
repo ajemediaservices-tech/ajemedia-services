@@ -1,6 +1,15 @@
 ---
 order: 1
 title: Jasa Pembuatan Website untuk UMKM, Perusahaan, dan Personal
+icon: layout
+short: Pembuatan website
+facts:
+  - label: Pengerjaan
+    value: 1 sampai 10 hari
+  - label: Revisi
+    value: 2 kali
+  - label: Domain & akun
+    value: Atas nama kamu
 seoTitle: Jasa Pembuatan Website Mulai Rp500rb | ajemedia services
 description: Jasa pembuatan website landing page, company profile, toko online, dan portfolio. Siap SEO, tombol WhatsApp, GA4, revisi 2x, domain atas nama kamu.
 lead: Website yang bisa ditemukan di Google, enak dibuka di HP, dan langsung menghubungkan pengunjung ke WhatsApp-mu. Kamu tinggal pilih paket sesuai tujuan.
@@ -31,11 +40,3 @@ Masih bingung memilih antara landing page dan company profile? Baca [perbandinga
 Domain didaftarkan atas nama kamu sejak awal, dan semua akun Google (Analytics, Search Console, Business Profile) dibuat atas namamu. Kami hanya diberi akses untuk mengerjakan. Setelah pelunasan, semua akses diserahkan.
 
 Domain dan hosting dibayar terpisah dari jasa pembuatan. Harganya bisa kamu lihat di [daftar harga domain & hosting](/#domain-hosting), dan bisa langsung ditambahkan saat memesan paket.
-
-## Alur pelayanan
-
-1. **Konsultasi gratis** lewat Zoom atau WhatsApp. Untuk area Semarang, bisa juga bertemu langsung.
-2. **Penawaran dan DP 50%.** Paket, harga, ruang lingkup, dan jadwal disepakati tertulis, invoice dikirim sebagai link.
-3. **Brief dan bahan.** Kirim logo, foto, dan teks lewat [form brief](/brief/).
-4. **Desain dan pengembangan** sesuai paket, dengan revisi 2 kali.
-5. **Cek kualitas dan meluncur.** Kami cek tampilan di HP, kecepatan, tombol WhatsApp, GA4, dan Search Console sebelum website tayang.

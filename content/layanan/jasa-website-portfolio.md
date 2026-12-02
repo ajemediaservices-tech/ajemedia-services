@@ -1,6 +1,15 @@
 ---
 order: 4
 title: Jasa Website Portfolio untuk Freelancer dan Mahasiswa
+icon: user
+short: Website portfolio
+facts:
+  - label: Pengerjaan
+    value: 1 sampai 5 hari
+  - label: Revisi
+    value: 2 kali
+  - label: Domain
+    value: Atas nama kamu
 seoTitle: Jasa Website Portfolio & CV Online | ajemedia services
 description: Jasa pembuatan website portfolio dan CV online untuk freelancer, desainer, dan mahasiswa. Galeri karya, domain nama sendiri, dan tombol kontak WhatsApp.
 lead: Link Instagram dan Google Drive sudah biasa. Website portfolio dengan nama domainmu sendiri membuat karya lebih mudah dilihat dan kamu terlihat lebih serius di mata klien atau perekrut.

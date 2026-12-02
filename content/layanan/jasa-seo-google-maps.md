@@ -1,6 +1,15 @@
 ---
 order: 2
 title: Jasa SEO Lokal dan Google Maps untuk Bisnis
+icon: pin
+short: SEO lokal & Google Maps
+facts:
+  - label: Kontrak minimal
+    value: 3 bulan
+  - label: Laporan
+    value: Setiap bulan
+  - label: Akun Google
+    value: Atas nama kamu
 seoTitle: Jasa SEO Lokal & Google Maps | ajemedia services
 description: Jasa SEO lokal untuk usaha yang ingin muncul di Google Maps dan pencarian sekitar. Kelola Google Business Profile, posting rutin, dan laporan bulanan.
 lead: Saat orang mencari jasa atau toko di sekitar mereka, Google Maps biasanya muncul paling atas. Kami bantu usahamu tampil di sana dengan profil yang lengkap dan aktif.

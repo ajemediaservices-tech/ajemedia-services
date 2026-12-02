@@ -1,6 +1,15 @@
 ---
 order: 5
 title: Jasa Maintenance Website Bulanan
+icon: shield
+short: Maintenance website
+facts:
+  - label: Edit kecil
+    value: 2 kali per bulan
+  - label: Backup
+    value: Rutin
+  - label: Pemantauan
+    value: Cek website down
 seoTitle: Jasa Maintenance Website Rp150rb/bulan | ajemedia services
 description: Jasa maintenance website bulanan. Hosting dan backup rutin, update keamanan, edit kecil 2 kali per bulan, dan pengecekan website down.
 lead: Website yang sudah jadi tetap perlu dirawat. Dengan maintenance bulanan, kamu fokus mengurus bisnis, kami yang menjaga website tetap aman dan bisa dibuka.
