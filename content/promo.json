@@ -2,7 +2,10 @@
   "discount": {
     "title": "Diskon 20%",
     "percent": 20,
-    "packages": ["Landing Page", "Portfolio"],
+    "packages": [
+      "Landing Page",
+      "Portfolio"
+    ],
     "start": "2026-12-03",
     "end": "2026-12-10"
   },
@@ -10,7 +13,10 @@
     "title": "Voucher referral 10%",
     "percent": 10,
     "start": "2026-12-01",
-    "end": "2026-12-31"
+    "end": "2026-12-31",
+    "codes": [
+      "DISKONDES"
+    ]
   },
-  "terms": "Promo tidak bisa digabung: pilih diskon 20% atau voucher referral 10%, salah satu saja. Potongan berlaku untuk biaya pembuatan website, tidak termasuk domain, hosting, dan layanan bulanan. Kode referral dicek oleh tim kami sebelum invoice dibuat."
+  "terms": "Promo tidak bisa digabung: pilih diskon 20% atau voucher referral 10%, salah satu saja. Potongan berlaku untuk biaya pembuatan website, tidak termasuk domain, hosting, dan layanan bulanan. Voucher referral hanya berlaku untuk kode resmi dari ajemedia services."
 }

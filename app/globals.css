@@ -988,3 +988,9 @@ body:has(.order[open]) { overflow: hidden; }
   /* Ruang untuk bar tombol bawah (±70px) dan tombol roket supaya teks footer tidak tertutup */
   .site-footer { padding-bottom: 120px; }
 }
+/* Status kode referral: hijau kalau berlaku, merah kalau tidak */
+.order-refcode-status { min-height: 18px; font-size: 12.5px; font-weight: 700; }
+.order-refcode-status.is-ok { color: var(--success, #1d7a45); }
+.order-refcode-status.is-bad { color: var(--danger, #a12a2a); }
+.order-refcode input[aria-invalid="true"] { border-color: var(--danger, #a12a2a); }
+.inv-promo-bad { flex-basis: 100%; font-size: 13px; font-weight: 700; color: var(--danger, #a12a2a); }

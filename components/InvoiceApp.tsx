@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import invoiceSettings from '@/content/invoice.json';
 import { RocketMark } from './Rocket';
 import { SITE_URL, WA_NUMBER, rates } from '@/lib/data';
-import { cut, discountPromo, referralPromo } from '@/lib/promo';
+import { cut, discountPromo, isValidReferral, referralPromo } from '@/lib/promo';
 import { decodeShare, encodeShare, waDigits } from '@/lib/share';
 
 /*
@@ -329,12 +329,13 @@ export default function InvoiceApp({ area = 'admin' }: { area?: 'admin' | 'clien
             {referralPromo && (
               <span className="inv-promo-ref">
                 <input aria-label="Kode referral klien" placeholder="Kode referral" value={refCode} onChange={(e) => setRefCode(e.target.value.toUpperCase().slice(0, 24))} />
-                <button type="button" className="chip" disabled={!refCode.trim()} onClick={() => applyPromo(referralPromo!.percent, `Referral ${refCode.trim()}`, null)}>
+                <button type="button" className="chip" disabled={!isValidReferral(refCode)} title={refCode.trim() && !isValidReferral(refCode) ? 'Kode tidak berlaku' : undefined} onClick={() => applyPromo(referralPromo!.percent, `Referral ${refCode.trim()}`, null)}>
                   {referralPromo.title}
                 </button>
               </span>
             )}
             {inv.discount > 0 && <button type="button" className="chip" onClick={() => setInv((p) => ({ ...p, discount: 0, discountLabel: '' }))}>Hapus diskon</button>}
+            {refCode.trim() && !isValidReferral(refCode) && <span className="inv-promo-bad" role="alert">Kode {refCode.trim()} tidak berlaku.</span>}
           </div>
           {promoMsg && <p className="bf-hint" role="status">{promoMsg}</p>}
           <label>Diskon (Rp)<input inputMode="numeric" value={inv.discount ? inv.discount.toLocaleString('id-ID') : ''} onChange={(e) => set('discount', num(e.target.value))} /></label>

@@ -8,7 +8,7 @@ import { priceFromLabel } from './share';
 */
 export type Period = { start: string; end: string };
 export type DiscountPromo = Period & { title: string; percent: number; packages: string[] };
-export type ReferralPromo = Period & { title: string; percent: number };
+export type ReferralPromo = Period & { title: string; percent: number; codes?: string[] };
 
 const p = promoJson as { discount?: DiscountPromo; referral?: ReferralPromo; terms?: string };
 export const discountPromo = p.discount && p.discount.percent > 0 ? p.discount : null;
@@ -40,4 +40,10 @@ const BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'O
 export function shortDate(d: string) {
   const [, m, day] = d.split('-').map(Number);
   return `${day} ${BULAN[m - 1]}`;
+}
+
+/** Hanya kode yang terdaftar di promo.json yang mendapat potongan (huruf besar/kecil tidak berpengaruh) */
+export function isValidReferral(code: string) {
+  const c = code.trim().toUpperCase();
+  return !!c && !!referralPromo?.codes?.some((x) => x.trim().toUpperCase() === c);
 }

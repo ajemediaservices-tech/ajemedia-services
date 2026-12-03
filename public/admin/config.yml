@@ -299,6 +299,7 @@ collections:
             fields:
               - { name: title, label: Nama promo, widget: string, hint: "Contoh: Voucher referral 10%" }
               - { name: percent, label: Persen potongan (0 = mati), widget: number, value_type: int, min: 0, max: 90 }
+              - { name: codes, label: Kode yang berlaku, widget: list, hint: "Hanya kode di daftar ini yang mendapat potongan. Contoh: DISKONDES" }
               - { name: start, label: Mulai, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
               - { name: end, label: Berakhir (hari terakhir), widget: datetime, time_format: false, format: "YYYY-MM-DD" }
           - { name: terms, label: Syarat promo, widget: text }

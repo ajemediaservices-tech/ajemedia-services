@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { addons, hosting, plans, rates, waLink } from '@/lib/data';
 import { priceFromLabel } from '@/lib/share';
-import { cut, discountFor, isActive, promoTerms, referralPromo, shortDate } from '@/lib/promo';
+import { cut, discountFor, isActive, isValidReferral, promoTerms, referralPromo, shortDate } from '@/lib/promo';
 
 /*
   Saat tombol "Pesan <paket>" di rate card diklik, panel ini muncul dan menawarkan add-on
@@ -86,9 +86,10 @@ export default function OrderDialog() {
   const refPromo = isActive(referralPromo, now) ? referralPromo : null;
   const base = rate ? priceFromLabel(rate.price) : 0;
   const code = refCode.trim().toUpperCase();
+  const codeOk = isValidReferral(code);
   const saving =
     promo === 'discount' && disc ? cut(base, disc.percent)
-      : promo === 'referral' && refPromo && code ? cut(base, refPromo.percent)
+      : promo === 'referral' && refPromo && codeOk ? cut(base, refPromo.percent)
         : 0;
   const oneTime = base - saving + pages * pagePrice;
   const yearly = wantDomain && domain ? domain.price : 0;
@@ -101,7 +102,7 @@ export default function OrderDialog() {
   chosenPlans.forEach((p) => lines.push(`- ${p.name} (${p.price}/bulan)`));
   const promoLine =
     promo === 'discount' && disc ? `Promo: ${disc.title} paket ${rateName} (potongan ${rp(saving)}).\n\n`
-      : promo === 'referral' && refPromo && code ? `Kode referral: ${code} (${refPromo.title}, potongan ${rp(saving)}, mohon dicek).\n\n`
+      : promo === 'referral' && refPromo && codeOk ? `Kode referral: ${code} (${refPromo.title}, potongan ${rp(saving)}).\n\n`
         : '';
   const message =
     `Halo ajemedia, saya mau pesan paket ${rateName}${rate ? ` (mulai ${rate.price})` : ''}.\n\n` +
@@ -150,7 +151,11 @@ export default function OrderDialog() {
             )}
             {promo === 'referral' && refPromo && (
               <label className="order-field order-refcode">Kode referral
-                <input value={refCode} onChange={(e) => setRefCode(e.target.value.slice(0, 24))} placeholder="Contoh: AJEMEDIA-DES" autoCapitalize="characters" autoComplete="off" />
+                <input value={refCode} onChange={(e) => setRefCode(e.target.value.slice(0, 24))} placeholder="Masukkan kode referral" autoCapitalize="characters" autoComplete="off"
+                  aria-invalid={!!code && !codeOk} aria-describedby="refcode-status" />
+                <span id="refcode-status" className={`order-refcode-status${code ? (codeOk ? ' is-ok' : ' is-bad') : ''}`} aria-live="polite">
+                  {!code ? '' : codeOk ? `Kode berlaku, potongan ${refPromo.percent}%.` : 'Kode tidak berlaku, tidak ada potongan.'}
+                </span>
               </label>
             )}
             <label className={`order-promo-opt${promo === 'none' ? ' is-on' : ''}`}>
