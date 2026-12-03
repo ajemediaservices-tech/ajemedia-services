@@ -248,20 +248,40 @@ export function Contact() {
   );
 }
 
+/* Footer: kartu putih berisi merek + kontak, tiga kelompok link, lalu baris hak cipta.
+   Di HP link jadi 2 kolom rata kiri, dan ada ruang bawah supaya tidak tertutup bar tombol & tombol roket. */
+const FOOTER_GROUPS: { title: string; links: [string, string][] }[] = [
+  { title: 'Layanan', links: [['/#rate-card', 'Harga'], ['/layanan/', 'Semua layanan'], ['/brief/', 'Brief proyek']] },
+  { title: 'Perusahaan', links: [['/tentang/', 'Tentang kami'], ['/artikel/', 'Artikel']] },
+  { title: 'Legal', links: [['/ketentuan/', 'Ketentuan & Hak Cipta'], ['/privasi/', 'Kebijakan Privasi']] },
+];
+
 export function Footer() {
   return (
     <footer className="site-footer container">
-      <nav aria-label="Tautan footer" className="footer-links">
-        <a href="/brief/">Brief proyek</a>
-        <a href="/tentang/">Tentang kami</a>
-        <a href="/layanan/">Layanan</a>
-        <a href="/artikel/">Artikel</a>
-        <a href="/ketentuan/">Ketentuan &amp; Hak Cipta</a>
-        <a href="/privasi/">Kebijakan Privasi</a>
-        <a href="/#rate-card">Harga</a>
-      </nav>
-      <p>© {new Date().getFullYear()} ajemedia services. Hak cipta dilindungi. Jasa website, SEO &amp; Google Ads untuk seluruh Indonesia, berbasis di Semarang.</p>
-      <p>Harga dapat berubah. Budget iklan dibayar langsung ke Google/Meta.</p>
+      <div className="ft-card">
+        <div className="ft-brand">
+          <a href="/" className="ft-logo" aria-label="ajemedia services, ke beranda">ajemedia<span>SERVICES</span></a>
+          <p className="ft-desc">Jasa website, SEO &amp; Google Ads untuk seluruh Indonesia, berbasis di Semarang.</p>
+          <ul className="ft-contact">
+            <li><span>WhatsApp</span><a href={waLink('Halo ajemedia, saya mau konsultasi.')} target="_blank" rel="noopener noreferrer">{settings.waNumber}</a></li>
+            <li><span>Email</span><a href="mailto:ajemediaservices@gmail.com">ajemediaservices@gmail.com</a></li>
+            <li><span>Instagram</span><a href="https://www.instagram.com/ajemediaservices/" target="_blank" rel="noopener noreferrer">@ajemediaservices</a></li>
+          </ul>
+        </div>
+        <nav aria-label="Tautan footer" className="ft-nav">
+          {FOOTER_GROUPS.map((g) => (
+            <div key={g.title} className="ft-group">
+              <p className="ft-title">{g.title}</p>
+              <ul>{g.links.map(([href, label]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
+            </div>
+          ))}
+        </nav>
+      </div>
+      <div className="ft-bottom">
+        <p>© {new Date().getFullYear()} ajemedia services. Hak cipta dilindungi.</p>
+        <p>Harga dapat berubah. Budget iklan dibayar langsung ke Google/Meta.</p>
+      </div>
     </footer>
   );
 }
