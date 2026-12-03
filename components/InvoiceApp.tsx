@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import invoiceSettings from '@/content/invoice.json';
 import { RocketMark } from './Rocket';
-import { SITE_URL, WA_NUMBER } from '@/lib/data';
+import { SITE_URL, WA_NUMBER, rates } from '@/lib/data';
+import { cut, discountPromo, referralPromo } from '@/lib/promo';
 import { decodeShare, encodeShare, waDigits } from '@/lib/share';
 
 /*
@@ -21,7 +22,7 @@ type Stage = 'DP 50%' | 'Pelunasan' | 'Pembayaran penuh' | 'Lunas';
 type Inv = {
   no: string; date: string; due: string;
   client: string; clientWa: string; clientInfo: string;
-  items: Item[]; discount: number; stage: Stage; paidBefore: number; notes: string;
+  items: Item[]; discount: number; discountLabel?: string; stage: Stage; paidBefore: number; notes: string;
 };
 
 const STAGES: Stage[] = ['DP 50%', 'Pelunasan', 'Pembayaran penuh', 'Lunas'];
@@ -106,7 +107,7 @@ function InvoiceDoc({ inv }: { inv: Inv }) {
 
       <div className="inv-sum">
         <div><span>Subtotal</span><span>{rp(subtotal)}</span></div>
-        {inv.discount > 0 && <div><span>Diskon</span><span>-{rp(inv.discount)}</span></div>}
+        {inv.discount > 0 && <div><span>{inv.discountLabel ? `Diskon (${inv.discountLabel})` : 'Diskon'}</span><span>-{rp(inv.discount)}</span></div>}
         <div className="inv-total"><span>Total proyek</span><span>{rp(total)}</span></div>
         {inv.stage === 'Pelunasan' && inv.paidBefore > 0 && <div><span>Sudah dibayar</span><span>-{rp(inv.paidBefore)}</span></div>}
         {inv.stage !== 'Lunas' && <div className="inv-due"><span>Tagihan {inv.stage === 'DP 50%' ? 'DP 50%' : 'saat ini'}</span><span>{rp(due)}</span></div>}
@@ -210,6 +211,25 @@ export default function InvoiceApp({ area = 'admin' }: { area?: 'admin' | 'clien
   const linkPending = !shortReady && shortState === 'busy';
   const bankMissing = [invoiceSettings.bankName, invoiceSettings.accountNumber, invoiceSettings.accountName].some(hasPlaceholder);
   const set = <K extends keyof Inv>(k: K, v: Inv[K]) => setInv((p) => ({ ...p, [k]: v }));
+  // Promo dihitung dari baris paket website saja (nama paket di rate card), bukan domain, hosting, atau layanan bulanan.
+  // Menerapkan promo baru selalu mengganti promo lama, karena diskon dan referral tidak bisa digabung.
+  const [promoMsg, setPromoMsg] = useState('');
+  const [refCode, setRefCode] = useState('');
+  function applyPromo(percent: number, label: string, onlyPackages: string[] | null) {
+    const names = onlyPackages ?? rates.map((r) => r.name);
+    const hit = (it: Item) => names.some((n) => it.desc.toLowerCase().includes(n.toLowerCase()));
+    const base = inv.items.filter(hit).reduce((s, it) => s + (Number(it.qty) || 0) * (Number(it.price) || 0), 0);
+    // Label menyebut paket yang benar-benar ada di invoice, misalnya "Diskon 20% Landing Page"
+    const matched = names.filter((n) => inv.items.some((it) => it.desc.toLowerCase().includes(n.toLowerCase())));
+    if (onlyPackages) label = `${label} ${matched.join(' & ')}`;
+    if (!base) {
+      setPromoMsg(`Tidak ada item yang namanya memuat paket ${names.join(' / ')}. Tulis nama paket di keterangan item, atau isi diskon manual.`);
+      return;
+    }
+    setInv((p) => ({ ...p, discount: cut(base, percent), discountLabel: label }));
+    setPromoMsg(`${label}: potongan ${rp(cut(base, percent))} dari ${rp(base)}.`);
+  }
+
   const setItem = (i: number, patch: Partial<Item>) => setInv((p) => ({ ...p, items: p.items.map((it, j) => (j === i ? { ...it, ...patch } : it)) }));
   const flash = (t: string) => { setMsg(t); window.setTimeout(() => setMsg(''), 3000); };
   const num = (v: string) => Number(v.replace(/\D/g, '')) || 0;
@@ -299,7 +319,26 @@ export default function InvoiceApp({ area = 'admin' }: { area?: 'admin' | 'clien
             </div>
           ))}
           <button type="button" className="btn-outline inv-add" onClick={() => set('items', [...inv.items, { desc: '', qty: 1, price: 0 }])}>+ Tambah item</button>
+          <div className="inv-promo" role="group" aria-label="Terapkan promo">
+            <span className="inv-promo-label">Promo (pilih salah satu)</span>
+            {discountPromo && (
+              <button type="button" className="chip" onClick={() => applyPromo(discountPromo!.percent, discountPromo!.title, discountPromo!.packages)}>
+                {discountPromo.title}
+              </button>
+            )}
+            {referralPromo && (
+              <span className="inv-promo-ref">
+                <input aria-label="Kode referral klien" placeholder="Kode referral" value={refCode} onChange={(e) => setRefCode(e.target.value.toUpperCase().slice(0, 24))} />
+                <button type="button" className="chip" disabled={!refCode.trim()} onClick={() => applyPromo(referralPromo!.percent, `Referral ${refCode.trim()}`, null)}>
+                  {referralPromo.title}
+                </button>
+              </span>
+            )}
+            {inv.discount > 0 && <button type="button" className="chip" onClick={() => setInv((p) => ({ ...p, discount: 0, discountLabel: '' }))}>Hapus diskon</button>}
+          </div>
+          {promoMsg && <p className="bf-hint" role="status">{promoMsg}</p>}
           <label>Diskon (Rp)<input inputMode="numeric" value={inv.discount ? inv.discount.toLocaleString('id-ID') : ''} onChange={(e) => set('discount', num(e.target.value))} /></label>
+          <label>Keterangan diskon (opsional)<input value={inv.discountLabel ?? ''} placeholder="Contoh: Diskon 20% Landing Page" onChange={(e) => setInv((p) => ({ ...p, discountLabel: e.target.value }))} /></label>
           <label>Catatan (opsional)<textarea rows={2} value={inv.notes} onChange={(e) => set('notes', e.target.value)} /></label>
         </fieldset>
 

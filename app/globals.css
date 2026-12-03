@@ -928,3 +928,36 @@ body:has(.order[open]) { overflow: hidden; }
 .ab-filters { grid-template-columns: minmax(0, 1fr); }
 .ab-filter-row { min-width: 0; }
 .ab-filters .chip { display: inline-flex; align-items: center; justify-content: center; }
+
+/* ===== Promo kampanye ===== */
+/* Isi panel pesan (promo + add-on) jadi satu area gulir, header dan ringkasan biaya tetap terlihat */
+.order-body { flex: 1; min-height: 0; overflow-y: auto; }
+.order-body .order-list { overflow: visible; }
+.order-promo { margin: 8px 24px 4px; padding: 14px 16px; border: 1.5px solid var(--accent); border-radius: var(--radius-md, 12px); background: var(--warn-bg, #fff4df); display: grid; gap: 8px; min-width: 0; }
+.order-promo legend { padding: 0 6px; font-size: 14px; font-weight: 800; color: var(--navy); }
+.order-promo legend span { font-weight: 600; color: var(--warn-ink, #6b4200); }
+.order-promo-opt { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 12px; border-radius: 10px; background: #fff; border: 1.5px solid transparent; font-size: 14px; color: var(--navy); cursor: pointer; }
+.order-promo-opt.is-on { border-color: var(--brand); }
+.order-promo-opt input { flex: none; width: 20px; height: 20px; accent-color: var(--brand); cursor: pointer; }
+.order-refcode input { min-height: 44px; padding: 0 12px; border: 1.5px solid var(--control-border, #b9cde8); border-radius: 10px; font: inherit; font-size: 15px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--navy); background: #fff; }
+.order-promo-terms { margin: 2px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--warn-ink, #6b4200); }
+@media (max-width: 640px) { .order-promo { margin-left: 16px; margin-right: 16px; } }
+
+/* Harga diskon di kartu paket: label amber di atas harga, harga normal dicoret kecil */
+.promo-tag { align-self: flex-start; margin: 4px 0 -2px; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: var(--navy); font-size: 12px; font-weight: 800; }
+.rate-from s { margin-left: 4px; font-weight: 600; opacity: .8; }
+.rate.is-featured .promo-tag { color: var(--navy); }
+
+/* Pita promo di atas rate card */
+.promo-banner { display: flex; gap: 14px; align-items: flex-start; margin: 0 0 22px; padding: 16px 20px; border-radius: var(--radius); background: var(--warn-bg, #fff4df); border: 1.5px solid var(--accent); color: var(--navy); }
+.promo-banner-icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--accent); color: var(--navy); font-size: 20px; font-weight: 800; }
+.promo-banner-title { margin: 0; font-size: 16px; font-weight: 800; }
+.promo-banner ul { margin: 6px 0 0; padding-left: 18px; font-size: 14.5px; line-height: 1.55; }
+.promo-banner-terms { margin: 8px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--warn-ink, #6b4200); }
+/* Tombol promo di form invoice admin */
+.inv-promo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.inv-promo-label { flex-basis: 100%; font-size: 14px; font-weight: 700; color: var(--navy); }
+.inv-promo-ref { display: inline-flex; gap: 6px; align-items: center; }
+.inv-promo-ref input { width: 150px; min-height: 44px; padding: 0 10px; border: 1.5px solid var(--control-border, #b9cde8); border-radius: 10px; font: inherit; font-size: 14px; }
+.inv-promo .chip:disabled { opacity: .5; cursor: not-allowed; }
+.promo-tag + .rate-price { font-size: 28px; }

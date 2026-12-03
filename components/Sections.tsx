@@ -2,6 +2,7 @@ import Icon from './Icon';
 import { RocketMark } from './Rocket';
 import Swipe from './Swipe';
 import OrderDialog, { OrderButton } from './OrderDialog';
+import { PromoBanner, PromoPrice } from './Promo';
 import {
   bundles, features, plans, settings, promises, rates, steps, testimonials, waLink,
 } from '@/lib/data';
@@ -49,7 +50,7 @@ export function RateItem({ r }: { r: (typeof rates)[number] }) {
       <span className="rate-icon"><Icon name={r.icon} size={24} /></span>
       <h3>{r.name}</h3>
       <p className="rate-fit">{r.fit}</p>
-      <p className="rate-price"><span className="rate-from">mulai</span>{r.price}</p>
+      <PromoPrice rate={r.name} price={r.price} />
       {settings.rateExcl && <p className="rate-excl">{settings.rateExcl}</p>}
       <p className="rate-time">{r.time}</p>
       <ul className="checklist">
@@ -91,6 +92,7 @@ export function RateCard() {
         title="Harga jasa pembuatan website"
         lead="Semua paket sudah termasuk tampilan mobile, tombol WhatsApp, setup GA4, Search Console, Google Business, SEO dasar, dan revisi 2x."
       />
+      <PromoBanner />
       <Swipe className="grid-5" label="Rate card website, geser untuk melihat paket lain">
         {rates.map((r) => <RateItem key={r.name} r={r} />)}
       </Swipe>

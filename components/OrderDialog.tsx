@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { addons, hosting, plans, rates, waLink } from '@/lib/data';
 import { priceFromLabel } from '@/lib/share';
+import { cut, discountFor, isActive, promoTerms, referralPromo, shortDate } from '@/lib/promo';
 
 /*
   Saat tombol "Pesan <paket>" di rate card diklik, panel ini muncul dan menawarkan add-on
@@ -45,13 +46,21 @@ export default function OrderDialog() {
   const [hostingName, setHostingName] = useState('');
   const [monthly, setMonthly] = useState<string[]>([]);
   const [closing, setClosing] = useState(false);
+  // Promo: diskon paket ATAU kode referral, tidak bisa keduanya
+  const [now, setNow] = useState<Date | null>(null);
+  const [promo, setPromo] = useState<'discount' | 'referral' | 'none'>('none');
+  const [refCode, setRefCode] = useState('');
 
   const rate = rates.find((r) => r.name === rateName);
   const defaultHosting = (hosting.shared.find((h) => h.featured) ?? hosting.shared[0])?.name ?? '';
 
   useEffect(() => {
     const open = (e: Event) => {
-      setRateName((e as CustomEvent<string>).detail);
+      const name = (e as CustomEvent<string>).detail;
+      const t = new Date();
+      setRateName(name); setNow(t); setRefCode('');
+      // Kalau paketnya sedang diskon, diskon dipilih lebih dulu karena potongannya lebih besar
+      setPromo(discountFor(name, t) ? 'discount' : 'none');
       setPages(0); setWantDomain(false); setDomainExt(hosting.domains.some((d) => d.ext === '.com') ? '.com' : hosting.domains[0]?.ext ?? '');
       setHostingName(defaultHosting); setMonthly([]); setClosing(false);
       ref.current?.showModal();
@@ -73,7 +82,15 @@ export default function OrderDialog() {
   const host = hosting.shared.find((h) => h.name === hostingName);
   const chosenPlans = plans.filter((p) => monthly.includes(p.name));
 
-  const oneTime = (rate ? priceFromLabel(rate.price) : 0) + pages * pagePrice;
+  const disc = discountFor(rateName, now);
+  const refPromo = isActive(referralPromo, now) ? referralPromo : null;
+  const base = rate ? priceFromLabel(rate.price) : 0;
+  const code = refCode.trim().toUpperCase();
+  const saving =
+    promo === 'discount' && disc ? cut(base, disc.percent)
+      : promo === 'referral' && refPromo && code ? cut(base, refPromo.percent)
+        : 0;
+  const oneTime = base - saving + pages * pagePrice;
   const yearly = wantDomain && domain ? domain.price : 0;
   const perMonth = (wantDomain && host ? host.price : 0) + chosenPlans.reduce((s, p) => s + priceFromLabel(p.price), 0);
 
@@ -82,8 +99,13 @@ export default function OrderDialog() {
   if (wantDomain && domain) lines.push(`- Domain ${domain.ext} (${rp(domain.price)}/tahun)`);
   if (wantDomain && host) lines.push(`- Hosting ${host.name} (${rp(host.price)}/bulan)`);
   chosenPlans.forEach((p) => lines.push(`- ${p.name} (${p.price}/bulan)`));
+  const promoLine =
+    promo === 'discount' && disc ? `Promo: ${disc.title} paket ${rateName} (potongan ${rp(saving)}).\n\n`
+      : promo === 'referral' && refPromo && code ? `Kode referral: ${code} (${refPromo.title}, potongan ${rp(saving)}, mohon dicek).\n\n`
+        : '';
   const message =
     `Halo ajemedia, saya mau pesan paket ${rateName}${rate ? ` (mulai ${rate.price})` : ''}.\n\n` +
+    promoLine +
     (lines.length ? `Add-on:\n${lines.join('\n')}\n\n` : 'Tanpa add-on.\n\n') +
     `Estimasi awal: pembuatan mulai ${rp(oneTime)}` +
     (yearly ? `, domain ${rp(yearly)}/tahun` : '') +
@@ -109,6 +131,35 @@ export default function OrderDialog() {
           </div>
           <button type="button" className="order-x" aria-label="Tutup" onClick={close}>×</button>
         </header>
+
+        <div className="order-body">
+        {(disc || refPromo) && (
+          <fieldset className="order-promo">
+            <legend>Pakai promo <span>(pilih salah satu)</span></legend>
+            {disc && (
+              <label className={`order-promo-opt${promo === 'discount' ? ' is-on' : ''}`}>
+                <input type="radio" name="promo" checked={promo === 'discount'} onChange={() => setPromo('discount')} />
+                <span><strong>{disc.title}</strong> paket {rateName}, s.d. {shortDate(disc.end)}</span>
+              </label>
+            )}
+            {refPromo && (
+              <label className={`order-promo-opt${promo === 'referral' ? ' is-on' : ''}`}>
+                <input type="radio" name="promo" checked={promo === 'referral'} onChange={() => setPromo('referral')} />
+                <span><strong>{refPromo.title}</strong> dengan kode referral</span>
+              </label>
+            )}
+            {promo === 'referral' && refPromo && (
+              <label className="order-field order-refcode">Kode referral
+                <input value={refCode} onChange={(e) => setRefCode(e.target.value.slice(0, 24))} placeholder="Contoh: AJEMEDIA-DES" autoCapitalize="characters" autoComplete="off" />
+              </label>
+            )}
+            <label className={`order-promo-opt${promo === 'none' ? ' is-on' : ''}`}>
+              <input type="radio" name="promo" checked={promo === 'none'} onChange={() => setPromo('none')} />
+              <span>Tanpa promo</span>
+            </label>
+            {promoTerms && <p className="order-promo-terms">{promoTerms}</p>}
+          </fieldset>
+        )}
 
         <ol className="order-list">
           {pageAddon && (
@@ -164,10 +215,11 @@ export default function OrderDialog() {
             </li>
           ))}
         </ol>
+        </div>
 
         <footer className="order-foot">
           <dl className="order-sum" aria-live="polite">
-            <div><dt>Pembuatan</dt><dd>mulai {rp(oneTime)}</dd></div>
+            <div><dt>Pembuatan{saving > 0 ? ` (hemat ${rp(saving)})` : ''}</dt><dd>mulai {rp(oneTime)}</dd></div>
             {yearly > 0 && <div><dt>Domain</dt><dd>{rp(yearly)}/tahun</dd></div>}
             {perMonth > 0 && <div><dt>Bulanan</dt><dd>{rp(perMonth)}/bulan</dd></div>}
           </dl>

@@ -5,6 +5,7 @@ import SubPage from '@/components/SubPage';
 import Swipe from '@/components/Swipe';
 import Icon from '@/components/Icon';
 import OrderDialog from '@/components/OrderDialog';
+import { PromoBanner } from '@/components/Promo';
 import { PlanItem, RateItem } from '@/components/Sections';
 import { CtaBanner, FlowSteps, IconCard, PageBanner } from '@/components/PageParts';
 import { plans, rates, SITE_URL, waLink, type IconName } from '@/lib/data';
@@ -74,6 +75,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
       {(myRates.length > 0 || myPlans.length > 0) && (
         <section className="ab-section" aria-labelledby="svc-harga">
           <h2 id="svc-harga" className="svc-h2">Paket dan harga</h2>
+          {myRates.length > 0 && <PromoBanner />}
           {myRates.length > 0 && (
             <Swipe className="grid-5 svc-grid" label="Paket website, geser untuk melihat paket lain">
               {myRates.map((r) => <RateItem key={r.name} r={r} />)}

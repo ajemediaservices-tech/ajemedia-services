@@ -275,6 +275,34 @@ collections:
       - { name: draft, label: Simpan sebagai draft (belum tampil), widget: boolean, default: false, required: false }
       - { name: body, label: Isi artikel, widget: markdown }
 
+  # ---------------- Promo kampanye ----------------
+  # Promo tampil otomatis di rate card, panel pesan, dan invoice selama tanggalnya berjalan (patokan WIB).
+  - name: promo
+    label: Promo
+    files:
+      - name: promo
+        label: Promo kampanye
+        file: content/promo.json
+        fields:
+          - name: discount
+            label: Diskon paket
+            widget: object
+            fields:
+              - { name: title, label: Nama promo, widget: string, hint: "Contoh: Diskon 20%" }
+              - { name: percent, label: Persen potongan (0 = mati), widget: number, value_type: int, min: 0, max: 90 }
+              - { name: packages, label: Paket yang didiskon, widget: list, hint: "Nama harus sama persis dengan di menu Harga, contoh: Landing Page" }
+              - { name: start, label: Mulai, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+              - { name: end, label: Berakhir (hari terakhir), widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+          - name: referral
+            label: Voucher kode referral
+            widget: object
+            fields:
+              - { name: title, label: Nama promo, widget: string, hint: "Contoh: Voucher referral 10%" }
+              - { name: percent, label: Persen potongan (0 = mati), widget: number, value_type: int, min: 0, max: 90 }
+              - { name: start, label: Mulai, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+              - { name: end, label: Berakhir (hari terakhir), widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+          - { name: terms, label: Syarat promo, widget: text }
+
   # ---------------- Halaman layanan ----------------
   # Tiap layanan = 1 file markdown di content/layanan. Nama file jadi alamat: /layanan/nama-file/
   # Nama paket di "Paket website" dan "Layanan bulanan" harus sama persis dengan nama di menu Harga.
