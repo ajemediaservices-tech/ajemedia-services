@@ -1370,3 +1370,46 @@ body:has(.order[open]) { overflow: hidden; }
 @media (max-width: 1100px) { .siap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .siap-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .siap, .siap:hover { transition: none; transform: none; } }
+
+/* ===== Perbaikan responsif contoh di Safari iOS =====
+   Safari: (1) fieldset tidak menyempit di bawah lebar isinya, (2) kolom grid "1fr" ikut melebar mengikuti isi terlebar,
+   (3) elemen dengan aspect-ratio + flex:1 menghitung lebar dari tinggi. Semua kolom dikunci minmax(0, 1fr),
+   dan overflow-x: clip sebagai pengaman terakhir supaya halaman contoh tidak pernah bisa digeser ke samping. */
+.lx, .pw, .tk, .dw, .sr { overflow-x: clip; }
+.dw-filter, .dw-filter fieldset { min-width: 0; min-inline-size: 0; }
+.dw-shop { grid-template-columns: 210px minmax(0, 1fr); }
+.pw-frame { width: 100%; }
+@media (max-width: 860px) {
+  .dw-shop { grid-template-columns: minmax(0, 1fr); }
+  /* Filter di HP: tiap kelompok satu baris, pilihan berupa chip yang membungkus ke baris berikutnya */
+  .dw-filter { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .dw-filter fieldset { display: block; width: 100%; }
+  .dw-filter legend { float: left; width: 100%; margin-bottom: 6px; }
+  .dw-filter fieldset label { display: inline-flex; margin: 0 6px 6px 0; min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 14px; }
+  .dw-filter fieldset label small { margin-left: 6px; }
+  .dw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dw-art { padding: 14%; }
+
+  .pw-works ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pw-works li { min-width: 0; }
+  .pw-frame { flex: none; min-height: 0; }
+  .pw-works li.is-big .pw-frame { aspect-ratio: 4 / 3; }
+  .pw-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pw-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pw-pack li { grid-template-columns: minmax(0, 1fr) auto; }
+
+  .tk-hero, .tk-about, .tk-contact { grid-template-columns: minmax(0, 1fr); }
+  .tk-services li { grid-template-columns: 56px minmax(0, 1fr); }
+  .tk-phases ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tk-cases article { grid-template-columns: minmax(0, 1fr); }
+  .tk-top nav { max-width: 100%; }
+  .tk-plan { min-width: 0; }
+
+  .lx-hero, .lx-area, .lx-faq dl { grid-template-columns: minmax(0, 1fr); }
+  .lx-route ol { grid-template-columns: minmax(0, 1fr); }
+  .lx-route li { grid-template-columns: 46px minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  .pw-works ul { grid-template-columns: minmax(0, 1fr); } .pw-works li.is-big { grid-column: auto; }
+  .pw-meta, .pw-steps, .tk-phases ol { grid-template-columns: minmax(0, 1fr); }
+}

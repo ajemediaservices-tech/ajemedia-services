@@ -166,7 +166,6 @@ export function SiapOnline() {
                   target="_blank" rel="noopener noreferrer" className="siap-cta">
                   Pesan paket ini
                 </a>
-                {b.rateObj.demo && <a href={b.rateObj.demo} className="siap-demo">Lihat contoh {b.rate.toLowerCase()}</a>}
               </div>
             </article>
           );
