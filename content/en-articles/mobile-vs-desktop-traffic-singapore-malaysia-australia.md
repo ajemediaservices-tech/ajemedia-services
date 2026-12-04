@@ -1,6 +1,6 @@
 ---
 title: "Mobile or desktop? Web traffic in Singapore, Malaysia and Australia in 2026"
-seoTitle: "Mobile vs Desktop Traffic 2026: Singapore, Malaysia, Australia Data"
+seoTitle: "Mobile vs Desktop Traffic: Singapore, Malaysia, Australia"
 description: "StatCounter puts desktop at about half or more of web page views in Singapore, Malaysia and Australia, yet most local searches start on a phone."
 date: 2026-12-03
 category: "Market data"

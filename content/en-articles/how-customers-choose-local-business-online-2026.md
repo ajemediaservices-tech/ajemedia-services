@@ -1,6 +1,6 @@
 ---
 title: "How customers choose a local business online in 2026, and what your website needs"
-seoTitle: "How Customers Choose a Local Business Online: 2026 Survey Data"
+seoTitle: "How Customers Choose a Local Business Online (2026 Data)"
 description: "75% of people pick a local business in under 30 minutes and 72% compare three or fewer. BrightLocal's 2026 data, read for your website."
 date: 2026-12-01
 category: "Local search"

@@ -1,12 +1,12 @@
 ---
 title: "36 days of Google Search Console data from WFC Hunters: what the numbers show"
-seoTitle: "Search Console Case Study: 36 Days of SEO Data From a Real Site"
+seoTitle: "Search Console Case Study: 36 Days of Real SEO Data"
 description: "24,167 impressions, 135 clicks and average position 7.6 in 36 days. A plain, week-by-week reading of our own Google Search Console report."
 date: 2026-12-04
 category: "Case study"
 ---
 
-Most SEO case studies you read online come from someone selling a course. This one comes from a site we run ourselves: [WFC Hunters](/en/#work), a guide to work-friendly cafes in cities across Java, Indonesia. Below is what Google Search Console recorded for it over 36 days, from **25 October to 29 November 2026**, and what we take from it.
+Most SEO case studies you read online come from someone selling a course. This one is real data from a site we run ourselves: [WFC Hunters](/en/#work), a guide to work-friendly cafes in cities across Java, Indonesia. Below is what Google Search Console recorded for it over 36 days, from **25 October to 29 November 2026**, and what we take from it.
 
 The full one-page report is [here as an image](/gallery/wfchunters-seo-studi-kasus.jpg). Every number in this article comes from that report, or is simple arithmetic on it.
 

@@ -106,7 +106,7 @@ export default function EnglishHome() {
                 {en.work.map((w) => {
                   const body = (
                     <>
-                      <img src={w.image} alt="" width={160} height={100} loading="lazy" decoding="async" />
+                      <img src={w.image} alt={`${w.title}: ${w.tag.toLowerCase()} screenshot`} width={160} height={100} loading="lazy" decoding="async" />
                       <span className="enx-more-copy">
                         <span className="enx-tag">{w.tag}</span>
                         <span className="enx-more-title">{w.title}</span>

@@ -1,12 +1,12 @@
 ---
 title: "Hiring a web team in Indonesia: time zones, English and what to check first"
-seoTitle: "Hiring a Web Developer in Indonesia: What to Check (2026 Data)"
+seoTitle: "Hiring a Web Developer in Indonesia: What to Check"
 description: "Indonesia is 1 hour behind Singapore and scores higher in written than spoken English on EF's index. What to check before you outsource a website."
 date: 2026-11-30
 category: "Working with us"
 ---
 
-We are a web team in Indonesia, so read this knowing we have an interest. We have tried to write the article we would want to read as a buyer: the useful facts, including the less flattering ones, and a checklist that works for any team you consider, not only us.
+We are a web team in Indonesia, so read this knowing we have an interest in you hiring a web developer here. We have tried to write the article we would want to read as a buyer: the useful facts, including the less flattering ones, and a checklist that works for any team you consider, not only us.
 
 ## Time zones: the easy part
 

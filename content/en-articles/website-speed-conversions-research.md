@@ -1,6 +1,6 @@
 ---
 title: "Does a faster website sell more? What the research actually measured"
-seoTitle: "Website Speed and Conversions: What the Research Shows (2026)"
+seoTitle: "Website Speed and Conversions: What the Research Shows"
 description: "A Google-commissioned Deloitte study linked a 0.1 s speed gain to 8.4% more retail conversions. What it measured, its limits, and the targets to hit."
 date: 2026-12-02
 category: "Performance"

@@ -4,7 +4,7 @@ import EnShell, { Poly } from '@/components/en/EnShell';
 import { formatDateEn, getEnArticles } from '@/lib/content';
 
 export const metadata: Metadata = {
-  title: 'Articles on websites, speed and local search | ajemedia services',
+  title: { absolute: 'Articles on Websites, Speed and Local Search | ajemedia' },
   description: 'Short articles for small business owners and agencies, each built on published data or our own Google Search Console numbers, with every source linked.',
   alternates: { canonical: '/en/articles/' },
   openGraph: { type: 'website', url: '/en/articles/', title: 'Articles | ajemedia services' },
