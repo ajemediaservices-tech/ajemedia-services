@@ -419,7 +419,9 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 
 /* ================= Halaman turunan: artikel, ketentuan, invoice ================= */
 /* Header ringkas biru supaya identitas sama dengan beranda tanpa hero besar */
-.sub-header { background: linear-gradient(180deg, var(--brand) 0%, var(--brand-2) 100%); }
+/* Header halaman turunan & /en/ ikut turun saat di-scroll (sticky), sama seperti navbar beranda.
+   Bayangan tipis hanya untuk memisahkan header dari isi yang lewat di bawahnya. */
+.sub-header { position: sticky; top: 0; z-index: 50; background: linear-gradient(180deg, var(--brand) 0%, var(--brand-2) 100%); box-shadow: 0 1px 0 rgba(11, 42, 91, .18); }
 .sub-header-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
 .sub-nav { display: flex; align-items: center; gap: 8px 20px; flex-wrap: wrap; }
 .sub-nav a { color: #fff; font-weight: 600; font-size: 14px; }
