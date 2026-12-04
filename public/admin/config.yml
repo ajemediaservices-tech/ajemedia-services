@@ -290,9 +290,10 @@ collections:
             label: Banner atas
             widget: object
             fields:
-              - { name: eyebrow, label: Label kecil, widget: string }
               - { name: title, label: Judul, widget: text }
               - { name: lead, label: Paragraf, widget: text }
+              - { name: priceLine, label: Harga mulai, widget: string, hint: "Contoh: From US$290" }
+              - { name: note, label: Catatan tulisan tangan di samping harga, widget: string }
               - name: facts
                 label: Fakta singkat
                 widget: list
@@ -300,6 +301,25 @@ collections:
                 fields:
                   - { name: label, label: Label, widget: string }
                   - { name: value, label: Isi, widget: string }
+          - name: clocks
+            label: Jam kota (hero)
+            widget: object
+            hint: "Zona waktu pakai nama IANA, misal Asia/Singapore, Australia/Sydney, Europe/London"
+            fields:
+              - { name: title, label: Judul kotak, widget: string }
+              - name: home
+                label: Kota kita
+                widget: object
+                fields:
+                  - { name: city, label: Kota, widget: string }
+                  - { name: tz, label: Zona waktu, widget: string }
+              - name: cities
+                label: Kota klien
+                widget: list
+                summary: "{{fields.city}}"
+                fields:
+                  - { name: city, label: Kota, widget: string }
+                  - { name: tz, label: Zona waktu, widget: string }
           - { name: currencyNote, label: Catatan di samping judul harga, widget: string }
           - name: packages
             label: Paket website (USD)
@@ -313,7 +333,7 @@ collections:
               - { name: time, label: Lama pengerjaan, widget: string, hint: "Contoh: 2 to 4 days (tampil sebagai: Ready in 2 to 4 days)" }
               - { name: fit, label: Cocok untuk, widget: text }
               - { name: items, label: Isi paket, widget: list, field: { name: item, label: Poin, widget: string } }
-              - { name: featured, label: Paket unggulan (kartu navy), widget: boolean, required: false, default: false }
+              - { name: featured, label: Paket unggulan (baris bertanda amber), widget: boolean, required: false, default: false }
           - { name: extraPage, label: Catatan halaman tambahan, widget: text, required: false }
           - { name: included, label: Termasuk di semua paket, widget: list, field: { name: item, label: Poin, widget: string } }
           - name: plans
@@ -333,8 +353,34 @@ collections:
             fields:
               - { name: title, label: Judul, widget: string }
               - { name: text, label: Paragraf, widget: text }
-              - { name: points, label: Poin, widget: list, field: { name: item, label: Poin, widget: string } }
+              - { name: you, label: "Tugas agensi (kolom You)", widget: list, field: { name: item, label: Poin, widget: string } }
+              - { name: us, label: "Tugas kita (kolom Us)", widget: list, field: { name: item, label: Poin, widget: string } }
               - { name: cta, label: Teks tombol, widget: string }
+          - name: caseStudy
+            label: Studi kasus utama
+            widget: object
+            hint: Hanya angka asli dari data yang bisa ditunjukkan.
+            fields:
+              - { name: tag, label: Label kecil, widget: string }
+              - { name: title, label: Judul, widget: string }
+              - { name: text, label: Paragraf, widget: text }
+              - { name: image, label: Screenshot, widget: image }
+              - { name: url, label: Link bukti / laporan, widget: string }
+              - name: stats
+                label: Angka
+                widget: list
+                summary: "{{fields.value}} {{fields.label}}"
+                fields:
+                  - { name: value, label: Angka, widget: string }
+                  - { name: label, label: Keterangan, widget: string }
+              - name: growth
+                label: Pertumbuhan (opsional)
+                widget: object
+                required: false
+                fields:
+                  - { name: label, label: Keterangan, widget: string }
+                  - { name: from, label: Dari, widget: string }
+                  - { name: to, label: Menjadi, widget: string }
           - name: steps
             label: Alur proyek
             widget: list

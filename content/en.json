@@ -2,14 +2,19 @@
   "seoTitle": "Website Design & Development for Small Businesses | ajemedia services",
   "seoDescription": "A three-person web team in Semarang, Indonesia. Landing pages, portfolios, company websites and online stores with fixed USD prices, built for clients in Singapore, Malaysia and Australia.",
   "hero": {
-    "eyebrow": "Web team in Semarang, Indonesia",
     "title": "Websites for small businesses, built by a team of three in Indonesia.",
-    "lead": "We design and build landing pages, portfolios, company websites and online stores. Every site is set up with Google Search Console and Analytics, and everything is registered and handed over in your name. You talk directly to the people doing the work.",
+    "lead": "Landing pages, portfolios, company websites and online stores. Each one is set up with Google Search Console and Analytics, registered in your name, and handed over in full. You talk directly to the people building it.",
+    "priceLine": "From US$290",
+    "note": "fixed price, quoted in US dollars",
     "facts": [
-      { "label": "Based in", "value": "Semarang, Indonesia" },
-      { "label": "Time zone", "value": "UTC+7" },
-      { "label": "Team", "value": "3 people" },
-      { "label": "Languages", "value": "English, Bahasa Indonesia" }
+      {
+        "label": "Team",
+        "value": "3 people, Semarang"
+      },
+      {
+        "label": "Languages",
+        "value": "English, Bahasa Indonesia"
+      }
     ]
   },
   "currencyNote": "Prices in US dollars. Domain and hosting are not included and are billed at cost.",
@@ -20,7 +25,11 @@
       "price": "US$290",
       "time": "2 to 4 days",
       "fit": "One page built to sell a single product, service or event.",
-      "items": ["One focused page", "Contact form or WhatsApp button", "Ready for Google Ads and Meta Ads tracking"]
+      "items": [
+        "One focused page",
+        "Contact form or WhatsApp button",
+        "Ready for Google Ads and Meta Ads tracking"
+      ]
     },
     {
       "name": "Portfolio",
@@ -28,7 +37,11 @@
       "price": "US$390",
       "time": "4 to 6 days",
       "fit": "For freelancers, creators and consultants who sell their own work.",
-      "items": ["Gallery of your work", "Services and rates section", "Contact and booking links"]
+      "items": [
+        "Gallery of your work",
+        "Services and rates section",
+        "Contact and booking links"
+      ]
     },
     {
       "name": "Company Website",
@@ -36,7 +49,11 @@
       "price": "US$590",
       "time": "6 to 9 days",
       "fit": "For a small business that needs a proper home on the web.",
-      "items": ["Up to 5 pages", "Services, gallery and contact", "Linked to Google Maps and Business Profile"],
+      "items": [
+        "Up to 5 pages",
+        "Services, gallery and contact",
+        "Linked to Google Maps and Business Profile"
+      ],
       "featured": true
     },
     {
@@ -45,7 +62,11 @@
       "price": "US$890",
       "time": "8 to 12 days",
       "fit": "A product catalog for shops that take orders by message or form.",
-      "items": ["Catalog of up to 30 products", "Orders by WhatsApp or email form", "You can add products yourself"]
+      "items": [
+        "Catalog of up to 30 products",
+        "Orders by WhatsApp or email form",
+        "You can add products yourself"
+      ]
     }
   ],
   "extraPage": "Need more pages? Extra pages start at US$25 each, depending on what goes on them.",
@@ -62,56 +83,98 @@
       "icon": "shield",
       "price": "US$39",
       "unit": "/month",
-      "items": ["Hosting and regular backups", "Security updates", "Two small edits a month", "Downtime checks"]
+      "items": [
+        "Hosting and regular backups",
+        "Security updates",
+        "Two small edits a month",
+        "Downtime checks"
+      ]
     },
     {
       "name": "SEO",
       "icon": "chart",
       "price": "US$190",
       "unit": "/month",
-      "items": ["Technical SEO fixes", "Keyword research", "Two articles a month", "Monthly report"]
+      "items": [
+        "Technical SEO fixes",
+        "Keyword research",
+        "Two articles a month",
+        "Monthly report"
+      ]
     },
     {
       "name": "Google Ads management",
       "icon": "target",
       "price": "US$190",
       "unit": "/month",
-      "items": ["Campaign setup", "GA4 conversion tracking", "Ongoing optimisation", "Ad spend paid by you, directly to Google"]
+      "items": [
+        "Campaign setup",
+        "GA4 conversion tracking",
+        "Ongoing optimisation",
+        "Ad spend paid by you, directly to Google"
+      ]
     }
   ],
   "agency": {
-    "title": "For agencies: white-label builds",
-    "text": "If you run an agency and need extra hands, we can build under your name. You keep the client relationship. We work from your brief or design files and stay out of client conversations unless you bring us in.",
-    "points": [
-      "Your agency's name on everything delivered",
-      "We build from your brief, wireframes or Figma",
-      "Written progress updates in English",
-      "Partner pricing quoted per project"
+    "title": "For agencies: we build, you keep the client",
+    "text": "If you run an agency and need extra hands, we can build under your name and stay out of client conversations unless you bring us in. Partner pricing is quoted per project.",
+    "you": [
+      "Own the client relationship",
+      "Send the brief, wireframes or Figma",
+      "Review and sign off"
+    ],
+    "us": [
+      "Build and test the site",
+      "Send written progress updates in English",
+      "Hand over files under your agency's name"
     ],
     "cta": "Ask about partner pricing"
   },
   "steps": [
-    { "title": "Free call", "desc": "Tell us about your business on a video call or by email." },
-    { "title": "Quote and 50% deposit", "desc": "Scope, price and timeline agreed in writing. The invoice comes as a link." },
-    { "title": "Brief and materials", "desc": "You send your logo, photos and text. The domain is registered in your name." },
-    { "title": "Design and build", "desc": "Two rounds of revisions are included in every package." },
-    { "title": "Checks and launch", "desc": "We test on phones, check speed and tracking, then go live." },
-    { "title": "Handover", "desc": "After final payment you get the source files and every login." }
+    {
+      "title": "Free call",
+      "desc": "Tell us about your business on a video call or by email."
+    },
+    {
+      "title": "Quote and 50% deposit",
+      "desc": "Scope, price and timeline agreed in writing. The invoice comes as a link."
+    },
+    {
+      "title": "Brief and materials",
+      "desc": "You send your logo, photos and text. The domain is registered in your name."
+    },
+    {
+      "title": "Design and build",
+      "desc": "Two rounds of revisions are included in every package."
+    },
+    {
+      "title": "Checks and launch",
+      "desc": "We test on phones, check speed and tracking, then go live."
+    },
+    {
+      "title": "Handover",
+      "desc": "After final payment you get the source files and every login."
+    }
   ],
   "terms": [
-    { "title": "Payment", "text": "50% deposit to start, 50% before handover. Invoices are issued in US dollars and paid by bank transfer through Wise or by PayPal." },
-    { "title": "Ownership", "text": "Once the project is paid in full, you own the design, code, content, domain and accounts. Until then the work stays with us and can only be used for preview." },
-    { "title": "Revisions", "text": "Two rounds of revisions are included. Changes beyond the agreed scope are quoted before we start them." },
-    { "title": "Time zone", "text": "We work on UTC+7. That is one hour behind Singapore and Kuala Lumpur, and three to four hours behind Sydney, so most of your working day overlaps with ours." }
+    {
+      "title": "Payment",
+      "text": "50% deposit to start, 50% before handover. Invoices are issued in US dollars and paid by bank transfer through Wise or by PayPal."
+    },
+    {
+      "title": "Ownership",
+      "text": "Once the project is paid in full, you own the design, code, content, domain and accounts. Until then the work stays with us and can only be used for preview."
+    },
+    {
+      "title": "Revisions",
+      "text": "Two rounds of revisions are included. Changes beyond the agreed scope are quoted before we start them."
+    },
+    {
+      "title": "Time zone",
+      "text": "We work on UTC+7. That is one hour behind Singapore and Kuala Lumpur, and three to four hours behind Sydney, so most of your working day overlaps with ours."
+    }
   ],
   "work": [
-    {
-      "title": "SEO for WFC Hunters",
-      "tag": "SEO · Google Search Console",
-      "desc": "24,167 impressions and 135 clicks from Google in 36 days, average position 7.6. Weekly impressions grew from 2,679 to 6,576.",
-      "image": "/gallery/wfchunters-seo.webp",
-      "url": "/gallery/wfchunters-seo-studi-kasus.jpg"
-    },
     {
       "title": "WFC Hunters",
       "tag": "Web app · PWA",
@@ -154,5 +217,52 @@
     "email": "ajemediaservices@gmail.com",
     "emailSubject": "Website project",
     "waMessage": "Hi ajemedia, I'd like to ask about a website project."
+  },
+  "clocks": {
+    "title": "Our time and yours",
+    "home": {
+      "city": "Semarang",
+      "tz": "Asia/Jakarta"
+    },
+    "cities": [
+      {
+        "city": "Singapore",
+        "tz": "Asia/Singapore"
+      },
+      {
+        "city": "Kuala Lumpur",
+        "tz": "Asia/Kuala_Lumpur"
+      },
+      {
+        "city": "Sydney",
+        "tz": "Australia/Sydney"
+      }
+    ]
+  },
+  "caseStudy": {
+    "tag": "SEO · Google Search Console",
+    "title": "WFC Hunters: from new site to page one",
+    "text": "Our own cafe guide for remote workers. We built it, wrote the content and set up Search Console from day one. These are the first 36 days, straight from Search Console.",
+    "image": "/gallery/wfchunters-seo.webp",
+    "url": "/gallery/wfchunters-seo-studi-kasus.jpg",
+    "stats": [
+      {
+        "value": "24,167",
+        "label": "impressions on Google"
+      },
+      {
+        "value": "135",
+        "label": "clicks"
+      },
+      {
+        "value": "7.6",
+        "label": "average position"
+      }
+    ],
+    "growth": {
+      "label": "Weekly impressions",
+      "from": "2,679",
+      "to": "6,576"
+    }
   }
 }
