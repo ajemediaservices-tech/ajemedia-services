@@ -133,7 +133,7 @@ export function SiapOnline() {
   return (
     <section id="siap-online" className="section" aria-labelledby="siap-title">
       <SectionHead id="siap-title" title={siapOnline.title} lead={siapOnline.lead} />
-      <div className="siap-grid">
+      <Swipe className="siap-grid" label="Paket Siap Online, geser untuk melihat paket lain">
         {siapOnline.items.map((b) => {
           const pct = Math.round((b.save / b.normal) * 100);
           return (
@@ -170,7 +170,7 @@ export function SiapOnline() {
             </article>
           );
         })}
-      </div>
+      </Swipe>
       {siapOnline.terms && <p className="note">{siapOnline.terms}</p>}
     </section>
   );

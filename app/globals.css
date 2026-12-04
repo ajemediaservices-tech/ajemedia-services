@@ -1413,3 +1413,16 @@ body:has(.order[open]) { overflow: hidden; }
   .pw-works ul { grid-template-columns: minmax(0, 1fr); } .pw-works li.is-big { grid-column: auto; }
   .pw-meta, .pw-steps, .tk-phases ol { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Paket Siap Online di HP: kartu digeser (scroll-snap) seperti rate card, kartu berikutnya sedikit mengintip
+   sebagai tanda bisa digeser. Di browser yang mendukung, kartu yang belum di tengah sedikit mengecil dan memudar
+   lalu membesar saat digeser masuk (animasi mengikuti posisi geser, bukan timer). */
+@media (max-width: 640px) {
+  .siap-grid.swipe { grid-template-columns: none; grid-auto-columns: 86%; gap: 14px; padding-top: 14px; padding-bottom: 10px; }
+  .siap-grid.swipe .siap:hover { transform: none; }
+  @supports (animation-timeline: view()) {
+    .siap-grid.swipe .siap { animation: siap-slide linear both; animation-timeline: view(inline); animation-range: entry 0% cover 50%; }
+  }
+}
+@keyframes siap-slide { from { transform: scale(.92); opacity: .55; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .siap-grid.swipe .siap { animation: none !important; } }
