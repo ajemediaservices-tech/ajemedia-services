@@ -1,154 +1,162 @@
 import type { Metadata } from 'next';
-import Icon from '@/components/Icon';
+import '@fontsource/fraunces/600.css';
+import '@fontsource/fraunces/700.css';
 import { DemoCta, DemoToast } from '@/components/DemoCta';
 import { DemoPack, DemoRibbon } from '@/components/DemoShell';
-import type { IconName } from '@/lib/data';
 
 export const metadata: Metadata = {
   title: 'Contoh Website Company Profile (Konsultan Kafe) | ajemedia services',
-  description: 'Contoh website company profile buatan ajemedia services untuk perusahaan konsultan grup kafe fiktif: layanan, proyek, alur kerja, tim, dan form konsultasi.',
+  description: 'Contoh website company profile buatan ajemedia services untuk perusahaan konsultan grup kafe fiktif: layanan, pendekatan, proyek, tim, dan form konsultasi.',
   alternates: { canonical: '/contoh/company-profile/' },
   robots: { index: false, follow: true },
 };
 
 /*
   Contoh paket Company Profile: "Takar & Co.", konsultan operasional grup kafe (fiktif).
-  Palet hijau kopi + karamel. Paket aslinya 5 halaman; di contoh ini kelimanya digabung dalam satu halaman
-  dengan menu lengket supaya mudah dilihat, dan ada catatan jujur soal itu.
+  Arah desain: profil firma konsultan. Serif Fraunces untuk judul memberi kesan matang, layanan ditulis
+  sebagai daftar bernomor bergaris (bukan kartu), proyek sebagai baris studi kasus, dan ilustrasi utamanya
+  denah bar kafe, karena merancang alur kerja bar memang pekerjaan mereka.
 */
 const NAV = [['beranda', 'Beranda'], ['layanan', 'Layanan'], ['proyek', 'Proyek'], ['tentang', 'Tentang'], ['kontak', 'Kontak']];
-const SERVICES: { icon: IconName; t: string; d: string; dur: string }[] = [
-  { icon: 'page', t: 'Konsep & menu engineering', d: 'Menyusun menu yang laku dan menguntungkan, dari resep standar sampai harga jual.', dur: '4 sampai 6 minggu' },
-  { icon: 'cap', t: 'SOP & pelatihan tim', d: 'SOP barista, kitchen, dan kasir, lalu pelatihan langsung di outlet.', dur: '3 sampai 4 minggu' },
-  { icon: 'store', t: 'Pembukaan cabang baru', d: 'Pendampingan dari pemilihan lokasi, layout bar, sampai soft opening.', dur: '2 sampai 3 bulan' },
-  { icon: 'chart', t: 'Audit performa outlet', d: 'Membaca laporan penjualan dan biaya, lalu menyusun rencana perbaikan per cabang.', dur: '2 minggu' },
+const SERVICES = [
+  { t: 'Konsep & menu engineering', d: 'Menyusun menu yang laku dan menguntungkan, dari resep standar sampai harga jual.', dur: '4 sampai 6 minggu' },
+  { t: 'SOP & pelatihan tim', d: 'SOP barista, dapur, dan kasir, lalu pelatihan langsung di outlet.', dur: '3 sampai 4 minggu' },
+  { t: 'Pembukaan cabang baru', d: 'Pendampingan dari pemilihan lokasi, layout bar, sampai soft opening.', dur: '2 sampai 3 bulan' },
+  { t: 'Audit performa outlet', d: 'Membaca laporan penjualan dan biaya, lalu menyusun rencana perbaikan per cabang.', dur: '2 minggu' },
 ];
-const PROJECTS = [
-  { tag: 'Grup kafe 3 cabang · Semarang', t: 'Menyeragamkan rasa di semua cabang', d: 'Resep standar dan SOP barista disusun ulang, lalu tim dari ketiga cabang dilatih bersama.' },
-  { tag: 'Kafe & roastery · Yogyakarta', t: 'Menu baru untuk pasar mahasiswa', d: 'Menu dirampingkan dan disusun ulang harganya supaya cocok untuk pengunjung yang datang berlama-lama.' },
-  { tag: 'Brand kopi susu · Surabaya', t: 'Persiapan buka cabang kedua', d: 'Pendampingan layout bar, rekrutmen, dan pelatihan sebelum cabang kedua dibuka.' },
+const PHASES = [
+  { w: 'Minggu 1', t: 'Diagnosis', d: 'Kunjungan outlet, wawancara pemilik dan tim.' },
+  { w: 'Minggu 2', t: 'Rencana kerja', d: 'Prioritas dan target disepakati tertulis.' },
+  { w: 'Minggu 3 dst.', t: 'Pendampingan', d: 'Kami di outlet sampai sistemnya berjalan.' },
+  { w: 'Akhir', t: 'Evaluasi', d: 'Laporan dan langkah berikutnya.' },
 ];
-const STEPS = [
-  { t: 'Diagnosis', d: 'Kunjungan outlet dan wawancara pemilik serta tim.' },
-  { t: 'Rencana kerja', d: 'Prioritas, target, dan jadwal disepakati tertulis.' },
-  { t: 'Pendampingan', d: 'Kami turun langsung ke outlet sampai sistemnya berjalan.' },
-  { t: 'Evaluasi', d: 'Laporan akhir dan rekomendasi langkah berikutnya.' },
+const CASES = [
+  { who: 'Grup kafe, 3 cabang', city: 'Semarang', dur: '8 minggu', prob: 'Rasa minuman berbeda di tiap cabang.', did: 'Resep standar ditulis ulang dengan takaran gram, SOP barista disusun, tim tiga cabang dilatih bersama.' },
+  { who: 'Kafe & roastery', city: 'Yogyakarta', dur: '5 minggu', prob: 'Menu terlalu banyak dan sulit dikerjakan saat ramai.', did: 'Menu dirampingkan, harga disusun ulang, dan bahan baku disatukan supaya stok lebih sederhana.' },
+  { who: 'Brand kopi susu', city: 'Surabaya', dur: '10 minggu', prob: 'Akan membuka cabang kedua tanpa sistem tertulis.', did: 'Layout bar, alur rekrutmen, dan buku SOP disiapkan sebelum cabang kedua dibuka.' },
 ];
 const TEAM = [
-  { n: 'Andini', r: 'Lead Consultant', d: 'Menu, konsep, dan strategi bisnis' },
-  { n: 'Bayu', r: 'Operations', d: 'SOP, layout bar, dan pembukaan cabang' },
-  { n: 'Citra', r: 'Training', d: 'Pelatihan barista dan layanan pelanggan' },
+  { n: 'Andini Prameswari', r: 'Lead Consultant', d: 'Menu, konsep, strategi bisnis' },
+  { n: 'Bayu Nugroho', r: 'Operations', d: 'SOP, layout bar, pembukaan cabang' },
+  { n: 'Citra Lestari', r: 'Training', d: 'Pelatihan barista & layanan' },
 ];
 
 export default function ContohCompanyProfile() {
   return (
     <>
       <DemoRibbon label="website company profile" />
-      <main className="dl th-cafe" id="main">
-        <header className="dl-top">
-          <span className="dl-logo"><span className="dl-logo-mark" aria-hidden="true">T</span>Takar &amp; Co. <small>Cafe Consulting</small></span>
-          <DemoCta className="dl-top-cta">Jadwalkan konsultasi</DemoCta>
+      <main className="tk" id="main">
+        <div className="tk-util"><span>halo@takarco.id</span><span>Senin sampai Jumat, 09.00 sampai 17.00</span></div>
+        <header className="tk-top">
+          <span className="tk-logo">Takar<i>&amp;</i>Co.</span>
+          <nav aria-label="Menu contoh">{NAV.map(([id, l]) => <a key={id} href={`#${id}`}>{l}</a>)}</nav>
+          <DemoCta className="tk-btn">Konsultasi</DemoCta>
         </header>
-        <nav className="cp-nav" aria-label="Menu contoh">
-          {NAV.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
-        </nav>
-        <p className="dl-muted dl-note cp-note">Di paket Company Profile, kelima bagian ini menjadi 5 halaman terpisah. Di contoh ini digabung supaya mudah dilihat.</p>
+        <p className="tk-note">Di paket Company Profile, kelima menu ini menjadi 5 halaman terpisah. Di contoh ini digabung supaya mudah dilihat.</p>
 
-        <section id="beranda" className="dl-hero">
-          <div className="dl-hero-copy">
-            <p className="dl-kicker">Konsultan operasional kafe</p>
+        <section id="beranda" className="tk-hero">
+          <div>
+            <p className="tk-eyebrow">Konsultan operasional kafe</p>
             <h1>Kafe ramai itu bisa dirancang, bukan kebetulan.</h1>
-            <p className="dl-lead">Kami membantu grup kafe menyusun menu, SOP, dan sistem operasional supaya setiap cabang punya kualitas yang sama.</p>
-            <div className="dl-hero-actions">
-              <DemoCta className="dl-btn">Jadwalkan konsultasi</DemoCta>
-              <a href="#layanan" className="dl-btn-ghost">Lihat layanan</a>
+            <p className="tk-lead">Kami membantu pemilik grup kafe menyusun menu, SOP, dan sistem kerja, supaya rasa dan layanan di setiap cabang sama baiknya.</p>
+            <div className="tk-actions">
+              <DemoCta className="tk-btn">Jadwalkan konsultasi</DemoCta>
+              <a href="#proyek" className="tk-textlink">Lihat proyek kami</a>
             </div>
           </div>
-          {/* Cangkir kopi + grafik naik: kafe yang dikelola dengan sistem */}
-          <div className="dl-hero-art" aria-hidden="true">
-            <svg viewBox="0 0 320 300" width="100%" height="100%">
-              <rect x="40" y="40" width="240" height="150" rx="18" fill="#ffffff" opacity=".12" />
-              <path d="M64 160l46-34 40 18 50-50 56 26" fill="none" stroke="#d39a4a" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
-              <circle cx="256" cy="120" r="9" fill="#d39a4a" />
-              <path d="M96 196h120l-10 64a14 14 0 0 1-14 12h-72a14 14 0 0 1-14-12z" fill="#f6f1e7" />
-              <path d="M216 212h14a18 18 0 0 1 0 36h-18" fill="none" stroke="#f6f1e7" strokeWidth="9" />
-              <path d="M134 176c-8-10 8-14 0-26M160 176c-8-10 8-14 0-26M186 176c-8-10 8-14 0-26" fill="none" stroke="#f6f1e7" strokeWidth="5" strokeLinecap="round" opacity=".7" />
+          {/* Denah bar kafe (garis): pekerjaan inti mereka adalah merancang alur kerja bar */}
+          <figure className="tk-plan">
+            <svg viewBox="0 0 360 260" width="100%" height="100%" role="img" aria-label="Ilustrasi denah bar kafe">
+              <rect x="10" y="10" width="340" height="240" fill="none" stroke="currentColor" strokeWidth="2" />
+              <path d="M10 70h210v40H60v140" fill="none" stroke="currentColor" strokeWidth="2" />
+              <rect x="30" y="24" width="40" height="30" fill="none" stroke="currentColor" strokeWidth="1.5" />
+              <rect x="84" y="24" width="56" height="30" fill="none" stroke="currentColor" strokeWidth="1.5" />
+              <rect x="154" y="24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.5" />
+              <circle cx="270" cy="60" r="16" fill="none" stroke="currentColor" strokeWidth="1.5" />
+              <circle cx="300" cy="140" r="16" fill="none" stroke="currentColor" strokeWidth="1.5" />
+              <circle cx="200" cy="190" r="16" fill="none" stroke="currentColor" strokeWidth="1.5" />
+              <circle cx="290" cy="215" r="16" fill="none" stroke="currentColor" strokeWidth="1.5" />
+              <path d="M50 40 C 110 46, 150 46, 170 40" fill="none" stroke="#b9772f" strokeWidth="2" strokeDasharray="5 5" />
+              <path d="M120 54 V 90" fill="none" stroke="#b9772f" strokeWidth="2" strokeDasharray="5 5" />
+              <text x="30" y="68" fontSize="10" fill="currentColor">mesin</text>
+              <text x="88" y="68" fontSize="10" fill="currentColor">penyajian</text>
+              <text x="150" y="68" fontSize="10" fill="currentColor">kasir</text>
+              <text x="230" y="244" fontSize="10" fill="currentColor">area duduk</text>
             </svg>
-          </div>
+            <figcaption>Alur kerja barista dirancang supaya langkahnya sependek mungkin saat jam ramai.</figcaption>
+          </figure>
         </section>
 
-        <section id="layanan" className="dl-section" aria-labelledby="cp-layanan">
-          <h2 id="cp-layanan">Layanan</h2>
-          <ul className="cp-services">
-            {SERVICES.map((s) => (
-              <li key={s.t} className="cp-service">
-                <span className="dl-perk-icon"><Icon name={s.icon} size={22} /></span>
-                <strong>{s.t}</strong>
-                <p>{s.d}</p>
-                <span className="cp-dur">Durasi {s.dur}</span>
+        <section id="layanan" className="tk-sec" aria-labelledby="tk-lay">
+          <h2 id="tk-lay">Layanan</h2>
+          <ol className="tk-services">
+            {SERVICES.map((s, i) => (
+              <li key={s.t}>
+                <span className="tk-num">{String(i + 1).padStart(2, '0')}</span>
+                <div><h3>{s.t}</h3><p>{s.d}</p></div>
+                <span className="tk-dur">{s.dur}</span>
               </li>
             ))}
-          </ul>
-        </section>
-
-        <section className="dl-section" aria-labelledby="cp-alur">
-          <h2 id="cp-alur">Alur kerja</h2>
-          <ol className="dl-steps">
-            {STEPS.map((s, i) => <li key={s.t}><span className="dl-step-n" aria-hidden="true">{i + 1}</span><strong>{s.t}</strong><p>{s.d}</p></li>)}
           </ol>
         </section>
 
-        <section id="proyek" className="dl-section" aria-labelledby="cp-proyek">
-          <h2 id="cp-proyek">Proyek</h2>
-          <ul className="cp-projects">
-            {PROJECTS.map((p) => (
-              <li key={p.t} className="cp-project">
-                <span className="cp-tag">{p.tag}</span>
-                <strong>{p.t}</strong>
-                <p>{p.d}</p>
-              </li>
-            ))}
-          </ul>
+        <section className="tk-sec tk-phases" aria-labelledby="tk-pend">
+          <h2 id="tk-pend">Pendekatan</h2>
+          <ol>
+            {PHASES.map((p) => <li key={p.t}><span>{p.w}</span><b>{p.t}</b><p>{p.d}</p></li>)}
+          </ol>
         </section>
 
-        <section id="tentang" className="dl-section dl-area" aria-labelledby="cp-tentang">
-          <div>
-            <h2 id="cp-tentang">Tentang kami</h2>
-            <p className="dl-muted">Takar &amp; Co. berdiri dari pengalaman tim kami mengelola bar dan dapur kafe. Kami percaya kafe yang bertahan lama dibangun dari sistem yang rapi: resep yang terukur, tim yang terlatih, dan angka yang dibaca setiap minggu.</p>
-            <dl className="dl-hours">
-              <div><dt>Badan usaha</dt><dd>PT Takar Rasa Nusantara</dd></div>
-              <div><dt>Kantor</dt><dd>Semarang, Jawa Tengah</dd></div>
-            </dl>
+        <section id="proyek" className="tk-sec" aria-labelledby="tk-proy">
+          <h2 id="tk-proy">Proyek</h2>
+          <div className="tk-cases">
+            {CASES.map((c) => (
+              <article key={c.who}>
+                <dl className="tk-case-meta">
+                  <div><dt>Klien</dt><dd>{c.who}</dd></div>
+                  <div><dt>Kota</dt><dd>{c.city}</dd></div>
+                  <div><dt>Durasi</dt><dd>{c.dur}</dd></div>
+                </dl>
+                <div className="tk-case-body">
+                  <p className="tk-prob">{c.prob}</p>
+                  <p>{c.did}</p>
+                </div>
+              </article>
+            ))}
           </div>
-          <ul className="cp-team">
-            {TEAM.map((m) => (
-              <li key={m.n}><span className="cp-avatar" aria-hidden="true">{m.n[0]}</span><div><strong>{m.n}</strong><span className="cp-role">{m.r}</span><p>{m.d}</p></div></li>
-            ))}
+        </section>
+
+        <section id="tentang" className="tk-sec tk-about" aria-labelledby="tk-ttg">
+          <div>
+            <h2 id="tk-ttg">Tentang kami</h2>
+            <p>Takar &amp; Co. didirikan oleh orang-orang yang pernah mengelola bar dan dapur kafe sendiri. Kami percaya kafe yang bertahan lama dibangun dari takaran yang terukur, tim yang terlatih, dan angka yang dibaca setiap minggu.</p>
+            <p className="tk-legal">PT Takar Rasa Nusantara · Semarang, Jawa Tengah</p>
+          </div>
+          <ul className="tk-team">
+            {TEAM.map((m) => <li key={m.n}><b>{m.n}</b><span>{m.r}</span><small>{m.d}</small></li>)}
           </ul>
         </section>
 
-        <section id="kontak" className="dl-section dl-area" aria-labelledby="cp-kontak">
-          <form className="cp-form" aria-labelledby="cp-kontak">
-            <h2 id="cp-kontak">Konsultasi awal</h2>
+        <section id="kontak" className="tk-sec tk-contact" aria-labelledby="tk-kon">
+          <div>
+            <h2 id="tk-kon">Mulai dari satu percakapan</h2>
+            <p>Ceritakan kondisi kafemu. Konsultasi awal 30 menit tanpa biaya, lewat Zoom atau datang ke kantor kami.</p>
+            <address>Jl. Contoh Raya No. 8, Semarang<br />halo@takarco.id</address>
+          </div>
+          <form className="tk-form" aria-labelledby="tk-kon">
             <label>Nama<input name="nama" autoComplete="name" /></label>
             <label>Nama kafe atau grup<input name="kafe" /></label>
-            <label>Jumlah cabang
-              <select name="cabang" defaultValue="1"><option value="1">1 cabang</option><option value="2-3">2 sampai 3 cabang</option><option value="4+">4 cabang atau lebih</option></select>
-            </label>
+            <label>Jumlah cabang<select name="cabang" defaultValue="1"><option value="1">1 cabang</option><option value="2-3">2 sampai 3 cabang</option><option value="4+">4 cabang atau lebih</option></select></label>
             <label>Yang ingin dibenahi<textarea name="kebutuhan" rows={3} /></label>
-            <DemoCta type="submit" className="dl-btn">Kirim lewat WhatsApp</DemoCta>
+            <DemoCta type="submit" className="tk-btn">Kirim</DemoCta>
           </form>
-          <div className="dl-map" aria-label="Contoh tempat peta Google Maps">
-            <span><Icon name="pin" size={28} /></span>
-            <p>Peta Google Maps lokasi kantor tampil di sini</p>
-          </div>
         </section>
-        <p className="dl-foot">Takar &amp; Co., PT Takar Rasa Nusantara, tim, dan proyek di halaman ini fiktif untuk contoh.</p>
+        <p className="tk-foot">Takar &amp; Co., PT Takar Rasa Nusantara, tim, dan proyek di halaman ini fiktif untuk contoh.</p>
       </main>
 
       <DemoPack rateName="Company Profile" title="Mau company profile seperti ini?"
         lead="Website 5 halaman yang membuat calon klien yakin sebelum menghubungi: layanan yang jelas, proyek yang pernah dikerjakan, tim, legalitas, dan form konsultasi."
-        extras={['Tampilan rapi di HP', 'Email & domain atas nama perusahaan', 'Revisi 2 kali']} />
+        extras={['Desain mengikuti karakter perusahaanmu', 'Email & domain atas nama perusahaan', 'Revisi 2 kali']} />
       <DemoToast what="company profile konsultan kafe" />
     </>
   );

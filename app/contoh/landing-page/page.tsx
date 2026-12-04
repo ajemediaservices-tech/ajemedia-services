@@ -1,6 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import Icon from '@/components/Icon';
 import { DemoCta, DemoToast } from '@/components/DemoCta';
 import { DemoPack, DemoRibbon } from '@/components/DemoShell';
 
@@ -13,33 +11,29 @@ export const metadata: Metadata = {
 };
 
 /*
-  Halaman contoh paket Landing Page. Semua isi di dalam .dl (usaha "Wangi Kilat Laundry", harga, area, FAQ) fiktif
-  dan ditandai jelas lewat pita di atas. Warnanya sengaja hijau toska, beda dari biru ajemedia,
-  untuk menunjukkan bahwa desain mengikuti merek klien. Bagian paling bawah kembali ke gaya ajemedia.
+  Contoh paket Landing Page: "Wangi Kilat Laundry" (fiktif).
+  Arah desain: brosur usaha lokal yang jujur. Visual utama adalah nota laundry, benda yang dikenal semua pelanggan,
+  daftar harga ditulis seperti papan menu di dinding outlet, dan cara order digambar sebagai rute kurir.
 */
 const PRICES = [
-  { name: 'Cuci, kering, setrika', price: 'Rp7.000', unit: '/kg', note: 'Selesai 2 hari' },
-  { name: 'Express', price: 'Rp10.000', unit: '/kg', note: 'Selesai 1 hari' },
-  { name: 'Bed cover & selimut', price: 'Rp25.000', unit: '/pcs', note: 'Selesai 3 hari' },
-  { name: 'Cuci sepatu', price: 'Rp35.000', unit: '/pasang', note: 'Selesai 3 hari' },
+  { name: 'Cuci, kering, setrika', note: '2 hari', price: 'Rp7.000', unit: 'kg' },
+  { name: 'Express', note: '1 hari', price: 'Rp10.000', unit: 'kg' },
+  { name: 'Setrika saja', note: '2 hari', price: 'Rp5.000', unit: 'kg' },
+  { name: 'Bed cover & selimut', note: '3 hari', price: 'Rp25.000', unit: 'pcs' },
+  { name: 'Cuci sepatu', note: '3 hari', price: 'Rp35.000', unit: 'pasang' },
 ];
-const STEPS = [
-  { t: 'Chat WhatsApp', d: 'Kirim alamat dan jam jemput yang kamu mau.' },
-  { t: 'Kami jemput', d: 'Kurir datang, cucian ditimbang di depanmu.' },
-  { t: 'Dicuci & disetrika', d: 'Cucianmu dicuci terpisah, tidak dicampur pelanggan lain.' },
-  { t: 'Diantar kembali', d: 'Rapi terlipat, bayar transfer atau QRIS saat diterima.' },
+const ROUTE = [
+  { t: 'Chat', d: 'Kirim alamat & jam jemput' },
+  { t: 'Dijemput', d: 'Ditimbang di depanmu' },
+  { t: 'Dicuci', d: 'Satu mesin, satu pelanggan' },
+  { t: 'Diantar', d: 'Bayar saat diterima' },
 ];
-const PERKS = [
-  { icon: 'route' as const, t: 'Antar-jemput gratis', d: 'Minimal 3 kg untuk area layanan.' },
-  { icon: 'shield' as const, t: 'Tidak dicampur', d: 'Satu mesin untuk satu pelanggan.' },
-  { icon: 'chart' as const, t: 'Ditimbang terbuka', d: 'Berat ditulis di nota saat dijemput.' },
-  { icon: 'phone' as const, t: 'Bayar mudah', d: 'Transfer bank atau QRIS.' },
-];
+const AREAS = ['Banyumanik', 'Tembalang', 'Gedawang', 'Pudakpayung', 'Srondol', 'Sumurboto'];
 const FAQ = [
-  { q: 'Berapa minimal order untuk antar-jemput?', a: 'Minimal 3 kg. Di bawah itu, kamu tetap bisa antar sendiri ke outlet.' },
-  { q: 'Bagaimana kalau pakaian luntur atau rusak?', a: 'Pakaian yang mudah luntur kami pisahkan sejak awal. Kalau terjadi kerusakan karena proses kami, ada ganti rugi sesuai ketentuan di nota.' },
-  { q: 'Bisa pilih pewangi?', a: 'Bisa. Ada 4 pilihan aroma, atau tanpa pewangi untuk kulit sensitif.' },
-  { q: 'Jam berapa kurir menjemput?', a: 'Setiap hari pukul 08.00 sampai 17.00. Pesan sebelum pukul 15.00 supaya bisa dijemput di hari yang sama.' },
+  { q: 'Minimal order antar-jemput?', a: '3 kg. Di bawah itu, kamu tetap bisa antar sendiri ke outlet.' },
+  { q: 'Kalau pakaian luntur atau rusak?', a: 'Pakaian yang mudah luntur dipisah sejak awal. Kerusakan karena proses kami diganti sesuai ketentuan di nota.' },
+  { q: 'Bisa pilih pewangi?', a: 'Ada 4 aroma, atau tanpa pewangi untuk kulit sensitif.' },
+  { q: 'Jam berapa kurir menjemput?', a: '08.00 sampai 17.00. Pesan sebelum 15.00 untuk jemput hari yang sama.' },
 ];
 
 export default function ContohLandingPage() {
@@ -47,108 +41,85 @@ export default function ContohLandingPage() {
     <>
       <DemoRibbon label="landing page" />
 
-      <main className="dl" id="main">
-        <header className="dl-top">
-          <span className="dl-logo"><span className="dl-logo-mark" aria-hidden="true">W</span>Wangi Kilat <small>Laundry</small></span>
-          <DemoCta className="dl-top-cta">Chat WhatsApp</DemoCta>
+      <main className="lx" id="main">
+        <header className="lx-top">
+          <span className="lx-logo">Wangi<b>Kilat</b></span>
+          <span className="lx-open">Buka setiap hari 07.00 sampai 21.00</span>
+          <DemoCta className="lx-wa">Chat WhatsApp</DemoCta>
         </header>
 
-        <section className="dl-hero">
-          <div className="dl-hero-copy">
-            <p className="dl-kicker">Laundry kiloan antar-jemput</p>
-            <h1>Cucian beres, kamu tinggal santai.</h1>
-            <p className="dl-lead">Kami jemput ke rumah atau kos, cuci terpisah, setrika rapi, lalu antar kembali dalam 2 hari.</p>
-            <div className="dl-hero-actions">
-              <DemoCta className="dl-btn">Pesan antar-jemput</DemoCta>
-              <a href="#harga" className="dl-btn-ghost">Lihat harga</a>
-            </div>
-            <ul className="dl-chips">
-              <li>Mulai Rp7.000/kg</li><li>Gratis antar-jemput</li><li>Buka setiap hari</li>
-            </ul>
+        <section className="lx-hero">
+          <div>
+            <h1>Cucian numpuk?<br /><em>Kami jemput.</em></h1>
+            <p className="lx-lead">Laundry kiloan antar-jemput untuk rumah dan kos di Banyumanik dan Tembalang. Dicuci terpisah, disetrika rapi, kembali dalam 2 hari.</p>
+            <DemoCta className="lx-btn">Pesan jemput lewat WhatsApp</DemoCta>
+            <p className="lx-small">Antar-jemput gratis mulai 3 kg</p>
           </div>
-          {/* Ilustrasi tumpukan baju terlipat + gelembung sabun (SVG sendiri, bukan foto stok) */}
-          <div className="dl-hero-art" aria-hidden="true">
-            <svg viewBox="0 0 320 300" width="100%" height="100%">
-              <circle cx="250" cy="60" r="22" fill="#ffffff" opacity=".55" />
-              <circle cx="282" cy="104" r="12" fill="#ffffff" opacity=".45" />
-              <circle cx="56" cy="70" r="16" fill="#ffffff" opacity=".5" />
-              <rect x="40" y="200" width="240" height="56" rx="16" fill="#0b3a40" />
-              <rect x="56" y="150" width="208" height="54" rx="14" fill="#ffd166" />
-              <rect x="72" y="102" width="176" height="52" rx="14" fill="#ffffff" />
-              <rect x="88" y="58" width="144" height="48" rx="13" fill="#7fd6cf" />
-              <path d="M138 58c0 10 8 16 22 16s22-6 22-16" fill="none" stroke="#0b3a40" strokeWidth="5" strokeLinecap="round" />
-              <path d="M120 128h80M100 178h120M80 228h160" stroke="#0b3a40" strokeOpacity=".25" strokeWidth="6" strokeLinecap="round" />
-            </svg>
-          </div>
+
+          {/* Nota laundry: menunjukkan cara harga dihitung, lebih jujur daripada foto stok */}
+          <figure className="lx-nota" aria-label="Contoh nota laundry">
+            <div className="lx-nota-head"><b>WANGI KILAT</b><span>Nota #0412</span></div>
+            <dl>
+              <div><dt>Cuci, kering, setrika<br /><small>4,2 kg × Rp7.000</small></dt><dd>Rp29.400</dd></div>
+              <div><dt>Pewangi lavender</dt><dd>Gratis</dd></div>
+              <div><dt>Antar-jemput</dt><dd>Gratis</dd></div>
+            </dl>
+            <div className="lx-nota-total"><span>Total</span><b>Rp29.400</b></div>
+            <p className="lx-nota-foot">Selesai Kamis, pukul 14.00</p>
+            <span className="lx-stamp" aria-hidden="true">Dijemput</span>
+          </figure>
         </section>
 
-        <section id="harga" className="dl-section" aria-labelledby="dl-harga">
-          <h2 id="dl-harga">Daftar harga</h2>
-          <ul className="dl-prices">
+        <section className="lx-menu" aria-labelledby="lx-harga">
+          <h2 id="lx-harga">Harga</h2>
+          <ul>
             {PRICES.map((p) => (
-              <li key={p.name} className="dl-price">
-                <span className="dl-price-name">{p.name}</span>
-                <span className="dl-price-val">{p.price}<small>{p.unit}</small></span>
-                <span className="dl-price-note">{p.note}</span>
+              <li key={p.name}>
+                <span className="lx-menu-name">{p.name} <small>{p.note}</small></span>
+                <span className="lx-menu-dots" aria-hidden="true" />
+                <span className="lx-menu-price">{p.price}<small>/{p.unit}</small></span>
               </li>
             ))}
           </ul>
         </section>
 
-        <section className="dl-section" aria-labelledby="dl-cara">
-          <h2 id="dl-cara">Cara order</h2>
-          <ol className="dl-steps">
-            {STEPS.map((s, i) => (
-              <li key={s.t}><span className="dl-step-n" aria-hidden="true">{i + 1}</span><strong>{s.t}</strong><p>{s.d}</p></li>
+        <section className="lx-route" aria-labelledby="lx-cara">
+          <h2 id="lx-cara">Dari kamar kos ke lemari, tanpa kamu keluar rumah</h2>
+          <ol>
+            {ROUTE.map((r, i) => (
+              <li key={r.t}><span className="lx-stop" aria-hidden="true">{i + 1}</span><b>{r.t}</b><span>{r.d}</span></li>
             ))}
           </ol>
         </section>
 
-        <section className="dl-section dl-perks" aria-label="Keunggulan">
-          {PERKS.map((p) => (
-            <div key={p.t} className="dl-perk">
-              <span className="dl-perk-icon"><Icon name={p.icon} size={22} /></span>
-              <strong>{p.t}</strong><p>{p.d}</p>
-            </div>
-          ))}
-        </section>
-
-        <section className="dl-section dl-area" aria-labelledby="dl-areah">
+        <section className="lx-area" aria-labelledby="lx-areah">
           <div>
-            <h2 id="dl-areah">Area & jam layanan</h2>
-            <p className="dl-muted">Antar-jemput untuk Banyumanik, Tembalang, Gedawang, dan Pudakpayung.</p>
-            <dl className="dl-hours">
-              <div><dt>Outlet</dt><dd>Setiap hari, 07.00 sampai 21.00</dd></div>
-              <div><dt>Antar-jemput</dt><dd>Setiap hari, 08.00 sampai 17.00</dd></div>
-            </dl>
+            <h2 id="lx-areah">Kurir kami lewat</h2>
+            <ul className="lx-areas">{AREAS.map((a) => <li key={a}>{a}</li>)}</ul>
+            <p className="lx-small">Di luar area ini? Tanya dulu, kadang masih bisa.</p>
           </div>
-          <div className="dl-map" aria-label="Contoh tempat peta Google Maps">
-            <span><Icon name="pin" size={28} /></span>
-            <p>Peta Google Maps lokasi outlet tampil di sini</p>
+          <div className="lx-map" role="img" aria-label="Tempat peta Google Maps lokasi outlet">
+            <span>Peta Google Maps outlet tampil di sini</span>
           </div>
         </section>
 
-        <section className="dl-section" aria-labelledby="dl-faq">
-          <h2 id="dl-faq">Pertanyaan yang sering ditanyakan</h2>
-          <div className="dl-faq">
-            {FAQ.map((f) => (
-              <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
-            ))}
-          </div>
+        <section className="lx-faq" aria-labelledby="lx-faqh">
+          <h2 id="lx-faqh">Yang sering ditanyakan</h2>
+          <dl>{FAQ.map((f) => <div key={f.q}><dt>{f.q}</dt><dd>{f.a}</dd></div>)}</dl>
         </section>
 
-        <section className="dl-final">
-          <h2>Cucian numpuk? Biar kami yang urus.</h2>
-          <p>Chat sekarang, kurir bisa jemput hari ini.</p>
-          <DemoCta className="dl-btn dl-btn-light">Chat WhatsApp sekarang</DemoCta>
-        </section>
-        <p className="dl-foot">Wangi Kilat Laundry adalah usaha fiktif untuk contoh.</p>
+        <footer className="lx-foot">
+          <p><b>Wangi Kilat Laundry</b> · Jl. Contoh No. 12, Banyumanik · usaha fiktif untuk contoh</p>
+          <DemoCta className="lx-btn lx-btn-sm">Chat WhatsApp</DemoCta>
+        </footer>
+
+        {/* Bar WhatsApp menempel di HP: aksi utama selalu terjangkau jempol */}
+        <div className="lx-sticky"><DemoCta className="lx-btn">Pesan jemput lewat WhatsApp</DemoCta></div>
       </main>
 
       <DemoPack rateName="Landing Page" title="Mau landing page seperti ini untuk usahamu?"
-        lead="Satu halaman yang fokus mengajak pengunjung menghubungimu: harga, cara order, lokasi, FAQ, dan tombol WhatsApp di tempat yang mudah dijangkau jempol."
+        lead="Satu halaman yang fokus mengajak pengunjung menghubungimu: harga, cara order, area layanan, dan tombol WhatsApp di tempat yang mudah dijangkau jempol."
         extras={['Tampilan rapi di HP', 'Setup Google Analytics 4 & Search Console', 'Revisi 2 kali']} />
-
       <DemoToast what="landing page laundry" />
     </>
   );
