@@ -25,7 +25,8 @@
         "Paket & testimoni",
         "Personal branding"
       ],
-      "featured": false
+      "featured": false,
+      "demo": "/contoh/portfolio/"
     },
     {
       "name": "Company Profile",
@@ -38,7 +39,8 @@
         "Layanan, galeri, kontak",
         "Terhubung Google Maps"
       ],
-      "featured": true
+      "featured": true,
+      "demo": "/contoh/company-profile/"
     },
     {
       "name": "E-commerce",
@@ -51,7 +53,8 @@
         "Order via WhatsApp",
         "Mudah tambah produk"
       ],
-      "featured": false
+      "featured": false,
+      "demo": "/contoh/e-commerce/"
     },
     {
       "name": "Coursework",
@@ -64,7 +67,8 @@
         "Source code diserahkan",
         "Penjelasan alur kode"
       ],
-      "featured": false
+      "featured": false,
+      "demo": "/contoh/coursework/"
     }
   ],
   "addons": [

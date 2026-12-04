@@ -1,10 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Icon from '@/components/Icon';
-import OrderDialog, { OrderButton } from '@/components/OrderDialog';
-import { PromoPrice } from '@/components/Promo';
 import { DemoCta, DemoToast } from '@/components/DemoCta';
-import { rates, settings } from '@/lib/data';
+import { DemoPack, DemoRibbon } from '@/components/DemoShell';
 
 export const metadata: Metadata = {
   title: 'Contoh Landing Page (Laundry) | ajemedia services',
@@ -45,16 +43,9 @@ const FAQ = [
 ];
 
 export default function ContohLandingPage() {
-  const lp = rates.find((r) => r.name === 'Landing Page');
   return (
     <>
-      <div className="dl-ribbon" role="note">
-        <p><strong>Contoh landing page</strong> buatan ajemedia services. Usaha, harga, dan isi di halaman ini fiktif.</p>
-        <div className="dl-ribbon-actions">
-          <Link href="/#rate-card" className="dl-ribbon-back">Kembali</Link>
-          <a href="#paket" className="dl-ribbon-cta">Buat seperti ini</a>
-        </div>
-      </div>
+      <DemoRibbon label="landing page" />
 
       <main className="dl" id="main">
         <header className="dl-top">
@@ -154,34 +145,11 @@ export default function ContohLandingPage() {
         <p className="dl-foot">Wangi Kilat Laundry adalah usaha fiktif untuk contoh.</p>
       </main>
 
-      {/* Kembali ke gaya ajemedia: apa yang didapat di paket Landing Page + tombol pesan */}
-      <section id="paket" className="dl-pack" aria-labelledby="dl-pack-title">
-        <div className="dl-pack-in">
-          <div>
-            <p className="dl-pack-kicker">Paket Landing Page ajemedia services</p>
-            <h2 id="dl-pack-title">Mau landing page seperti ini untuk usahamu?</h2>
-            <p className="dl-pack-lead">Satu halaman yang fokus mengajak pengunjung menghubungimu: harga, cara order, lokasi, FAQ, dan tombol WhatsApp di tempat yang mudah dijangkau jempol.</p>
-            <ul className="checklist dl-pack-list">
-              {(lp?.items ?? []).map((it) => <li key={it}>{it}</li>)}
-              <li>Tampilan rapi di HP</li>
-              <li>Setup Google Analytics 4 & Search Console</li>
-              <li>Revisi 2 kali</li>
-            </ul>
-          </div>
-          {lp && (
-            <div className="dl-pack-card">
-              <PromoPrice rate={lp.name} price={lp.price} />
-              {settings.rateExcl && <p className="rate-excl">{settings.rateExcl}</p>}
-              <p className="rate-time">{lp.time}</p>
-              <OrderButton rate={lp.name} className="btn-primary block" />
-              <Link href="/layanan/jasa-pembuatan-website/" className="btn-outline block">Lihat paket lainnya</Link>
-            </div>
-          )}
-        </div>
-        <OrderDialog />
-      </section>
+      <DemoPack rateName="Landing Page" title="Mau landing page seperti ini untuk usahamu?"
+        lead="Satu halaman yang fokus mengajak pengunjung menghubungimu: harga, cara order, lokasi, FAQ, dan tombol WhatsApp di tempat yang mudah dijangkau jempol."
+        extras={['Tampilan rapi di HP', 'Setup Google Analytics 4 & Search Console', 'Revisi 2 kali']} />
 
-      <DemoToast />
+      <DemoToast what="landing page laundry" />
     </>
   );
 }

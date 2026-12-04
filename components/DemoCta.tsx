@@ -6,19 +6,20 @@ import { waLink } from '@/lib/data';
 /*
   Tombol di halaman contoh. Usahanya fiktif, jadi tombol tidak membuka WhatsApp siapa pun:
   muncul penjelasan bahwa di website asli tombol ini membuka WhatsApp pemilik usaha,
-  plus pilihan untuk memesan landing page serupa ke ajemedia.
+  plus pilihan untuk memesan website serupa ke ajemedia.
 */
 const OPEN = 'ajemedia:demo-cta';
 
-export function DemoCta({ children, className }: { children: React.ReactNode; className?: string }) {
+export function DemoCta({ children, className, type = 'button' }: { children: React.ReactNode; className?: string; type?: 'button' | 'submit' }) {
   return (
-    <button type="button" className={className} onClick={() => window.dispatchEvent(new Event(OPEN))}>
+    <button type={type} className={className} onClick={(e) => { e.preventDefault(); window.dispatchEvent(new Event(OPEN)); }}>
       {children}
     </button>
   );
 }
 
-export function DemoToast() {
+/** what: jenis website untuk pesan WhatsApp, contoh "landing page laundry" */
+export function DemoToast({ what }: { what: string }) {
   const [open, setOpen] = useState(false);
   useEffect(() => {
     const on = () => setOpen(true);
@@ -30,10 +31,10 @@ export function DemoToast() {
   if (!open) return null;
   return (
     <div className="dl-toast" role="status" aria-live="polite">
-      <p><strong>Ini hanya contoh.</strong> Di website asli, tombol ini langsung membuka chat WhatsApp pemilik usaha dengan pesan yang sudah terisi.</p>
+      <p><strong>Ini hanya contoh.</strong> Di website asli, tombol ini langsung membuka chat WhatsApp pemilik website dengan pesan yang sudah terisi.</p>
       <div className="dl-toast-actions">
-        <a className="dl-toast-cta" href={waLink('Halo ajemedia, saya sudah lihat contoh landing page laundry dan mau dibuatkan landing page seperti itu.')} target="_blank" rel="noopener noreferrer">
-          Pesan landing page seperti ini
+        <a className="dl-toast-cta" href={waLink(`Halo ajemedia, saya sudah lihat contoh ${what} dan mau dibuatkan website seperti itu.`)} target="_blank" rel="noopener noreferrer">
+          Pesan website seperti ini
         </a>
         <button type="button" className="dl-toast-close" onClick={() => setOpen(false)}>Tutup</button>
       </div>
