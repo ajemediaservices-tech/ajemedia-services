@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { RocketMark } from '@/components/Rocket';
 import CityClocks from '@/components/en/CityClocks';
+import ScrollTop from '@/components/ScrollTop';
 import { settings, waLink } from '@/lib/data';
 import { en, mailto } from '@/lib/en';
 
@@ -277,6 +278,7 @@ export default function EnglishHome() {
           </p>
         </div>
       </footer>
+      <ScrollTop label="Back to top" />
     </>
   );
 }

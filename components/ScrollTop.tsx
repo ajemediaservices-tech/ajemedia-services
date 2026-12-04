@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { RocketMark } from './Rocket';
 
 /** Tombol kembali ke atas, muncul setelah scroll melewati hero. */
-export default function ScrollTop() {
+export default function ScrollTop({ label = 'Kembali ke atas' }: { label?: string }) {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -18,7 +18,7 @@ export default function ScrollTop() {
     <button
       type="button"
       className={`scroll-top ${show ? 'is-visible' : ''}`}
-      aria-label="Kembali ke atas"
+      aria-label={label}
       tabIndex={show ? 0 : -1}
       onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}
     >

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Footer } from './Sections';
+import ScrollTop from './ScrollTop';
 
 /* Kerangka halaman turunan (artikel, ketentuan, invoice): header ringkas + footer yang sama dengan beranda. */
 export default function SubPage({ children, wide = false }: { children: React.ReactNode; wide?: boolean }) {
@@ -27,6 +28,8 @@ export default function SubPage({ children, wide = false }: { children: React.Re
       </header>
       <main className={`container sub-main${wide ? ' is-wide' : ''}`}>{children}</main>
       <Footer />
+      {/* Halaman turunan bisa panjang (artikel, layanan, ketentuan), jadi tombol kembali ke atas ikut ada */}
+      <ScrollTop />
     </>
   );
 }
