@@ -4,5 +4,9 @@
   "accountName": "MOCH. FAJAR MAULANA",
   "paymentNote": "Mohon kirim bukti transfer ke WhatsApp 0851-1731-3583 setelah pembayaran.",
   "terms": "Pengerjaan dimulai setelah DP 50% diterima. Pelunasan dilakukan sebelum serah terima akses. Harga belum termasuk hosting dan domain kecuali tertulis di rincian.",
-  "prefix": "INV"
+  "prefix": "INV",
+  "paypal": "[email PayPal]",
+  "wise": "[detail rekening Wise]",
+  "paymentNoteEn": "Please email the payment receipt to ajemediaservices@gmail.com.",
+  "termsEn": "Work starts once the 50% deposit is received. The balance is due before handover of files and access. Domain and hosting are not included unless listed above. All amounts in US dollars."
 }

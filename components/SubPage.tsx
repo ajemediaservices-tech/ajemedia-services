@@ -17,6 +17,10 @@ export default function SubPage({ children, wide = false }: { children: React.Re
             <Link href="/tentang/">Tentang kami</Link>
             <Link href="/artikel/">Artikel</Link>
             <Link href="/#rate-card">Harga</Link>
+            <Link href="/en/" hrefLang="en" lang="en" className="lang-switch" aria-label="English version">
+              <span className="lang-long" aria-hidden="true">English</span>
+              <span className="lang-short" aria-hidden="true">EN</span>
+            </Link>
             <Link href="/#mulai" className="sub-cta">Konsultasi gratis</Link>
           </nav>
         </div>

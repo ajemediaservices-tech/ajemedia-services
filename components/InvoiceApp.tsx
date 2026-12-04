@@ -19,19 +19,45 @@ import { decodeShare, encodeShare, waDigits } from '@/lib/share';
 
 type Item = { desc: string; qty: number; price: number };
 type Stage = 'DP 50%' | 'Pelunasan' | 'Pembayaran penuh' | 'Lunas';
+type Cur = 'IDR' | 'USD';
+type Lang = 'id' | 'en';
 type Inv = {
   no: string; date: string; due: string;
-  client: string; clientWa: string; clientInfo: string;
+  client: string; clientWa: string; clientEmail?: string; clientInfo: string;
   items: Item[]; discount: number; discountLabel?: string; stage: Stage; paidBefore: number; notes: string;
+  // Invoice lama (sebelum ada pilihan ini) otomatis dibaca sebagai Rupiah + Bahasa Indonesia
+  cur?: Cur; lang?: Lang;
 };
 
 const STAGES: Stage[] = ['DP 50%', 'Pelunasan', 'Pembayaran penuh', 'Lunas'];
 const DRAFT_KEY = 'ajemedia-invoice-draft';
-const rp = (n: number) => 'Rp' + Math.round(n || 0).toLocaleString('id-ID');
 const today = () => new Date().toISOString().slice(0, 10);
 const addDays = (iso: string, d: number) => { const t = new Date(iso); t.setDate(t.getDate() + d); return t.toISOString().slice(0, 10); };
-const fmtDate = (iso: string) => (iso ? new Date(iso + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : '-');
 const hasPlaceholder = (s: string) => /\[.*\]/.test(s);
+const filled = (s?: string) => !!s && !!s.trim() && !hasPlaceholder(s);
+
+/* Nominal disimpan sebagai angka bulat dalam mata uang invoice (Rupiah atau dolar utuh, tanpa sen). */
+const money = (n: number, cur: Cur = 'IDR') =>
+  // DP 50% dari harga ganjil (misal US$615) jadi US$307.50, jadi sen ditampilkan hanya kalau ada
+  cur === 'USD' ? 'US$' + (n || 0).toLocaleString('en-US', { minimumFractionDigits: (n || 0) % 1 ? 2 : 0, maximumFractionDigits: 2 }) : 'Rp' + Math.round(n || 0).toLocaleString('id-ID');
+const fmtDate = (iso: string, lang: Lang = 'id') =>
+  iso ? new Date(iso + 'T00:00:00').toLocaleDateString(lang === 'en' ? 'en-GB' : 'id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : '-';
+
+/* Teks dokumen invoice per bahasa. Isi form admin tetap Bahasa Indonesia. */
+const TXT = {
+  id: {
+    billTo: 'Ditagihkan kepada', date: 'Tanggal', due: 'Jatuh tempo', stage: 'Tahap', desc: 'Deskripsi', qty: 'Qty', price: 'Harga', amount: 'Jumlah',
+    subtotal: 'Subtotal', discount: 'Diskon', total: 'Total proyek', paid: 'Sudah dibayar', dueNow: (dp: boolean) => (dp ? 'Tagihan DP 50%' : 'Tagihan saat ini'),
+    pay: 'Pembayaran', notes: 'Catatan', paidStamp: 'LUNAS', clientPh: '[Nama klien]',
+    stages: { 'DP 50%': 'DP 50%', Pelunasan: 'Pelunasan', 'Pembayaran penuh': 'Pembayaran penuh', Lunas: 'Lunas' } as Record<Stage, string>,
+  },
+  en: {
+    billTo: 'Bill to', date: 'Date', due: 'Due date', stage: 'Stage', desc: 'Description', qty: 'Qty', price: 'Price', amount: 'Amount',
+    subtotal: 'Subtotal', discount: 'Discount', total: 'Project total', paid: 'Already paid', dueNow: (dp: boolean) => (dp ? '50% deposit due' : 'Amount due'),
+    pay: 'Payment', notes: 'Notes', paidStamp: 'PAID', clientPh: '[Client name]',
+    stages: { 'DP 50%': '50% deposit', Pelunasan: 'Final payment', 'Pembayaran penuh': 'Full payment', Lunas: 'Paid' } as Record<Stage, string>,
+  },
+};
 
 function fresh(): Inv {
   const d = today();
@@ -65,9 +91,14 @@ const waNumber = waDigits;
 /* Dokumen invoice: dipakai di pratinjau, mode lihat, dan saat dicetak */
 function InvoiceDoc({ inv }: { inv: Inv }) {
   const { subtotal, total, due } = totals(inv);
+  const cur = inv.cur ?? 'IDR';
+  const lang = inv.lang ?? 'id';
+  const t = TXT[lang];
+  const m = (n: number) => money(n, cur);
   const bankMissing = [invoiceSettings.bankName, invoiceSettings.accountNumber, invoiceSettings.accountName].some(hasPlaceholder);
+  const usdMissing = !filled(invoiceSettings.paypal) && !filled(invoiceSettings.wise);
   return (
-    <article className="inv-doc" aria-label={`Invoice ${inv.no}`}>
+    <article className="inv-doc" aria-label={`Invoice ${inv.no}`} lang={lang}>
       <header className="inv-head">
         <div className="inv-brand">
           <span className="inv-mark"><RocketMark size={30} /></span>
@@ -76,56 +107,71 @@ function InvoiceDoc({ inv }: { inv: Inv }) {
         <div className="inv-title">
           <h2>INVOICE</h2>
           <span>{inv.no}</span>
-          {inv.stage === 'Lunas' && <span className="inv-paid">LUNAS</span>}
+          {inv.stage === 'Lunas' && <span className="inv-paid">{t.paidStamp}</span>}
         </div>
       </header>
 
       <div className="inv-meta">
         <div>
-          <span className="inv-label">Ditagihkan kepada</span>
-          <strong>{inv.client || '[Nama klien]'}</strong>
+          <span className="inv-label">{t.billTo}</span>
+          <strong>{inv.client || t.clientPh}</strong>
           {inv.clientInfo && <span className="inv-pre">{inv.clientInfo}</span>}
+          {inv.clientEmail && <span>{inv.clientEmail}</span>}
           {inv.clientWa && <span>WA {inv.clientWa}</span>}
         </div>
         <dl>
-          <div><dt>Tanggal</dt><dd>{fmtDate(inv.date)}</dd></div>
-          <div><dt>Jatuh tempo</dt><dd>{fmtDate(inv.due)}</dd></div>
-          <div><dt>Tahap</dt><dd>{inv.stage}</dd></div>
+          <div><dt>{t.date}</dt><dd>{fmtDate(inv.date, lang)}</dd></div>
+          <div><dt>{t.due}</dt><dd>{fmtDate(inv.due, lang)}</dd></div>
+          <div><dt>{t.stage}</dt><dd>{t.stages[inv.stage]}</dd></div>
         </dl>
       </div>
 
       <table className="inv-table">
-        <thead><tr><th scope="col">Deskripsi</th><th scope="col">Qty</th><th scope="col">Harga</th><th scope="col">Jumlah</th></tr></thead>
+        <thead><tr><th scope="col">{t.desc}</th><th scope="col">{t.qty}</th><th scope="col">{t.price}</th><th scope="col">{t.amount}</th></tr></thead>
         <tbody>
           {inv.items.map((it, i) => (
             <tr key={i}>
-              <td>{it.desc || '-'}</td><td>{it.qty}</td><td>{rp(it.price)}</td><td>{rp(it.qty * it.price)}</td>
+              <td>{it.desc || '-'}</td><td>{it.qty}</td><td>{m(it.price)}</td><td>{m(it.qty * it.price)}</td>
             </tr>
           ))}
         </tbody>
       </table>
 
       <div className="inv-sum">
-        <div><span>Subtotal</span><span>{rp(subtotal)}</span></div>
-        {inv.discount > 0 && <div><span>{inv.discountLabel ? `Diskon (${inv.discountLabel})` : 'Diskon'}</span><span>-{rp(inv.discount)}</span></div>}
-        <div className="inv-total"><span>Total proyek</span><span>{rp(total)}</span></div>
-        {inv.stage === 'Pelunasan' && inv.paidBefore > 0 && <div><span>Sudah dibayar</span><span>-{rp(inv.paidBefore)}</span></div>}
-        {inv.stage !== 'Lunas' && <div className="inv-due"><span>Tagihan {inv.stage === 'DP 50%' ? 'DP 50%' : 'saat ini'}</span><span>{rp(due)}</span></div>}
+        <div><span>{t.subtotal}</span><span>{m(subtotal)}</span></div>
+        {inv.discount > 0 && <div><span>{inv.discountLabel ? `${t.discount} (${inv.discountLabel})` : t.discount}</span><span>-{m(inv.discount)}</span></div>}
+        <div className="inv-total"><span>{t.total}</span><span>{m(total)}</span></div>
+        {inv.stage === 'Pelunasan' && inv.paidBefore > 0 && <div><span>{t.paid}</span><span>-{m(inv.paidBefore)}</span></div>}
+        {inv.stage !== 'Lunas' && <div className="inv-due"><span>{t.dueNow(inv.stage === 'DP 50%')}</span><span>{m(due)}</span></div>}
       </div>
 
       {inv.stage !== 'Lunas' && (
         <div className="inv-pay">
-          <span className="inv-label">Pembayaran</span>
-          {bankMissing ? (
+          <span className="inv-label">{t.pay}</span>
+          {cur === 'USD' ? (
+            /* Invoice dolar dibayar lewat PayPal atau Wise; rekening Rupiah tidak ditampilkan */
+            usdMissing ? (
+              <p>{lang === 'en' ? 'Payment details will be sent by email from ajemediaservices@gmail.com.' : 'Detail pembayaran akan dikirim lewat email resmi ajemedia.'}</p>
+            ) : (
+              <>
+                {filled(invoiceSettings.paypal) && <p><strong>PayPal</strong> · {invoiceSettings.paypal}</p>}
+                {filled(invoiceSettings.wise) && <p className="inv-pre"><strong>Wise</strong> · {invoiceSettings.wise}</p>}
+              </>
+            )
+          ) : bankMissing ? (
             <p>Info rekening akan dikirim lewat WhatsApp resmi ajemedia.</p>
           ) : (
             <p><strong>{invoiceSettings.bankName}</strong> · {invoiceSettings.accountNumber} · a.n. {invoiceSettings.accountName}</p>
           )}
-          {invoiceSettings.paymentNote && <p className="inv-small">{invoiceSettings.paymentNote}</p>}
+          {lang === 'en'
+            ? invoiceSettings.paymentNoteEn && <p className="inv-small">{invoiceSettings.paymentNoteEn}</p>
+            : invoiceSettings.paymentNote && <p className="inv-small">{invoiceSettings.paymentNote}</p>}
         </div>
       )}
-      {inv.notes && <p className="inv-notes"><span className="inv-label">Catatan</span>{inv.notes}</p>}
-      {invoiceSettings.terms && <p className="inv-small inv-terms">{invoiceSettings.terms}</p>}
+      {inv.notes && <p className="inv-notes"><span className="inv-label">{t.notes}</span>{inv.notes}</p>}
+      {lang === 'en'
+        ? invoiceSettings.termsEn && <p className="inv-small inv-terms">{invoiceSettings.termsEn}</p>
+        : invoiceSettings.terms && <p className="inv-small inv-terms">{invoiceSettings.terms}</p>}
     </article>
   );
 }
@@ -211,6 +257,13 @@ export default function InvoiceApp({ area = 'admin' }: { area?: 'admin' | 'clien
   const linkPending = !shortReady && shortState === 'busy';
   const bankMissing = [invoiceSettings.bankName, invoiceSettings.accountNumber, invoiceSettings.accountName].some(hasPlaceholder);
   const set = <K extends keyof Inv>(k: K, v: Inv[K]) => setInv((p) => ({ ...p, [k]: v }));
+  const cur: Cur = inv.cur ?? 'IDR';
+  const lang: Lang = inv.lang ?? 'id';
+  const rp = (n: number) => money(n, cur);
+  const usdMissing = !filled(invoiceSettings.paypal) && !filled(invoiceSettings.wise);
+  // Angka di kolom input mengikuti format mata uang invoice
+  const shown = (n: number) => (n ? n.toLocaleString(cur === 'USD' ? 'en-US' : 'id-ID') : '');
+  const curLabel = cur === 'USD' ? 'US$' : 'Rp';
   // Promo dihitung dari baris paket website saja (nama paket di rate card), bukan domain, hosting, atau layanan bulanan.
   // Menerapkan promo baru selalu mengganti promo lama, karena diskon dan referral tidak bisa digabung.
   const [promoMsg, setPromoMsg] = useState('');
@@ -239,11 +292,16 @@ export default function InvoiceApp({ area = 'admin' }: { area?: 'admin' | 'clien
     catch { flash('Gagal menyalin otomatis. Salin link dari kotak di bawah.'); }
   }
   const { due, total } = totals(inv);
-  const waText = encodeURIComponent(
-    `Halo ${inv.client || ''}, berikut invoice ${inv.no} dari ajemedia services.\n` +
-    (inv.stage === 'Lunas' ? `Status: LUNAS. Terima kasih!\n` : `Tagihan ${inv.stage}: ${rp(due)} (total proyek ${rp(total)}), jatuh tempo ${fmtDate(inv.due)}.\n`) +
-    `Lihat & unduh invoice: ${link}`,
-  );
+  const T = TXT[lang];
+  const msgBody = lang === 'en'
+    ? `Hi ${inv.client || ''}, here is invoice ${inv.no} from ajemedia services.\n` +
+      (inv.stage === 'Lunas' ? `Status: PAID. Thank you!\n` : `${T.stages[inv.stage]}: ${rp(due)} (project total ${rp(total)}), due ${fmtDate(inv.due, 'en')}.\n`) +
+      `View and download the invoice: ${link}`
+    : `Halo ${inv.client || ''}, berikut invoice ${inv.no} dari ajemedia services.\n` +
+      (inv.stage === 'Lunas' ? `Status: LUNAS. Terima kasih!\n` : `Tagihan ${inv.stage}: ${rp(due)} (total proyek ${rp(total)}), jatuh tempo ${fmtDate(inv.due)}.\n`) +
+      `Lihat & unduh invoice: ${link}`;
+  const waText = encodeURIComponent(msgBody);
+  const mailHref = `mailto:${(inv.clientEmail || '').replace(/[^\w.+@-]/g, '')}?subject=${encodeURIComponent(lang === 'en' ? `Invoice ${inv.no} from ajemedia services` : `Invoice ${inv.no} dari ajemedia services`)}&body=${encodeURIComponent(msgBody)}`;
 
   if (mode === 'loading') return <p className="muted" role="status">Memuat invoice...</p>;
   if (mode === 'bad') {
@@ -259,10 +317,13 @@ export default function InvoiceApp({ area = 'admin' }: { area?: 'admin' | 'clien
     return (
       <div className="inv-view">
         <div className="inv-actions no-print">
-          <button type="button" className="btn-primary" onClick={() => window.print()}>Cetak / Simpan PDF</button>
+          <button type="button" className="btn-primary" onClick={() => window.print()}>{lang === 'en' ? 'Print / Save as PDF' : 'Cetak / Simpan PDF'}</button>
+          {lang === 'en' && (
+            <a className="btn-outline" href={`mailto:ajemediaservices@gmail.com?subject=${encodeURIComponent(`Invoice ${inv.no}`)}`}>Reply by email</a>
+          )}
           {WA_NUMBER && (
-            <a className="btn-outline" href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Halo ajemedia, saya mau konfirmasi invoice ${inv.no}.`)}`} target="_blank" rel="noopener noreferrer">
-              Konfirmasi lewat WhatsApp
+            <a className="btn-outline" href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lang === 'en' ? `Hi ajemedia, I'd like to confirm invoice ${inv.no}.` : `Halo ajemedia, saya mau konfirmasi invoice ${inv.no}.`)}`} target="_blank" rel="noopener noreferrer">
+              {lang === 'en' ? 'Confirm on WhatsApp' : 'Konfirmasi lewat WhatsApp'}
             </a>
           )}
         </div>
@@ -284,6 +345,33 @@ export default function InvoiceApp({ area = 'admin' }: { area?: 'admin' | 'clien
           <legend>Info invoice</legend>
           <label>Nomor invoice<input value={inv.no} onChange={(e) => set('no', e.target.value)} /></label>
           <div className="inv-row">
+            <label>Mata uang
+              <select
+                value={cur}
+                onChange={(e) => {
+                  const c = e.target.value as Cur;
+                  // Ganti mata uang = angka lama tidak berlaku lagi, jadi harga & diskon dikosongkan supaya tidak salah tagih.
+                  // Invoice US$ otomatis berbahasa Inggris (bisa diganti lagi).
+                  setInv((p) => ({ ...p, cur: c, lang: c === 'USD' ? 'en' : p.lang, items: p.items.map((it) => ({ ...it, price: 0 })), discount: 0, discountLabel: '', paidBefore: 0 }));
+                  setPromoMsg('');
+                  flash(c === 'USD' ? 'Mata uang diganti ke US$. Harga dikosongkan, isi ulang dalam dolar.' : 'Mata uang diganti ke Rupiah. Harga dikosongkan, isi ulang.');
+                }}
+              >
+                <option value="IDR">Rupiah (Rp)</option>
+                <option value="USD">Dolar AS (US$)</option>
+              </select>
+            </label>
+            <label>Bahasa invoice
+              <select value={lang} onChange={(e) => set('lang', e.target.value as Lang)}>
+                <option value="id">Bahasa Indonesia</option>
+                <option value="en">English</option>
+              </select>
+            </label>
+          </div>
+          {cur === 'USD' && usdMissing && (
+            <p className="inv-warn" role="note">Detail PayPal / Wise belum diisi. Isi di Admin, menu <strong>Pengaturan Invoice</strong>. Selama kosong, invoice menulis bahwa detail pembayaran dikirim lewat email.</p>
+          )}
+          <div className="inv-row">
             <label>Tanggal<input type="date" value={inv.date} onChange={(e) => set('date', e.target.value)} /></label>
             <label>Jatuh tempo<input type="date" value={inv.due} onChange={(e) => set('due', e.target.value)} /></label>
           </div>
@@ -293,8 +381,8 @@ export default function InvoiceApp({ area = 'admin' }: { area?: 'admin' | 'clien
             </select>
           </label>
           {inv.stage === 'Pelunasan' && (
-            <label>Sudah dibayar sebelumnya (Rp)
-              <input inputMode="numeric" value={inv.paidBefore ? inv.paidBefore.toLocaleString('id-ID') : ''} placeholder={String(total * 0.5)} onChange={(e) => set('paidBefore', num(e.target.value))} />
+            <label>Sudah dibayar sebelumnya ({curLabel})
+              <input inputMode="numeric" value={shown(inv.paidBefore)} placeholder={String(total * 0.5)} onChange={(e) => set('paidBefore', num(e.target.value))} />
             </label>
           )}
         </fieldset>
@@ -302,7 +390,8 @@ export default function InvoiceApp({ area = 'admin' }: { area?: 'admin' | 'clien
         <fieldset>
           <legend>Klien</legend>
           <label>Nama klien / usaha<input value={inv.client} onChange={(e) => set('client', e.target.value)} placeholder="Contoh: Toko Kue Bunda" /></label>
-          <label>WhatsApp klien<input inputMode="tel" value={inv.clientWa} onChange={(e) => set('clientWa', e.target.value)} placeholder="0812..." /></label>
+          <label>WhatsApp klien<input inputMode="tel" value={inv.clientWa} onChange={(e) => set('clientWa', e.target.value)} placeholder="0812... atau +65..." /></label>
+          <label>Email klien (opsional)<input type="email" value={inv.clientEmail ?? ''} onChange={(e) => set('clientEmail', e.target.value)} placeholder="nama@perusahaan.com" /></label>
           <label>Alamat / info lain (opsional)<textarea rows={2} value={inv.clientInfo} onChange={(e) => set('clientInfo', e.target.value)} /></label>
         </fieldset>
 
@@ -312,14 +401,14 @@ export default function InvoiceApp({ area = 'admin' }: { area?: 'admin' | 'clien
             <div key={i} className="inv-item">
               <label className="inv-item-desc">Deskripsi item {i + 1}<input value={it.desc} onChange={(e) => setItem(i, { desc: e.target.value })} placeholder="Contoh: Website Company Profile" /></label>
               <label className="inv-item-qty">Qty<input inputMode="numeric" value={it.qty || ''} onChange={(e) => setItem(i, { qty: num(e.target.value) })} /></label>
-              <label className="inv-item-price">Harga (Rp)<input inputMode="numeric" value={it.price ? it.price.toLocaleString('id-ID') : ''} onChange={(e) => setItem(i, { price: num(e.target.value) })} /></label>
+              <label className="inv-item-price">Harga ({curLabel}){cur === 'USD' && <span className="sr-only"> tanpa sen</span>}<input inputMode="numeric" value={shown(it.price)} onChange={(e) => setItem(i, { price: num(e.target.value) })} /></label>
               {inv.items.length > 1 && (
                 <button type="button" className="inv-remove" aria-label={`Hapus item ${i + 1}`} onClick={() => set('items', inv.items.filter((_, j) => j !== i))}>×</button>
               )}
             </div>
           ))}
           <button type="button" className="btn-outline inv-add" onClick={() => set('items', [...inv.items, { desc: '', qty: 1, price: 0 }])}>+ Tambah item</button>
-          <div className="inv-promo" role="group" aria-label="Terapkan promo">
+          {cur === 'IDR' && <div className="inv-promo" role="group" aria-label="Terapkan promo">
             <span className="inv-promo-label">Promo (pilih salah satu)</span>
             {discountPromo && (
               <button type="button" className="chip" onClick={() => applyPromo(discountPromo!.percent, discountPromo!.title, discountPromo!.packages)}>
@@ -336,9 +425,10 @@ export default function InvoiceApp({ area = 'admin' }: { area?: 'admin' | 'clien
             )}
             {inv.discount > 0 && <button type="button" className="chip" onClick={() => setInv((p) => ({ ...p, discount: 0, discountLabel: '' }))}>Hapus diskon</button>}
             {refCode.trim() && !isValidReferral(refCode) && <span className="inv-promo-bad" role="alert">Kode {refCode.trim()} tidak berlaku.</span>}
-          </div>
+          </div>}
+          {cur === 'USD' && <p className="bf-hint">Promo Desember hanya untuk invoice Rupiah. Diskon untuk klien luar bisa diisi manual di bawah.</p>}
           {promoMsg && <p className="bf-hint" role="status">{promoMsg}</p>}
-          <label>Diskon (Rp)<input inputMode="numeric" value={inv.discount ? inv.discount.toLocaleString('id-ID') : ''} onChange={(e) => set('discount', num(e.target.value))} /></label>
+          <label>Diskon ({curLabel})<input inputMode="numeric" value={shown(inv.discount)} onChange={(e) => set('discount', num(e.target.value))} /></label>
           <label>Keterangan diskon (opsional)<input value={inv.discountLabel ?? ''} placeholder="Contoh: Diskon 20% Landing Page" onChange={(e) => setInv((p) => ({ ...p, discountLabel: e.target.value }))} /></label>
           <label>Catatan (opsional)<textarea rows={2} value={inv.notes} onChange={(e) => set('notes', e.target.value)} /></label>
         </fieldset>
@@ -350,8 +440,9 @@ export default function InvoiceApp({ area = 'admin' }: { area?: 'admin' | 'clien
           ) : (
             <button type="button" className="btn-outline" disabled title={inv.clientWa ? 'Menyiapkan link pendek' : 'Isi WhatsApp klien dulu'}>Kirim ke WhatsApp klien</button>
           )}
+          {inv.clientEmail && !linkPending && <a className="btn-outline" href={mailHref}>Kirim lewat email</a>}
           <button type="button" className="btn-outline" onClick={() => window.print()}>Cetak / Simpan PDF</button>
-          <button type="button" className="inv-reset" onClick={() => { setInv(fresh()); flash('Form dikosongkan untuk invoice baru.'); }}>Invoice baru</button>
+          <button type="button" className="inv-reset" onClick={() => { setInv({ ...fresh(), cur, lang }); flash('Form dikosongkan untuk invoice baru.'); }}>Invoice baru</button>
         </div>
         <p className="inv-msg" role="status" aria-live="polite">{msg}</p>
         <label className="inv-link">Link invoice<input readOnly value={linkPending ? 'Menyiapkan link pendek...' : link} onFocus={(e) => e.currentTarget.select()} /></label>

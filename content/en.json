@@ -1,0 +1,158 @@
+{
+  "seoTitle": "Website Design & Development for Small Businesses | ajemedia services",
+  "seoDescription": "A three-person web team in Semarang, Indonesia. Landing pages, portfolios, company websites and online stores with fixed USD prices, built for clients in Singapore, Malaysia and Australia.",
+  "hero": {
+    "eyebrow": "Web team in Semarang, Indonesia",
+    "title": "Websites for small businesses, built by a team of three in Indonesia.",
+    "lead": "We design and build landing pages, portfolios, company websites and online stores. Every site is set up with Google Search Console and Analytics, and everything is registered and handed over in your name. You talk directly to the people doing the work.",
+    "facts": [
+      { "label": "Based in", "value": "Semarang, Indonesia" },
+      { "label": "Time zone", "value": "UTC+7" },
+      { "label": "Team", "value": "3 people" },
+      { "label": "Languages", "value": "English, Bahasa Indonesia" }
+    ]
+  },
+  "currencyNote": "Prices in US dollars. Domain and hosting are not included and are billed at cost.",
+  "packages": [
+    {
+      "name": "Landing Page",
+      "icon": "page",
+      "price": "US$290",
+      "time": "2 to 4 days",
+      "fit": "One page built to sell a single product, service or event.",
+      "items": ["One focused page", "Contact form or WhatsApp button", "Ready for Google Ads and Meta Ads tracking"]
+    },
+    {
+      "name": "Portfolio",
+      "icon": "user",
+      "price": "US$390",
+      "time": "4 to 6 days",
+      "fit": "For freelancers, creators and consultants who sell their own work.",
+      "items": ["Gallery of your work", "Services and rates section", "Contact and booking links"]
+    },
+    {
+      "name": "Company Website",
+      "icon": "building",
+      "price": "US$590",
+      "time": "6 to 9 days",
+      "fit": "For a small business that needs a proper home on the web.",
+      "items": ["Up to 5 pages", "Services, gallery and contact", "Linked to Google Maps and Business Profile"],
+      "featured": true
+    },
+    {
+      "name": "Online Store",
+      "icon": "store",
+      "price": "US$890",
+      "time": "8 to 12 days",
+      "fit": "A product catalog for shops that take orders by message or form.",
+      "items": ["Catalog of up to 30 products", "Orders by WhatsApp or email form", "You can add products yourself"]
+    }
+  ],
+  "extraPage": "Need more pages? Extra pages start at US$25 each, depending on what goes on them.",
+  "included": [
+    "Built for phones first, then desktop",
+    "Google Search Console and GA4 set up",
+    "Two rounds of revisions",
+    "Domain registered in your name",
+    "Source files and all access handed over after final payment"
+  ],
+  "plans": [
+    {
+      "name": "Website care",
+      "icon": "shield",
+      "price": "US$39",
+      "unit": "/month",
+      "items": ["Hosting and regular backups", "Security updates", "Two small edits a month", "Downtime checks"]
+    },
+    {
+      "name": "SEO",
+      "icon": "chart",
+      "price": "US$190",
+      "unit": "/month",
+      "items": ["Technical SEO fixes", "Keyword research", "Two articles a month", "Monthly report"]
+    },
+    {
+      "name": "Google Ads management",
+      "icon": "target",
+      "price": "US$190",
+      "unit": "/month",
+      "items": ["Campaign setup", "GA4 conversion tracking", "Ongoing optimisation", "Ad spend paid by you, directly to Google"]
+    }
+  ],
+  "agency": {
+    "title": "For agencies: white-label builds",
+    "text": "If you run an agency and need extra hands, we can build under your name. You keep the client relationship. We work from your brief or design files and stay out of client conversations unless you bring us in.",
+    "points": [
+      "Your agency's name on everything delivered",
+      "We build from your brief, wireframes or Figma",
+      "Written progress updates in English",
+      "Partner pricing quoted per project"
+    ],
+    "cta": "Ask about partner pricing"
+  },
+  "steps": [
+    { "title": "Free call", "desc": "Tell us about your business on a video call or by email." },
+    { "title": "Quote and 50% deposit", "desc": "Scope, price and timeline agreed in writing. The invoice comes as a link." },
+    { "title": "Brief and materials", "desc": "You send your logo, photos and text. The domain is registered in your name." },
+    { "title": "Design and build", "desc": "Two rounds of revisions are included in every package." },
+    { "title": "Checks and launch", "desc": "We test on phones, check speed and tracking, then go live." },
+    { "title": "Handover", "desc": "After final payment you get the source files and every login." }
+  ],
+  "terms": [
+    { "title": "Payment", "text": "50% deposit to start, 50% before handover. Invoices are issued in US dollars and paid by bank transfer through Wise or by PayPal." },
+    { "title": "Ownership", "text": "Once the project is paid in full, you own the design, code, content, domain and accounts. Until then the work stays with us and can only be used for preview." },
+    { "title": "Revisions", "text": "Two rounds of revisions are included. Changes beyond the agreed scope are quoted before we start them." },
+    { "title": "Time zone", "text": "We work on UTC+7. That is one hour behind Singapore and Kuala Lumpur, and three to four hours behind Sydney, so most of your working day overlaps with ours." }
+  ],
+  "work": [
+    {
+      "title": "SEO for WFC Hunters",
+      "tag": "SEO · Google Search Console",
+      "desc": "24,167 impressions and 135 clicks from Google in 36 days, average position 7.6. Weekly impressions grew from 2,679 to 6,576.",
+      "image": "/gallery/wfchunters-seo.webp",
+      "url": "/gallery/wfchunters-seo-studi-kasus.jpg"
+    },
+    {
+      "title": "WFC Hunters",
+      "tag": "Web app · PWA",
+      "desc": "A guide to work-friendly cafes in cities across Java.",
+      "image": "/gallery/wfc-hunters.webp",
+      "url": ""
+    },
+    {
+      "title": "tumbasmalih.com",
+      "tag": "Online store",
+      "desc": "Product storefront with its own checkout.",
+      "image": "/gallery/tumbasmalih.webp",
+      "url": ""
+    },
+    {
+      "title": "Iconnet landing page",
+      "tag": "Landing page",
+      "desc": "Promo page for home fiber internet sign-ups.",
+      "image": "/gallery/iconnet-landing-page.webp",
+      "url": ""
+    },
+    {
+      "title": "Ajee portfolio",
+      "tag": "Portfolio website",
+      "desc": "Personal site for a digital marketer and content creator, styled like a notebook.",
+      "image": "/gallery/portfolio-ajee.webp",
+      "url": "https://ajewebsiteportfolio.netlify.app"
+    },
+    {
+      "title": "Lumajang Tulen",
+      "tag": "Marketplace · Laravel",
+      "desc": "Local marketplace where small producers in Lumajang sell online.",
+      "image": "/gallery/151CA94B-4D03-49A4-B85F-5E22BB1BE769.jpeg",
+      "url": ""
+    }
+  ],
+  "contact": {
+    "title": "Tell us what you need",
+    "text": "Send a short note about your business and what the site should do. We reply with questions or a quote.",
+    "email": "ajemediaservices@gmail.com",
+    "emailSubject": "Website project",
+    "waMessage": "Hi ajemedia, I'd like to ask about a website project."
+  }
+}

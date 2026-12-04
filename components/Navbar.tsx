@@ -73,6 +73,7 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
+          <a href="/en/" hrefLang="en" lang="en" className="nav-lang" aria-label="English version">EN</a>
           <a href="#mulai" className="btn-outline-light" onClick={() => setOpen(false)}>Konsultasi Gratis</a>
         </div>
       </nav>
