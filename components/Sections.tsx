@@ -57,6 +57,7 @@ export function RateItem({ r }: { r: (typeof rates)[number] }) {
         {r.items.map((it) => <li key={it}>{it}</li>)}
       </ul>
       <OrderButton rate={r.name} className="rate-btn" />
+      {r.demo && <a href={r.demo} className="rate-demo">Lihat contoh {r.name.toLowerCase()}</a>}
     </article>
   );
 }

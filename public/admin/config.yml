@@ -69,6 +69,7 @@ collections:
                 options: [page, user, building, store, cap, shield, pin, chart, target, report, video, key]
               - { name: items, label: Isi paket, widget: list, field: { name: item, label: Poin, widget: string } }
               - { name: featured, label: Tandai "Rekomendasi kami", widget: boolean, default: false, required: false }
+              - { name: demo, label: Link contoh (opsional), widget: string, required: false, hint: "Contoh: /contoh/landing-page/. Kosongkan kalau belum ada contoh." }
           - name: addons
             label: Add-on rate card
             label_singular: Add-on

@@ -11,7 +11,8 @@
         "CTA WhatsApp & form",
         "Siap dipasang iklan"
       ],
-      "featured": false
+      "featured": false,
+      "demo": "/contoh/landing-page/"
     },
     {
       "name": "Portfolio",
