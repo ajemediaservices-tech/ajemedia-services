@@ -1,19 +1,23 @@
 {
   "seoTitle": "Website Design for Small Businesses | ajemedia services",
-  "seoDescription": "Website design for small businesses in Singapore, Malaysia and Australia, by a three-person team in Indonesia. Fixed prices in US dollars.",
+  "seoDescription": "Website design for small businesses in Singapore, Malaysia and Australia. Fixed US dollar prices, two revision rounds, everything handed over in your name.",
   "hero": {
-    "title": "Websites for small businesses, built by a team of three in Indonesia.",
-    "lead": "Website design and build for landing pages, portfolios, company websites and online stores. Each one is set up with Google Search Console and Analytics, registered in your name, and handed over in full. You talk directly to the people building it.",
+    "title": "Websites for small businesses, built carefully and handed over in your name.",
+    "lead": "Website design and build for landing pages, portfolios, company websites and online stores. Each one is tested on phones, set up with Google Search Console and Analytics, and registered in your name. You talk directly to the people building it.",
     "priceLine": "From US$290",
     "note": "fixed price, quoted in US dollars",
     "facts": [
       {
-        "label": "Team",
-        "value": "3 people, Semarang"
+        "label": "Revisions",
+        "value": "2 rounds included"
       },
       {
-        "label": "Languages",
-        "value": "English, Bahasa Indonesia"
+        "label": "Handover",
+        "value": "Files, domain and logins"
+      },
+      {
+        "label": "Updates",
+        "value": "In writing, in English"
       }
     ]
   },
