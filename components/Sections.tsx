@@ -134,25 +134,43 @@ export function SiapOnline() {
     <section id="siap-online" className="section" aria-labelledby="siap-title">
       <SectionHead id="siap-title" title={siapOnline.title} lead={siapOnline.lead} />
       <div className="siap-grid">
-        {siapOnline.items.map((b) => (
-          <article key={b.name} className={`siap${b.featured ? ' is-featured' : ''}`}>
-            {b.featured && <span className="badge-top">Paling lengkap</span>}
-            <span className="siap-save">Hemat {rpFull(b.save)}</span>
-            <h3>{b.name}</h3>
-            <ul className="siap-lines">
-              <li><span>Website {b.rate}</span><span>{rpFull(b.jasa)}</span></li>
-              <li><span>Domain {b.dom.ext}, 1 tahun</span><span>{rpFull(b.dom.price)}</span></li>
-              <li><span>Hosting {b.host.name}, {SIAP_MONTHS} bulan</span><span>{rpFull(b.hostYear)}</span></li>
-            </ul>
-            <p className="siap-normal">Kalau terpisah <s>{rpFull(b.normal)}</s></p>
-            <p className="siap-price">{rpFull(b.price)}</p>
-            <a href={waLink(`Halo ajemedia, saya mau ${b.name}: website ${b.rate} + domain ${b.dom.ext} + hosting ${b.host.name} 1 tahun, ${rpFull(b.price)}.`)}
-              target="_blank" rel="noopener noreferrer" className={b.featured ? 'btn-white block' : 'btn-primary block'}>
-              Pesan {b.name.replace('Siap Online ', '')}
-            </a>
-            {b.rateObj.demo && <a href={b.rateObj.demo} className="siap-demo">Lihat contoh</a>}
-          </article>
-        ))}
+        {siapOnline.items.map((b) => {
+          const pct = Math.round((b.save / b.normal) * 100);
+          return (
+            <article key={b.name} className={`siap${b.featured ? ' is-featured' : ''}`}>
+              <div className="siap-head">
+                {b.featured && <svg className="siap-poly" viewBox="0 0 300 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><polygon points="0,0 110,0 40,70" /><polygon points="190,0 300,0 300,90" /><polygon points="110,0 190,0 150,60" /><polygon points="0,160 0,110 90,80 170,130 250,90 300,120 300,160" /></svg>}
+                <div className="siap-top">
+                  {/* Isi paket digambar sebagai tumpukan ikon: website + domain + hosting */}
+                  <span className="siap-stack" aria-hidden="true">
+                    <span><Icon name={b.rateObj.icon} size={20} /></span>
+                    <span><Icon name="globe" size={20} /></span>
+                    <span><Icon name="server" size={20} /></span>
+                  </span>
+                  <span className="siap-pct">Hemat {pct}%</span>
+                </div>
+                <p className="siap-kicker">{b.featured ? 'Paling lengkap' : 'Siap online 1 tahun'}</p>
+                <h3>{b.rate}</h3>
+                <p className="siap-sub">+ domain {b.dom.ext} & hosting {b.host.name}</p>
+              </div>
+              <div className="siap-body">
+                <p className="siap-was"><span className="sr-only">Kalau dibeli terpisah </span><s>{rpFull(b.normal)}</s></p>
+                <p className="siap-price">{rpFull(b.price)}</p>
+                <p className="siap-save">Kamu hemat {rpFull(b.save)}</p>
+                <ul className="siap-lines" aria-label="Rincian harga normal">
+                  <li><span className="siap-ic"><Icon name={b.rateObj.icon} size={15} /></span><span>Website</span><span>{rpFull(b.jasa)}</span></li>
+                  <li><span className="siap-ic"><Icon name="globe" size={15} /></span><span>Domain {b.dom.ext}</span><span>{rpFull(b.dom.price)}</span></li>
+                  <li><span className="siap-ic"><Icon name="server" size={15} /></span><span>Hosting {SIAP_MONTHS} bln</span><span>{rpFull(b.hostYear)}</span></li>
+                </ul>
+                <a href={waLink(`Halo ajemedia, saya mau ${b.name}: website ${b.rate} + domain ${b.dom.ext} + hosting ${b.host.name} 1 tahun, ${rpFull(b.price)}.`)}
+                  target="_blank" rel="noopener noreferrer" className="siap-cta">
+                  Pesan paket ini
+                </a>
+                {b.rateObj.demo && <a href={b.rateObj.demo} className="siap-demo">Lihat contoh {b.rate.toLowerCase()}</a>}
+              </div>
+            </article>
+          );
+        })}
       </div>
       {siapOnline.terms && <p className="note">{siapOnline.terms}</p>}
     </section>

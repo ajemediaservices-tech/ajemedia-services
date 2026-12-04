@@ -13,7 +13,7 @@ import hostingJson from '@/content/hosting.json';
 export type IconName =
   | 'page' | 'user' | 'building' | 'store' | 'cap'
   | 'shield' | 'pin' | 'chart' | 'target' | 'report' | 'video' | 'key'
-  | 'eye' | 'cursor' | 'route' | 'phone' | 'globe' | 'layout';
+  | 'eye' | 'cursor' | 'route' | 'phone' | 'globe' | 'layout' | 'server';
 
 export const settings: {
   waNumber: string; rateExcl: string; rateNoticeTitle: string; rateNoticeBody: string; rateExtraNote: string;
