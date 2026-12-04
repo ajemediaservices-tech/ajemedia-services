@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { RocketMark } from '@/components/Rocket';
 import CityClocks from '@/components/en/CityClocks';
-import ScrollTop from '@/components/ScrollTop';
+import EnShell, { Poly } from '@/components/en/EnShell';
 import PackageSlider from '@/components/en/PackageSlider';
+import { formatDateEn, getEnArticles } from '@/lib/content';
 import { settings, waLink } from '@/lib/data';
 import { en, mailto } from '@/lib/en';
 
@@ -23,54 +24,14 @@ import { en, mailto } from '@/lib/en';
   - Kontak: alamat email dibuat besar sebagai satu-satunya fokus di akhir halaman.
 */
 
-const NAV = [
-  ['#pricing', 'Pricing'],
-  ['#work', 'Work'],
-  ['#agencies', 'Agencies'],
-  ['#terms', 'Terms'],
-] as const;
-
-/* Pola low-poly yang sama dengan banner halaman lain: motif identitas brand */
-function Poly() {
-  return (
-    <svg className="enx-poly" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <polygon points="0,0 260,0 120,140" />
-      <polygon points="260,0 520,0 380,110" />
-      <polygon points="120,140 380,110 230,300" />
-      <polygon points="760,0 1000,0 900,120" />
-      <polygon points="1000,0 1200,0 1200,160" />
-      <polygon points="900,120 1200,160 1040,300" />
-      <polygon className="enx-poly-mtn" points="0,420 0,330 180,260 360,340 560,250 760,345 960,270 1200,330 1200,420" />
-    </svg>
-  );
-}
-
 export default function EnglishHome() {
   const c = en.contact;
   const cs = en.caseStudy;
   const ag = en.agency;
+  const latest = getEnArticles().slice(0, 3);
 
   return (
-    <>
-      <header className="sub-header">
-        <div className="container sub-header-in">
-          <Link href="/en/" className="brand" aria-label="ajemedia services, home">
-            <span className="brand-text">
-              <span className="brand-name">ajemedia</span>
-              <span className="brand-sub">SERVICES</span>
-            </span>
-          </Link>
-          <nav aria-label="Page sections" className="sub-nav">
-            {NAV.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
-            <Link href="/" hrefLang="id" lang="id" className="lang-switch" aria-label="Bahasa Indonesia">
-              <span className="lang-long" aria-hidden="true">Bahasa Indonesia</span>
-              <span className="lang-short" aria-hidden="true">ID</span>
-            </Link>
-            <a href="#contact" className="sub-cta">Contact us</a>
-          </nav>
-        </div>
-      </header>
-
+    <EnShell home>
       <main className="enx">
         {/* ---------- Hero ---------- */}
         <section className="enx-hero" aria-labelledby="enx-title">
@@ -230,6 +191,26 @@ export default function EnglishHome() {
             </div>
           </section>
 
+          {/* ---------- Artikel terbaru: daftar baris bernomor, bukan grid kartu ---------- */}
+          {latest.length > 0 && (
+            <section className="enx-sec" aria-labelledby="enx-notes">
+              <div className="enx-sec-head">
+                <h2 id="enx-notes">Notes, backed by data</h2>
+                <Link href="/en/articles/" className="enx-link">All articles</Link>
+              </div>
+              <ol className="enx-notes">
+                {latest.map((a) => (
+                  <li key={a.slug}>
+                    <Link href={`/en/articles/${a.slug}/`}>
+                      <span className="enx-notes-meta">{a.category} · {formatDateEn(a.date)} · {a.minutes} min read</span>
+                      <span className="enx-notes-title">{a.title}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
+
           {/* ---------- Kontak ---------- */}
           <section id="contact" className="enx-contact" aria-labelledby="enx-contact">
             <h2 id="enx-contact">{c.title}</h2>
@@ -241,20 +222,6 @@ export default function EnglishHome() {
           </section>
         </div>
       </main>
-
-      <footer className="site-footer container">
-        <div className="ft-bottom en-footer">
-          <p>© {new Date().getFullYear()} ajemedia services, Semarang, Indonesia.</p>
-          <p>
-            <Link href="/" hrefLang="id" lang="id">Bahasa Indonesia</Link>
-            {' · '}
-            <a href="https://www.instagram.com/ajemediaservices/" target="_blank" rel="noopener noreferrer">Instagram</a>
-            {' · '}
-            <a href={`mailto:${c.email}`}>{c.email}</a>
-          </p>
-        </div>
-      </footer>
-      <ScrollTop label="Back to top" />
-    </>
+    </EnShell>
   );
 }

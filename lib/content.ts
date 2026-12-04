@@ -74,6 +74,52 @@ export function getArticle(slug: string) {
   return getArticles().find((a) => a.slug === slug);
 }
 
+/* ---------- Artikel bahasa Inggris (content/en-articles/*.md) ---------- */
+export type EnArticle = {
+  slug: string; title: string; seoTitle: string; description: string; date: string; updated: string;
+  category: string; html: string; minutes: number; toc: TocItem[];
+};
+
+// Link ke situs lain (sumber data) dibuka di tab baru supaya pembaca tidak kehilangan artikelnya
+function externalLinks(html: string) {
+  return html.replace(/<a href="(https?:\/\/(?!ajemediaservices\.com)[^"]+)"/g, '<a href="$1" target="_blank" rel="noopener noreferrer"');
+}
+
+export function getEnArticles(): EnArticle[] {
+  const dir = path.join(ROOT, 'en-articles');
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith('.md'))
+    .map((f) => {
+      const { data, html, minutes, toc } = readMd(path.join(dir, f));
+      if (data.draft) return null;
+      return {
+        slug: f.replace(/\.md$/, ''),
+        title: String(data.title ?? ''),
+        seoTitle: String(data.seoTitle || data.title || ''),
+        description: String(data.description ?? ''),
+        date: toDate(data.date),
+        updated: toDate(data.updated),
+        category: String(data.category ?? '').trim(),
+        html: externalLinks(html),
+        minutes,
+        toc,
+      };
+    })
+    .filter((a): a is EnArticle => !!a && !!a.title)
+    .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+}
+
+export function getEnArticle(slug: string) {
+  return getEnArticles().find((a) => a.slug === slug);
+}
+
+export function formatDateEn(iso: string) {
+  if (!iso) return '';
+  return new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
 export type Group = { name: string; slug: string; count: number };
 
 // Kategori topik & kota diambil dari artikel yang ada, jadi tidak ada halaman filter yang kosong

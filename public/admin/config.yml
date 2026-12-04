@@ -439,6 +439,27 @@ collections:
       - { name: draft, label: Simpan sebagai draft (belum tampil), widget: boolean, default: false, required: false }
       - { name: body, label: Isi artikel, widget: markdown }
 
+  # ---------------- Artikel bahasa Inggris (/en/articles/) ----------------
+  - name: en-articles
+    label: Artikel Inggris (/en/)
+    label_singular: Artikel Inggris
+    folder: content/en-articles
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} · {{date}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Judul (tampil di halaman), widget: string }
+      - { name: seoTitle, label: Judul SEO (tab browser & Google), widget: string, required: false, hint: "Maksimal sekitar 60 karakter. Kosongkan untuk memakai judul." }
+      - { name: description, label: Ringkasan (muncul di Google), widget: text, hint: "Sekitar 120 sampai 160 karakter." }
+      - { name: date, label: Tanggal terbit, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+      - { name: updated, label: Tanggal diperbarui, widget: datetime, time_format: false, format: "YYYY-MM-DD", required: false }
+      - { name: category, label: Topik, widget: select, options: ["Case study", "Market data", "Performance", "Local search", "Working with us"] }
+      - { name: draft, label: Simpan sebagai draft (belum tampil), widget: boolean, default: false, required: false }
+      - { name: body, label: Isi artikel, widget: markdown, hint: "Setiap angka wajib punya sumber yang ditautkan. Tanpa sumber, jangan tulis angkanya." }
+
   # ---------------- Promo kampanye ----------------
   # Promo tampil otomatis di rate card, panel pesan, dan invoice selama tanggalnya berjalan (patokan WIB).
   - name: promo
