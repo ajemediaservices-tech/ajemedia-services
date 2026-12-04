@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { RocketMark } from '@/components/Rocket';
 import CityClocks from '@/components/en/CityClocks';
 import ScrollTop from '@/components/ScrollTop';
+import PackageSlider from '@/components/en/PackageSlider';
 import { settings, waLink } from '@/lib/data';
 import { en, mailto } from '@/lib/en';
 
@@ -14,7 +15,8 @@ import { en, mailto } from '@/lib/en';
   Alasan susunan (R-31):
   - Pembeli luar negeri ragu soal tiga hal: harga, bukti kerja, dan komunikasi lintas negara. Tiap bagian menjawab satu.
   - Hero: jam kota yang berjalan, karena selisih waktu kecil adalah alasan nyata memilih tim di Indonesia.
-  - Harga: tabel, bukan 4 kartu kembar, supaya paket bisa dibandingkan per baris (isi, lama, harga).
+  - Harga: kartu geser dengan motion (permintaan owner). Kartu diberi nomor 01-04 dan penghitung posisi,
+    supaya pembaca tahu masih ada paket lain di samping.
   - Karya: satu studi kasus dengan angka asli dari Search Console jadi titik fokus; karya lain dibuat daftar ringkas.
   - Agensi: pembagian tugas "You / Us", karena pertanyaan utama agensi adalah siapa memegang apa.
   - Alur & ketentuan digabung jadi dua kolom teks, bukan grid kartu, karena isinya dibaca, bukan dipindai.
@@ -100,33 +102,7 @@ export default function EnglishHome() {
               <h2 id="enx-pricing">Four packages, fixed prices</h2>
               <p>{en.currencyNote}</p>
             </div>
-            <table className="enx-table">
-              <thead>
-                <tr>
-                  <th scope="col">Package</th>
-                  <th scope="col">What you get</th>
-                  <th scope="col">Ready in</th>
-                  <th scope="col">Price</th>
-                  <th scope="col"><span className="sr-only">Quote</span></th>
-                </tr>
-              </thead>
-              <tbody>
-                {en.packages.map((p) => (
-                  <tr key={p.name} className={p.featured ? 'is-featured' : undefined}>
-                    <th scope="row">
-                      <span className="enx-pkg">{p.name}</span>
-                      <span className="enx-fit">{p.fit}</span>
-                    </th>
-                    <td data-label="What you get"><ul>{p.items.map((i) => <li key={i}>{i}</li>)}</ul></td>
-                    <td data-label="Ready in" className="enx-time">{p.time}</td>
-                    <td data-label="Price" className="enx-amount">{p.price}</td>
-                    <td className="enx-quote">
-                      <a href={mailto(`${p.name}: quote request`)} className="enx-link" aria-label={`Ask for a ${p.name} quote by email`}>Ask for a quote</a>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <PackageSlider packages={en.packages} email={c.email} />
             <div className="enx-included">
               <p><strong>Every package includes:</strong> {en.included.join(' · ')}.</p>
               {en.extraPage && <p className="enx-extra">{en.extraPage}</p>}
