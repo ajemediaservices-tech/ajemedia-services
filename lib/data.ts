@@ -95,3 +95,37 @@ export const hosting = hostingJson as {
   cloud: { name: string; cpu: string; ram: string; ssd: string; price: number }[];
   cloudItems: string[];
 };
+
+/*
+  Paket Siap Online: paket website + domain 1 tahun + hosting 12 bulan dengan satu harga.
+  Harga normal dihitung otomatis dari harga paket, domain, dan hosting saat ini.
+  Pengaman "tidak rugi": domain & hosting tidak boleh dijual di bawah harga penyedia, jadi potongan hanya
+  diambil dari jasa. Kalau sisa untuk jasa di bawah 70% harga paket, build memberi peringatan.
+*/
+type SiapItem = { name: string; rate: string; domain: string; hosting: string; price: number; featured?: boolean };
+const siapRaw = (pricingJson as { siapOnline?: { title: string; lead: string; terms: string; items: SiapItem[] } }).siapOnline;
+const toNum = (label: string) => {
+  const s = label.toLowerCase().replace(/rp|\s/g, '');
+  const n = parseFloat(s.replace(/\./g, '').replace(',', '.'));
+  return s.endsWith('jt') ? Math.round(n * 1_000_000) : s.endsWith('rb') ? Math.round(n * 1_000) : Math.round(n);
+};
+export const SIAP_MONTHS = 12;
+export const siapOnline = siapRaw
+  ? {
+      ...siapRaw,
+      items: siapRaw.items
+        .map((b) => {
+          const rate = rates.find((r) => r.name === b.rate);
+          const dom = hosting.domains.find((x) => x.ext === b.domain);
+          const host = hosting.shared.find((x) => x.name === b.hosting);
+          if (!rate || !dom || !host) return null;
+          const jasa = toNum(rate.price);
+          const hostYear = host.price * SIAP_MONTHS;
+          const normal = jasa + dom.price + hostYear;
+          const jasaLeft = b.price - dom.price - hostYear; // yang tersisa untuk jasa (anggap domain tidak gratis)
+          if (jasaLeft < jasa * 0.7) console.warn(`[Siap Online] ${b.name}: sisa jasa ${jasaLeft} di bawah 70% harga paket (${jasa}). Cek harganya.`);
+          return { ...b, rateObj: rate, dom, host, jasa, hostYear, normal, save: normal - b.price };
+        })
+        .filter((x): x is NonNullable<typeof x> => !!x && x.save > 0),
+    }
+  : null;

@@ -71,6 +71,42 @@
       "demo": "/contoh/coursework/"
     }
   ],
+  "siapOnline": {
+    "title": "Paket Siap Online",
+    "lead": "Website, domain, dan hosting 1 tahun dalam satu harga. Lebih hemat daripada dibeli terpisah, dan langsung online tanpa ribet mengurus akun penyedia.",
+    "terms": "Domain dan hosting untuk 1 tahun pertama, didaftarkan atas nama kamu. Perpanjangan tahun berikutnya mengikuti harga penyedia saat itu. Harga paket sudah hemat, jadi tidak bisa digabung dengan diskon atau voucher referral.",
+    "items": [
+      {
+        "name": "Siap Online Landing Page",
+        "rate": "Landing Page",
+        "domain": ".com",
+        "hosting": "Small",
+        "price": 1199000
+      },
+      {
+        "name": "Siap Online Portfolio",
+        "rate": "Portfolio",
+        "domain": ".com",
+        "hosting": "Small",
+        "price": 1599000
+      },
+      {
+        "name": "Siap Online Company Profile",
+        "rate": "Company Profile",
+        "domain": ".com",
+        "hosting": "Medium",
+        "price": 2149000,
+        "featured": true
+      },
+      {
+        "name": "Siap Online Toko",
+        "rate": "E-commerce",
+        "domain": ".com",
+        "hosting": "Medium",
+        "price": 2599000
+      }
+    ]
+  },
   "addons": [
     {
       "name": "Halaman tambahan",

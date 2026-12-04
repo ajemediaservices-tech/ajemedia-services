@@ -93,6 +93,26 @@ collections:
               - { name: hook, label: Catatan kecil, widget: string, hint: "Contoh: Kontrak min. 3 bulan" }
               - *icon
               - { name: items, label: Isi layanan, widget: list, field: { name: item, label: Poin, widget: string } }
+          - name: siapOnline
+            label: Paket Siap Online (website + domain + hosting)
+            widget: object
+            required: false
+            fields:
+              - { name: title, label: Judul section, widget: string }
+              - { name: lead, label: Keterangan, widget: text }
+              - { name: terms, label: Syarat, widget: text }
+              - name: items
+                label: Paket
+                label_singular: Paket
+                widget: list
+                summary: "{{fields.name}} · {{fields.price}}"
+                fields:
+                  - { name: name, label: Nama paket, widget: string }
+                  - { name: rate, label: Paket website, widget: string, hint: "Sama persis dengan nama di rate card, contoh: Landing Page" }
+                  - { name: domain, label: Domain, widget: string, hint: "Ekstensi dari daftar domain, contoh: .com" }
+                  - { name: hosting, label: Paket hosting, widget: string, hint: "Nama paket hosting, contoh: Small" }
+                  - { name: price, label: Harga paket (angka), widget: number, value_type: int, hint: "Harga normal & hemat dihitung otomatis. Jaga supaya harga ini dikurangi domain & hosting 12 bulan masih minimal 70% harga jasa." }
+                  - { name: featured, label: Tandai unggulan, widget: boolean, required: false, default: false }
           - name: bundles
             label: Bundling
             label_singular: Bundling

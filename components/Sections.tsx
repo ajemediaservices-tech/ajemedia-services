@@ -4,7 +4,7 @@ import Swipe from './Swipe';
 import OrderDialog, { OrderButton } from './OrderDialog';
 import { PromoBanner, PromoPrice } from './Promo';
 import {
-  bundles, features, plans, settings, promises, rates, steps, testimonials, waLink,
+  bundles, features, plans, settings, promises, rates, steps, testimonials, waLink, siapOnline, SIAP_MONTHS,
 } from '@/lib/data';
 
 /* Judul section rata kiri dengan keterangan di kanan: memberi ritme berbeda dari hero yang besar. */
@@ -121,6 +121,40 @@ export function MonthlyPlans() {
       <Swipe className="grid-4" label="Layanan bulanan, geser untuk melihat paket lain">
         {plans.map((p) => <PlanItem key={p.name} p={p} />)}
       </Swipe>
+    </section>
+  );
+}
+
+/* Paket Siap Online: website + domain + hosting 1 tahun. Rincian harga ditampilkan terbuka
+   supaya pelanggan bisa menghitung sendiri bahwa harganya memang lebih hemat. */
+const rpFull = (n: number) => 'Rp' + n.toLocaleString('id-ID');
+export function SiapOnline() {
+  if (!siapOnline || !siapOnline.items.length) return null;
+  return (
+    <section id="siap-online" className="section" aria-labelledby="siap-title">
+      <SectionHead id="siap-title" title={siapOnline.title} lead={siapOnline.lead} />
+      <div className="siap-grid">
+        {siapOnline.items.map((b) => (
+          <article key={b.name} className={`siap${b.featured ? ' is-featured' : ''}`}>
+            {b.featured && <span className="badge-top">Paling lengkap</span>}
+            <span className="siap-save">Hemat {rpFull(b.save)}</span>
+            <h3>{b.name}</h3>
+            <ul className="siap-lines">
+              <li><span>Website {b.rate}</span><span>{rpFull(b.jasa)}</span></li>
+              <li><span>Domain {b.dom.ext}, 1 tahun</span><span>{rpFull(b.dom.price)}</span></li>
+              <li><span>Hosting {b.host.name}, {SIAP_MONTHS} bulan</span><span>{rpFull(b.hostYear)}</span></li>
+            </ul>
+            <p className="siap-normal">Kalau terpisah <s>{rpFull(b.normal)}</s></p>
+            <p className="siap-price">{rpFull(b.price)}</p>
+            <a href={waLink(`Halo ajemedia, saya mau ${b.name}: website ${b.rate} + domain ${b.dom.ext} + hosting ${b.host.name} 1 tahun, ${rpFull(b.price)}.`)}
+              target="_blank" rel="noopener noreferrer" className={b.featured ? 'btn-white block' : 'btn-primary block'}>
+              Pesan {b.name.replace('Siap Online ', '')}
+            </a>
+            {b.rateObj.demo && <a href={b.rateObj.demo} className="siap-demo">Lihat contoh</a>}
+          </article>
+        ))}
+      </div>
+      {siapOnline.terms && <p className="note">{siapOnline.terms}</p>}
     </section>
   );
 }
