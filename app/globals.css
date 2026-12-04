@@ -25,6 +25,11 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+/* Pengaman Safari/Brave iOS: kalau ada satu elemen yang lebih lebar dari layar (misal carousel geser),
+   iOS memperkecil seluruh halaman supaya muat, sehingga tampilan HP jadi kecil di pojok kiri.
+   clip memotong kelebihan itu tanpa mematikan position: sticky dan tanpa mengganggu carousel yang memang digeser. */
+html, body { overflow-x: clip; }
+@supports not (overflow-x: clip) { html, body { overflow-x: hidden; } }
 body {
   margin: 0;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -357,6 +362,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
     gap: 14px; overflow-x: auto; overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory; scroll-padding-inline: 18px;
     margin-inline: -18px; padding: 16px 18px 6px; scrollbar-width: none;
+    min-width: 0; max-width: calc(100% + 36px);
   }
   .swipe::-webkit-scrollbar { display: none; }
   .swipe > * { scroll-snap-align: start; }
