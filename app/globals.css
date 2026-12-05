@@ -226,7 +226,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .plan.on-light { border: 1px solid var(--line); }
 
 /* ===== Bundling: bentuk tiket karena isinya memang "potongan harga" ===== */
-.ticket { display: flex; background: #fff; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+.ticket { position: relative; display: flex; background: #fff; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
 .ticket-stub { flex: none; width: 104px; padding: 12px; text-align: center; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: var(--brand); border-right: 2px dashed #fff; }
 .ticket-stub span { font-size: 13px; font-weight: 600; }
 .ticket-stub strong { font-size: 18px; line-height: 1.15; }
@@ -369,6 +369,9 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
     /* Lebar carousel ditentukan induknya, bukan isinya. Di Safari, kartu 84% di dalam grid bisa membuat
        carousel menghitung lebar dari total semua kartu dan mendorong halaman melebar. */
     contain: inline-size;
+    /* position: relative menjadikan carousel induk bagi elemen absolute di dalam kartu (label "Hemat", teks sr-only).
+       Tanpa ini, di Safari elemen tersebut dihitung dari luar carousel dan ikut memperlebar halaman ke kanan. */
+    position: relative;
   }
   .swipe::-webkit-scrollbar { display: none; }
   .swipe > * { scroll-snap-align: start; }
@@ -1520,7 +1523,7 @@ body:has(.order[open]) { overflow: hidden; }
   position: relative; list-style: none; margin: 10px 0 0; padding: 18px calc((100% - var(--pk-card)) / 2) 20px;
   display: grid; grid-auto-flow: column; grid-auto-columns: var(--pk-card); gap: 22px;
   overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
-  scrollbar-width: none; min-width: 0; contain: inline-size;
+  scrollbar-width: none; min-width: 0; contain: inline-size; /* position: relative sudah di atas */
   /* Kartu di pinggir memudar ke latar, memberi kesan deretan berlanjut */
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
