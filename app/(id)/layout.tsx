@@ -35,7 +35,8 @@ export const metadata: Metadata = {
   ...(GSC_CODE ? { verification: { google: GSC_CODE } } : {}),
 };
 
-export const viewport: Viewport = { themeColor: '#0B4FB8' };
+/* minimumScale 1: mencegah iOS memperkecil halaman otomatis (shrink-to-fit). Zoom memperbesar tetap boleh. */
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, minimumScale: 1, themeColor: '#0B4FB8' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -27,9 +27,12 @@
 html { scroll-behavior: smooth; }
 /* Pengaman Safari/Brave iOS: kalau ada satu elemen yang lebih lebar dari layar (misal carousel geser),
    iOS memperkecil seluruh halaman supaya muat, sehingga tampilan HP jadi kecil di pojok kiri.
-   clip memotong kelebihan itu tanpa mematikan position: sticky dan tanpa mengganggu carousel yang memang digeser. */
-html, body { overflow-x: clip; }
-@supports not (overflow-x: clip) { html, body { overflow-x: hidden; } }
+   clip memotong kelebihan itu tanpa mematikan position: sticky dan tanpa mengganggu carousel yang memang digeser.
+   Di root dipakai hidden (bukan clip): WebKit tidak meneruskan clip dari <html> ke viewport, jadi halaman tetap
+   melebar. hidden pada <html> diteruskan ke viewport dan tidak mematikan position: sticky. */
+html { overflow-x: hidden; }
+body { overflow-x: clip; }
+@supports not (overflow-x: clip) { body { overflow-x: hidden; } }
 body {
   margin: 0;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -363,6 +366,9 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
     scroll-snap-type: x mandatory; scroll-padding-inline: 18px;
     margin-inline: -18px; padding: 16px 18px 6px; scrollbar-width: none;
     min-width: 0; max-width: calc(100% + 36px);
+    /* Lebar carousel ditentukan induknya, bukan isinya. Di Safari, kartu 84% di dalam grid bisa membuat
+       carousel menghitung lebar dari total semua kartu dan mendorong halaman melebar. */
+    contain: inline-size;
   }
   .swipe::-webkit-scrollbar { display: none; }
   .swipe > * { scroll-snap-align: start; }
@@ -1514,7 +1520,7 @@ body:has(.order[open]) { overflow: hidden; }
   position: relative; list-style: none; margin: 10px 0 0; padding: 18px calc((100% - var(--pk-card)) / 2) 20px;
   display: grid; grid-auto-flow: column; grid-auto-columns: var(--pk-card); gap: 22px;
   overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
-  scrollbar-width: none; min-width: 0;
+  scrollbar-width: none; min-width: 0; contain: inline-size;
   /* Kartu di pinggir memudar ke latar, memberi kesan deretan berlanjut */
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
