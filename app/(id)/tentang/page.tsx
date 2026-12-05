@@ -13,10 +13,11 @@ const arr = <T,>(v: unknown, ok: (x: T) => boolean): T[] => (Array.isArray(v) ? 
 
 type Fact = { label: string; value: string };
 type Svc = { icon: IconName; title: string; desc: string; href: string };
-type Member = { name: string; nickname?: string; role: string; desc?: string };
+type Standard = { title: string; desc?: string };
 const facts = arr<Fact>(d.facts, (f) => !!f.label && !!f.value);
 const services = arr<Svc>(d.services, (s) => !!s.title);
-const team = arr<Member>(d.team, (m) => !!m.name);
+// Standar kerja: menonjolkan kualitas layanan, bukan jumlah atau nama anggota tim
+const standards = arr<Standard>(d.standards, (s) => !!s.title);
 const lead = String(d.lead ?? '');
 const ownership = String(d.ownership ?? '');
 const reporting = String(d.reporting ?? '');
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
 /*
   Tentang Kami: banner biru + maskot roket (identitas yang sama dengan hero beranda), fakta singkat,
   kartu layanan, infografis cara kerja dari data route map (content/steps.json), diagram kepemilikan aset,
-  contoh isi laporan bulanan, tim, dan kontak. Semua teks dari content/pages/tentang.md (bisa diedit di admin).
+  contoh isi laporan bulanan, standar kerja, dan kontak. Semua teks dari content/pages/tentang.md (bisa diedit di admin).
 */
 export default function Tentang() {
   const ld = {
@@ -114,21 +115,21 @@ export default function Tentang() {
 
       {page.html.trim() && <article className="prose about-body" dangerouslySetInnerHTML={{ __html: page.html }} />}
 
-      {team.length > 0 && (
-        <section aria-labelledby="tim-title" className="ab-section">
-          <h2 id="tim-title" className="svc-h2">Tim</h2>
-          <ul className="team-list">
-            {team.map((m) => (
-              <li key={m.name} className="team-card">
-                <span className="team-avatar" aria-hidden="true">{m.name.trim()[0]?.toUpperCase()}</span>
+      {standards.length > 0 && (
+        <section aria-labelledby="standar-title" className="ab-section">
+          <h2 id="standar-title" className="svc-h2">Standar kerja di setiap proyek</h2>
+          <p className="ab-standards-lead">Berlaku untuk semua paket, dari landing page sampai toko online.</p>
+          <ol className="ab-standards">
+            {standards.map((s) => (
+              <li key={s.title}>
+                <span className="ab-standards-check" aria-hidden="true" />
                 <div>
-                  <p className="team-name">{m.name}{m.nickname ? <span className="muted"> ({m.nickname})</span> : null}</p>
-                  <p className="team-role">{m.role}</p>
-                  {m.desc && <p className="team-desc">{m.desc}</p>}
+                  <p className="ab-standards-title">{s.title}</p>
+                  {s.desc && <p className="ab-standards-desc">{s.desc}</p>}
                 </div>
               </li>
             ))}
-          </ul>
+          </ol>
         </section>
       )}
 

@@ -28,15 +28,17 @@ services:
     href: /layanan/jasa-maintenance-website/
 ownership: Domain, website, dan akun Google didaftarkan atas nama klien. Kami bekerja menggunakan akses yang diberikan klien, dan akses tersebut dapat dicabut sewaktu-waktu.
 reporting: Klien layanan bulanan menerima laporan setiap bulan dari data Google, disusun dalam bahasa sehari-hari untuk pemilik usaha.
-team:
-  - name: Fajar
-    nickname: Ajay
-    role: Marketing & Sales
-    desc: Konsultasi klien, penawaran, dan manajemen proyek.
-  - name: Ryan
-    role: Teknis & Marketing
-    desc: Pengembangan website dan strategi pemasaran digital.
-  - name: Romi
-    role: Teknis & Administrasi
-    desc: Pengembangan website, invoice, dan serah terima akses.
+standards:
+  - title: Dicek di HP dan laptop sebelum tayang
+    desc: Setiap halaman, tombol WhatsApp, form, dan tautan dicoba satu per satu di layar HP dan laptop.
+  - title: Kecepatan diukur sebelum serah terima
+    desc: Hasil pengukuran PageSpeed Insights dikirim ke klien bersama serah terima website.
+  - title: Pelacakan terpasang sejak hari pertama
+    desc: Google Analytics 4 dan Search Console dihubungkan sebelum website diumumkan, supaya data awal tidak hilang.
+  - title: SEO dasar di setiap halaman
+    desc: Judul, deskripsi, struktur heading, dan sitemap disiapkan agar halaman mudah dibaca Google.
+  - title: Ruang lingkup tertulis, revisi 2 kali
+    desc: Isi paket dan jadwal disepakati di awal. Pekerjaan di luar kesepakatan ditawarkan dulu sebelum dikerjakan.
+  - title: Serah terima lengkap
+    desc: File, domain, akun Google, dan semua akses login diserahkan kepada klien setelah pelunasan.
 ---

@@ -44,7 +44,7 @@ The skill breakdown is the useful part. Reading and writing score clearly higher
 3. **Get ownership in writing.** The contract should say that the design, code, content, domain and accounts become yours when you pay in full. The domain should be registered in your name from the start.
 4. **Agree how changes are handled.** How many rounds of revisions are included, and how extra work is quoted before it starts.
 5. **Agree how and when you pay.** A common structure is a deposit to start and the balance before handover, through a method with a record, such as Wise or PayPal.
-6. **Ask who will actually do the work.** With a small team you should be talking to the people building your site, not to a salesperson who passes messages on.
+6. **Ask who will actually do the work.** Ideally you talk to the people building your site, not to a salesperson who passes messages on.
 
 ## How we handle this
 
