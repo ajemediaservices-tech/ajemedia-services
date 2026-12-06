@@ -108,20 +108,80 @@ export function MediaSlot({ label }: { label: string }) {
 }
 
 const DAY = new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const MONTH = new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric' });
+const WEEK = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+// Contoh jadwal terisi. Di website asli, tanggal ini diatur MC lewat halaman admin.
+function isBooked(d: Date) {
+  const day = d.getDay(), n = d.getDate() + d.getMonth() * 3;
+  if (day === 6 || day === 0) return n % 3 !== 1; // akhir pekan kebanyakan sudah terisi
+  return n % 9 === 4;
+}
+
+function Calendar({ value, onPick }: { value: string; onPick: (v: string) => void }) {
+  const [today, setToday] = useState<Date | null>(null);
+  const [view, setView] = useState<Date | null>(null);
+  useEffect(() => {
+    const t = new Date(); t.setHours(0, 0, 0, 0);
+    setToday(t); setView(new Date(t.getFullYear(), t.getMonth(), 1));
+  }, []);
+  if (!today || !view) return <div className="mc-cal is-loading" aria-hidden="true" />;
+
+  const first = (view.getDay() + 6) % 7; // Senin di kolom pertama
+  const days = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+  const atStart = view.getFullYear() === today.getFullYear() && view.getMonth() === today.getMonth();
+  const atEnd = (view.getFullYear() - today.getFullYear()) * 12 + view.getMonth() - today.getMonth() >= 11;
+  const shift = (m: number) => setView(new Date(view.getFullYear(), view.getMonth() + m, 1));
+
+  return (
+    <div className="mc-cal">
+      <div className="mc-cal-head">
+        <button type="button" onClick={() => shift(-1)} disabled={atStart} aria-label="Bulan sebelumnya">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+        <p aria-live="polite">{MONTH.format(view)}</p>
+        <button type="button" onClick={() => shift(1)} disabled={atEnd} aria-label="Bulan berikutnya">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+      </div>
+      <div className="mc-cal-grid">
+        {WEEK.map((w) => <span key={w} className="mc-cal-w" aria-hidden="true">{w}</span>)}
+        {Array.from({ length: first }, (_, i) => <span key={`e${i}`} aria-hidden="true" />)}
+        {Array.from({ length: days }, (_, i) => {
+          const d = new Date(view.getFullYear(), view.getMonth(), i + 1);
+          const v = iso(d), past = d < today, booked = !past && isBooked(d), on = v === value;
+          const state = past ? 'sudah lewat' : booked ? 'sudah terisi' : 'kosong';
+          return (
+            <button key={v} type="button" disabled={past || booked} aria-pressed={on}
+              aria-label={`${DAY.format(d)}, ${state}`}
+              className={`mc-cal-d${booked ? ' is-booked' : ''}${on ? ' is-on' : ''}${v === iso(today) ? ' is-today' : ''}`}
+              onClick={() => onPick(v)}>
+              {i + 1}
+            </button>
+          );
+        })}
+      </div>
+      <ul className="mc-cal-key" aria-label="Keterangan">
+        <li><i className="k-free" />Kosong</li>
+        <li><i className="k-booked" />Terisi (contoh)</li>
+        <li><i className="k-on" />Pilihanmu</li>
+      </ul>
+    </div>
+  );
+}
 
 export function DateCheck() {
   const [date, setDate] = useState('');
   const [kind, setKind] = useState('Wedding (akad + resepsi)');
   const [city, setCity] = useState('Semarang');
-  const [minDate, setMinDate] = useState('');
-  useEffect(() => { setMinDate(new Date().toISOString().slice(0, 10)); }, []);
   const pretty = date ? DAY.format(new Date(date + 'T00:00:00')) : '';
   return (
-    <form className="mc-check" onSubmit={(e) => { e.preventDefault(); window.dispatchEvent(new Event('ajemedia:demo-cta')); }}>
-      <label>
-        Tanggal acara
-        <input type="date" required value={date} min={minDate || undefined} onChange={(e) => setDate(e.target.value)} />
-      </label>
+    <form className="mc-check" onSubmit={(e) => { e.preventDefault(); if (date) window.dispatchEvent(new Event('ajemedia:demo-cta')); }}>
+      <fieldset>
+        <legend>Tanggal acara</legend>
+        <Calendar value={date} onPick={setDate} />
+      </fieldset>
       <label>
         Jenis acara
         <select value={kind} onChange={(e) => setKind(e.target.value)}>
@@ -138,9 +198,9 @@ export function DateCheck() {
       <p className="mc-check-preview" aria-live="polite">
         {pretty
           ? <>Pesan yang terkirim: <q>Halo Nadia, apakah {pretty} masih kosong untuk {kind.toLowerCase()} di {city || 'kota saya'}?</q></>
-          : 'Pilih tanggal dulu, pesan WhatsApp akan terisi otomatis.'}
+          : 'Pilih tanggal yang masih kosong, pesan WhatsApp akan terisi otomatis.'}
       </p>
-      <button type="submit" className="mc-btn">Cek tanggal di WhatsApp</button>
+      <button type="submit" className="mc-btn" disabled={!date}>Cek tanggal di WhatsApp</button>
     </form>
   );
 }

@@ -1871,6 +1871,33 @@ a.enx-more-item:hover .enx-more-title { text-decoration: underline; }
 .mc-check input:focus, .mc-check select:focus { border-color: var(--spot); outline: none; box-shadow: 0 0 0 3px rgba(255, 194, 71, .3); }
 .mc-check-preview { min-height: 3.2em; font-size: var(--fs-sm); line-height: 1.55; color: #d8cff4; }
 .mc-check-preview q { color: #fff; }
+.mc-check fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.mc-check legend { padding: 0; margin-bottom: 8px; font-size: var(--fs-sm); font-weight: 600; color: #e6defa; }
+.mc-check .mc-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Kalender: tanggal kosong bisa dipilih, terisi dicoret, pilihan diberi warna amber */
+.mc-cal { padding: 14px; border-radius: 16px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.14); }
+.mc-cal.is-loading { min-height: 340px; }
+.mc-cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.mc-cal-head p { font-weight: 700; font-size: var(--fs-body); text-transform: capitalize; }
+.mc-cal-head button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.25); background: transparent; color: #fff; cursor: pointer; }
+.mc-cal-head button:hover:not(:disabled) { border-color: var(--spot); color: var(--spot); }
+.mc-cal-head button:disabled { opacity: .3; cursor: not-allowed; }
+.mc-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.mc-cal-w { padding: 4px 0; text-align: center; font-size: var(--fs-cap); font-weight: 700; color: #b9aedb; }
+.mc-cal-d { aspect-ratio: 1; min-height: 40px; display: grid; place-items: center; border: 0; border-radius: 10px; background: rgba(255,255,255,.08); color: #fff; font: inherit; font-size: var(--fs-sm); font-weight: 700; font-variant-numeric: tabular-nums; cursor: pointer; transition: background .15s ease, transform .15s ease; }
+.mc-cal-d:hover:not(:disabled) { background: rgba(255, 194, 71, .22); }
+.mc-cal-d:active:not(:disabled) { transform: scale(.94); }
+.mc-cal-d:disabled { background: transparent; color: #8f86a8; font-weight: 500; cursor: not-allowed; }
+.mc-cal-d.is-booked { color: #a59cbf; text-decoration: line-through; text-decoration-color: var(--rec); text-decoration-thickness: 2px; }
+.mc-cal-d.is-today { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5); }
+.mc-cal-d.is-on { background: var(--spot); color: var(--stage); }
+.mc-cal-key { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--fs-cap); color: #cfc6ec; }
+.mc-cal-key li { display: inline-flex; align-items: center; gap: 6px; }
+.mc-cal-key i { width: 12px; height: 12px; border-radius: 4px; }
+.mc-cal-key .k-free { background: rgba(255,255,255,.2); }
+.mc-cal-key .k-booked { background: transparent; border: 2px solid var(--rec); }
+.mc-cal-key .k-on { background: var(--spot); }
 .mc-end { padding: 72px 0 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; border-bottom: 0; font-family: var(--disp); font-weight: 700; }
 .mc-end-small { font-family: inherit; font-weight: 500; color: var(--mute); font-size: var(--fs-sm); }
 
