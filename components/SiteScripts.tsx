@@ -1,5 +1,6 @@
 import Script from 'next/script';
 import { GA_ID, GTM_ID } from '@/lib/data';
+import ClickTracker from './ClickTracker';
 
 /* GTM, GA4, dan data terstruktur dipakai sama oleh layout Indonesia (/) dan Inggris (/en/). */
 export function GtmNoscript() {
@@ -31,6 +32,8 @@ export default function SiteScripts({ ld }: { ld: object }) {
           </Script>
         </>
       )}
+      {/* Pencatatan klik WhatsApp, email, pesan paket, dll. Lewat GTM kalau ada; kalau hanya GA4 langsung, pakai gtag */}
+      {(GTM_ID || GA_ID) && <ClickTracker direct={!GTM_ID && !!GA_ID} />}
     </>
   );
 }

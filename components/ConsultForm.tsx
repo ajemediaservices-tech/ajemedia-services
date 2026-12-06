@@ -85,7 +85,7 @@ export default function ConsultForm() {
 
       <div className="consult-footer">
         <p aria-live="polite"><span className="muted">Rekomendasi:</span> <strong>{summary}</strong></p>
-        <a href={waLink(message)} target="_blank" rel="noopener noreferrer" className="btn-primary">Jadwalkan Zoom Gratis</a>
+        <a href={waLink(message)} target="_blank" rel="noopener noreferrer" className="btn-primary" data-track="zoom_request">Jadwalkan Zoom Gratis</a>
       </div>
     </section>
   );

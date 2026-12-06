@@ -89,7 +89,7 @@ export default function PackageSlider({ packages, email }: { packages: Pkg[]; em
             <p className="pk-price">{p.price}</p>
             <p className="pk-time">Ready in {p.time}</p>
             <ul className="pk-items">{p.items.map((it) => <li key={it}>{it}</li>)}</ul>
-            <a href={quoteHref(p.name)} className="pk-cta">Ask for {/^[aeiou]/i.test(p.name) ? 'an' : 'a'} {p.name.toLowerCase()} quote</a>
+            <a href={quoteHref(p.name)} className="pk-cta" data-track="quote_request" data-track-label={p.name}>Ask for {/^[aeiou]/i.test(p.name) ? 'an' : 'a'} {p.name.toLowerCase()} quote</a>
           </li>
         ))}
       </ul>

@@ -333,7 +333,7 @@ export default function BriefApp({ area = 'form' }: { area?: 'form' | 'team' }) 
             <BriefSheet b={b} />
             <div className="inv-actions">
               {waToAjemedia ? (
-                <a className="btn-primary" href={waToAjemedia} target="_blank" rel="noopener noreferrer" onClick={() => setSent(true)}>Kirim brief ke WhatsApp</a>
+                <a className="btn-primary" href={waToAjemedia} target="_blank" rel="noopener noreferrer" data-track="brief_submit" onClick={() => setSent(true)}>Kirim brief ke WhatsApp</a>
               ) : (
                 <button type="button" className="btn-primary" onClick={() => copy(`${summaryText(b)}\n\nBrief lengkap: ${link}`, 'Ringkasan brief disalin. Kirim ke ajemediaservices@gmail.com.')}>Salin brief</button>
               )}

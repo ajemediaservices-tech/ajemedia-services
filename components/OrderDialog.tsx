@@ -27,6 +27,8 @@ export function OrderButton({ rate, className }: { rate: string; className?: str
       rel="noopener noreferrer"
       className={className}
       aria-haspopup="dialog"
+      data-track="order_open"
+      data-track-label={rate}
       onClick={(e) => {
         e.preventDefault();
         window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: rate }));
@@ -230,7 +232,7 @@ export default function OrderDialog() {
           </dl>
           <p className="order-note">Estimasi awal. Harga pasti kami konfirmasi setelah melihat kebutuhanmu.</p>
           <div className="order-actions">
-            <a className="btn-primary" href={waLink(message)} target="_blank" rel="noopener noreferrer" onClick={() => window.setTimeout(close, 300)}>
+            <a className="btn-primary" href={waLink(message)} target="_blank" rel="noopener noreferrer" data-track="order_whatsapp" data-track-label={rateName} onClick={() => window.setTimeout(close, 300)}>
               Lanjut pesan lewat WhatsApp
             </a>
             <a className="btn-outline" href="/brief/">Isi brief lengkap dulu</a>
