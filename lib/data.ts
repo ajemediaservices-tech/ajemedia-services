@@ -17,7 +17,7 @@ export type IconName =
 
 export const settings: {
   waNumber: string; rateExcl: string; rateNoticeTitle: string; rateNoticeBody: string; rateExtraNote: string;
-  gaId?: string; gscVerification?: string; gtmId?: string;
+  gaId?: string; gscVerification?: string; gtmId?: string; googleTagId?: string;
 } = settingsJson;
 
 export const SITE_URL = 'https://ajemediaservices.com';
@@ -27,6 +27,9 @@ export const GA_ID = /^G-[A-Z0-9]{4,}$/i.test((settings.gaId || '').trim()) ? se
 
 // GTM hanya dipasang kalau formatnya benar (GTM-XXXXXXX). Admin boleh menempel seluruh snippet, ID-nya diambil.
 export const GTM_ID = ((settings.gtmId || '').match(/GTM-[A-Z0-9]{4,}/i)?.[0] ?? '').toUpperCase();
+// Google tag tambahan (snippet gtm.js + gtag('js')), dimuat terpisah dari container GTM utama
+const tagRaw = ((settings.googleTagId || '').match(/(GTM|G|AW)-[A-Z0-9]{4,}/i)?.[0] ?? '').toUpperCase();
+export const GOOGLE_TAG_ID = tagRaw && tagRaw !== GTM_ID ? tagRaw : '';
 
 // Admin boleh menempel seluruh tag <meta name="google-site-verification" content="..."> atau kodenya saja.
 const gsc = (settings.gscVerification || '').trim();
