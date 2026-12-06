@@ -1750,7 +1750,7 @@ a.enx-more-item:hover .enx-more-title { text-decoration: underline; }
 .mc h2 { font-size: var(--fs-h2); font-weight: 800; line-height: 1.08; letter-spacing: -.025em; }
 .mc h3 { font-size: var(--fs-h3); line-height: 1.25; letter-spacing: -.01em; }
 .mc p { text-wrap: pretty; }
-.mc-sec, .mc-top, .mc-hero, .mc-facts, .mc-run-in, .mc-end { width: min(1120px, calc(100% - 40px)); margin-left: auto; margin-right: auto; }
+.mc-sec, .mc-top, .mc-hero, .mc-values, .mc-end { width: min(1120px, calc(100% - 40px)); margin-left: auto; margin-right: auto; }
 .mc-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--spot); color: var(--stage); font-weight: 800; font-size: var(--fs-body); cursor: pointer; text-decoration: none; transition: transform .15s ease, background .15s ease; }
 .mc-btn:hover { background: #ffd47a; text-decoration: none; }
 .mc-btn:active { transform: scale(.97); }
@@ -1775,9 +1775,6 @@ a.enx-more-item:hover .enx-more-title { text-decoration: underline; }
 .mc-hero h1 span { color: #cbbcf2; }
 .mc-lead { margin-top: 20px; max-width: 34em; font-size: var(--fs-lead); line-height: 1.6; color: #ece6fb; }
 .mc-hero-actions { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }
-.mc-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; margin-top: 8px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.16); }
-.mc-facts dt { font-size: var(--fs-cap); color: #b9aedb; }
-.mc-facts dd { margin: 2px 0 0; font-weight: 700; font-size: var(--fs-body); line-height: 1.4; }
 
 /* Showreel: gelombang suara = motif identitas. Bergerak hanya saat diputar, ada tombol jeda */
 .mc-reel { margin: 0; padding: 18px 18px 16px; border-radius: 24px; background: rgba(9, 6, 20, .55); border: 1px solid rgba(255,255,255,.12); }
@@ -1803,65 +1800,60 @@ a.enx-more-item:hover .enx-more-title { text-decoration: underline; }
 .mc-sec { padding-top: 84px; }
 .mc-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
 .mc-head p { max-width: 28em; font-size: var(--fs-body); line-height: 1.6; color: var(--mute); }
-
-/* Contoh gaya: tab jenis acara + pilihan bahasa */
-.mc-voice { margin-top: 24px; }
-.mc-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-.mc-tabs button, .mc-langs button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); font-weight: 700; font-size: var(--fs-body); cursor: pointer; }
-.mc-tabs button:hover, .mc-langs button:hover { background: rgba(29, 23, 41, .07); }
-.mc-tabs button.is-on, .mc-langs button.is-on { background: var(--ink); color: var(--paper); }
-.mc-panel { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 24px 40px; margin-top: 22px; }
-.mc-handles { list-style: none; margin: 0; padding: 0; }
-.mc-handles li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--mline); position: relative; font-size: var(--fs-body); line-height: 1.5; }
-.mc-handles li::before { content: ''; position: absolute; left: 0; top: 21px; width: 14px; height: 3px; border-radius: 2px; background: var(--spot); box-shadow: 0 -5px 0 -1px var(--spot), 0 5px 0 -1px var(--spot); }
-.mc-line { padding: 22px 24px 26px; border-radius: 20px; background: var(--paper); border: 1px solid var(--mline); }
-.mc-line-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-.mc-line-head p { font-size: var(--fs-sm); font-weight: 700; color: var(--mute); }
-.mc-langs { display: flex; flex-wrap: wrap; gap: 6px; }
-.mc-langs button { min-height: 44px; padding: 0 14px; font-size: var(--fs-sm); }
-.mc-line blockquote { margin: 18px 0 0; font-family: var(--disp); font-size: clamp(20px, 2.4vw, 26px); font-weight: 500; line-height: 1.4; letter-spacing: -.01em; text-wrap: pretty; animation: mc-line-in .45s ease both; }
-@keyframes mc-line-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-
-/* Rundown hari H: panggung gelap lagi, garis waktu terisi amber mengikuti scroll */
-.mc-run { margin-top: 96px; padding: 80px 0; background: var(--stage); color: #fff; }
-.mc-run-in { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 32px 56px; }
-.mc-run-head { align-self: start; position: sticky; top: 80px; }
-.mc-run-head p { margin-top: 14px; font-size: var(--fs-body); color: #d8cff4; line-height: 1.6; }
-.mc-timeline { list-style: none; margin: 0; padding: 0 0 0 28px; position: relative; }
-.mc-timeline::before { content: ''; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: rgba(255,255,255,.18); }
-.mc-timeline::after { content: ''; position: absolute; left: 6px; top: 8px; width: 2px; height: calc(100% - 16px); background: var(--spot); transform-origin: top; transform: scaleY(1); }
-.mc-timeline li { position: relative; display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 4px 18px; padding: 0 0 34px; }
-.mc-timeline li::before { content: ''; position: absolute; left: -27px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--stage); border: 2px solid var(--spot); z-index: 1; }
-.mc-timeline time { font-family: var(--disp); font-weight: 800; font-size: var(--fs-h3); line-height: 1.25; color: var(--spot); font-variant-numeric: tabular-nums; }
-.mc-timeline h3 { font-weight: 700; }
-.mc-timeline p { margin-top: 4px; color: #d8cff4; line-height: 1.6; font-size: var(--fs-body); }
-@supports (animation-timeline: view()) {
-  .mc-timeline::after { animation: mc-fill linear both; animation-timeline: view(); animation-range: entry 40% cover 70%; }
-  @keyframes mc-fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-}
-
-/* Tiket acara: pinggiran berlubang seperti tiket masuk */
-.mc-tickets { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.mc-ticket { position: relative; padding: 22px 24px; background: var(--paper); border: 1px solid var(--mline); border-radius: 16px; transition: transform .2s ease, border-color .2s ease; }
-.mc-ticket::before, .mc-ticket::after { content: ''; position: absolute; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; background: var(--cream); border: 1px solid var(--mline); }
-.mc-ticket::before { left: -10px; clip-path: inset(0 0 0 50%); }
-.mc-ticket::after { right: -10px; clip-path: inset(0 50% 0 0); }
-.mc-ticket:hover { transform: translateY(-3px) rotate(-.4deg); border-color: var(--ink); }
-.mc-ticket-no { font-size: var(--fs-cap); font-weight: 700; color: var(--mute); font-variant-numeric: tabular-nums; }
-.mc-ticket h3 { margin-top: 8px; font-weight: 800; }
-.mc-ticket p { margin-top: 4px; font-size: var(--fs-sm); line-height: 1.5; color: var(--mute); }
-.mc-ticket dl { margin: 16px 0 0; padding-top: 14px; border-top: 1.5px dashed var(--mline); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.mc-ticket dt { font-size: var(--fs-cap); color: var(--mute); }
-.mc-ticket dd { margin: 0; font-weight: 700; font-size: var(--fs-sm); }
 .mc-slot { margin-top: 18px; padding: 18px 20px; border: 1.5px dashed #c8bba6; border-radius: 14px; color: var(--mute); font-size: var(--fs-sm); line-height: 1.5; text-align: center; }
-.mc-slot.is-wide { margin-top: 0; padding: 32px 24px; }
+.mc-chip { display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 999px; background: var(--paper); color: var(--ink); font-size: var(--fs-cap); font-weight: 700; }
 
-/* Paket: daftar baris, harga rata kanan */
-.mc-packs { list-style: none; margin: 0; padding: 0; }
-.mc-packs li { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr) auto; gap: 4px 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--mline); }
-.mc-packs h3 { font-weight: 800; }
-.mc-packs p { color: var(--mute); font-size: var(--fs-body); line-height: 1.55; }
-.mc-packs span { font-family: var(--disp); font-weight: 800; font-size: var(--fs-h3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Nilai diri MC: tiga hal yang membuat klien percaya, di bawah hero */
+.mc-values { list-style: none; margin: 8px auto 0; padding: 24px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 32px; border-top: 1px solid rgba(255,255,255,.16); }
+.mc-values span { font-weight: 800; font-size: var(--fs-cap); color: var(--spot); font-variant-numeric: tabular-nums; }
+.mc-values h2 { margin-top: 6px; font-size: var(--fs-h3); line-height: 1.25; letter-spacing: -.01em; }
+.mc-values p { margin-top: 6px; font-size: var(--fs-sm); line-height: 1.55; color: #d8cff4; }
+
+/* Jejak acara: kartu dengan area foto. Desktop grid 3 kolom, HP digeser ke samping */
+.mc-events { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.mc-event { display: flex; flex-direction: column; overflow: hidden; border-radius: 20px; background: var(--paper); border: 1px solid var(--mline); transition: transform .2s ease, box-shadow .2s ease; }
+.mc-event:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgba(29, 23, 41, .45); }
+.mc-event-media { position: relative; aspect-ratio: 16 / 10; padding: 14px; display: flex; align-items: flex-start; justify-content: space-between; background: var(--stage-2); color: #fff; }
+.mc-event-no { font-weight: 800; font-size: 44px; line-height: 1; letter-spacing: -.03em; color: rgba(255,255,255,.14); font-variant-numeric: tabular-nums; }
+.mc-event-ph { position: absolute; left: 14px; bottom: 12px; font-size: var(--fs-cap); color: #b9aedb; }
+.mc-event-body { padding: 18px 20px 20px; display: grid; gap: 4px; }
+.mc-event-body p { font-size: var(--fs-sm); color: var(--mute); }
+.mc-event-meta { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.mc-event-meta li { padding: 4px 10px; border-radius: 8px; background: var(--cream); font-size: var(--fs-cap); font-weight: 700; }
+
+/* Testimoni: media vertikal (cocok untuk video dari HP), kutipan asli di bawahnya */
+.mc-testis { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.mc-testi { display: flex; flex-direction: column; overflow: hidden; border-radius: 20px; background: var(--paper); border: 1px solid var(--mline); }
+.mc-media { position: relative; aspect-ratio: 4 / 5; background: var(--stage); color: #cfc6ec; }
+.mc-media img, .mc-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+.mc-media-empty { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; font-size: var(--fs-sm); text-align: center; }
+.mc-media-actions { position: absolute; top: 12px; right: 12px; display: flex; gap: 6px; z-index: 1; }
+.mc-media-actions button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--spot); color: var(--stage); font: inherit; font-size: var(--fs-sm); font-weight: 700; cursor: pointer; }
+.mc-media-actions button + button { background: rgba(23, 17, 43, .8); color: #fff; }
+.mc-media.has-media .mc-media-actions button:first-child { background: rgba(23, 17, 43, .8); color: #fff; }
+.mc-media-actions button:hover { filter: brightness(1.08); }
+.mc-testi-body { padding: 18px 20px 20px; display: grid; gap: 10px; }
+.mc-testi-quote { font-size: var(--fs-body); line-height: 1.55; color: var(--mute); padding: 12px 14px; border: 1.5px dashed #c8bba6; border-radius: 12px; }
+.mc-testi-who { font-size: var(--fs-sm); color: var(--mute); }
+.mc-testi-who strong { display: block; color: var(--ink); font-size: var(--fs-body); }
+
+/* Paket: kartu, harga besar, isi paket sebagai daftar centang */
+.mc-packs { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.mc-pack { display: flex; flex-direction: column; padding: 22px 22px 20px; border-radius: 20px; background: var(--paper); border: 1px solid var(--mline); transition: border-color .2s ease, transform .2s ease; }
+.mc-pack:hover { border-color: var(--ink); transform: translateY(-3px); }
+.mc-pack-dur { font-size: var(--fs-cap); font-weight: 700; color: var(--mute); }
+.mc-pack h3 { margin-top: 6px; font-weight: 800; }
+.mc-pack-price { margin-top: 14px; font-weight: 800; font-size: 26px; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.mc-pack ul { list-style: none; margin: 16px 0 20px; padding: 16px 0 0; border-top: 1px solid var(--mline); display: grid; gap: 8px; flex: 1; align-content: start; }
+.mc-pack li { position: relative; padding-left: 24px; font-size: var(--fs-sm); line-height: 1.45; }
+.mc-pack li::before { content: ''; position: absolute; left: 2px; top: 4px; width: 10px; height: 6px; border-left: 2px solid #8a5f00; border-bottom: 2px solid #8a5f00; transform: rotate(-45deg); }
+.mc-pack-cta { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 999px; border: 1.5px solid var(--ink); color: var(--ink); font-weight: 700; font-size: var(--fs-sm); text-decoration: none; }
+.mc-pack-cta:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+.mc-addon { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 18px 22px; border-radius: 20px; background: var(--stage); color: #fff; }
+.mc-addon strong { display: block; font-size: var(--fs-body); }
+.mc-addon span { font-size: var(--fs-sm); color: #d8cff4; }
+.mc-addon b { font-size: var(--fs-h3); color: var(--spot); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
 .mc-note { margin-top: 14px; font-size: var(--fs-sm); line-height: 1.5; color: var(--mute); }
 
 /* Booking: langkah + form cek tanggal */
@@ -1882,29 +1874,30 @@ a.enx-more-item:hover .enx-more-title { text-decoration: underline; }
 .mc-end { padding: 72px 0 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; border-bottom: 0; font-family: var(--disp); font-weight: 700; }
 .mc-end-small { font-family: inherit; font-weight: 500; color: var(--mute); font-size: var(--fs-sm); }
 
+@media (max-width: 1000px) {
+  .mc-packs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 900px) {
-  .mc-hero, .mc-panel, .mc-run-in, .mc-booking { grid-template-columns: minmax(0, 1fr); }
-  .mc-run-head { position: static; }
-  .mc-tickets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mc-hero, .mc-booking { grid-template-columns: minmax(0, 1fr); }
   .mc-top nav { display: none; }
+  /* Kartu acara dan testimoni digeser ke samping di layar kecil */
+  .mc-events, .mc-testis { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; contain: inline-size; position: relative;
+    margin-left: -20px; margin-right: -20px; padding: 4px 20px 8px; scroll-padding-inline: 20px; }
+  .mc-events::-webkit-scrollbar, .mc-testis::-webkit-scrollbar { display: none; }
+  .mc-event, .mc-testi { flex: 0 0 min(300px, calc(100vw - 72px)); scroll-snap-align: start; }
 }
 @media (max-width: 600px) {
   .mc-sec { padding-top: 64px; }
   .mc-hero { padding-top: 28px; }
   .mc-hero h1 { letter-spacing: -.025em; }
   .mc-hero-actions > * { width: 100%; }
-  .mc-facts { grid-template-columns: minmax(0, 1fr); }
+  .mc-values { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .mc-wave { height: 110px; gap: 3px; }
-  .mc-tickets { grid-template-columns: minmax(0, 1fr); }
-  .mc-packs li { grid-template-columns: minmax(0, 1fr) auto; }
-  .mc-packs p { grid-column: 1 / -1; grid-row: 2; }
-  .mc-run { padding: 60px 0; margin-top: 72px; }
-  .mc-timeline li { grid-template-columns: minmax(0, 1fr); }
+  .mc-packs { grid-template-columns: minmax(0, 1fr); }
   .mc-check { padding: 20px; }
-  .mc-line { padding: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mc-reel.is-playing .mc-wave span, .mc-line blockquote, .mc-timeline::after { animation: none !important; }
-  .mc-reel.is-playing .mc-wave span { transform: scaleY(.8); }
-  .mc-ticket:hover { transform: none; }
+  .mc-reel.is-playing .mc-wave span { animation: none !important; transform: scaleY(.8); }
+  .mc-event:hover, .mc-pack:hover { transform: none; }
 }
+

@@ -4,10 +4,11 @@ import { useEffect, useRef, useState } from 'react';
 
 /*
   Bagian interaktif contoh website MC (tokoh fiktif "Nadia Larasati").
-  Motion dipakai hanya di tempat yang menjelaskan sesuatu tentang profesi MC:
-  - Showreel: gelombang suara bergerak saat "diputar", karena yang dijual MC adalah suaranya.
-  - Contoh kalimat pembuka: berganti per jenis acara dan bahasa, supaya calon klien "mendengar" gayanya.
-  Semua gerakan berhenti kalau pengguna memilih kurangi gerakan, dan showreel punya tombol jeda.
+  - Showreel: gelombang suara bergerak saat "diputar", karena yang dijual MC adalah suaranya. Ada tombol jeda.
+  - MediaSlot: tempat foto atau video testimoni acara. Pengunjung contoh bisa mencoba mengunggah dari HP
+    untuk melihat tampilannya; file hanya ditampilkan di perangkat itu (URL lokal), tidak dikirim ke mana pun.
+  - DateCheck: form cek tanggal yang menyusun pesan WhatsApp.
+  Gerakan berhenti kalau pengguna memilih kurangi gerakan.
 */
 
 const BARS = 36;
@@ -67,72 +68,40 @@ export function ShowreelPlayer() {
   );
 }
 
-type Lang = 'id' | 'en' | 'jv';
-const EVENTS = {
-  wedding: {
-    label: 'Wedding',
-    handles: ['Akad dan resepsi, nasional maupun adat Jawa', 'Koordinasi dengan WO, band, dan fotografer', 'Rundown dijaga sampai acara selesai tepat waktu'],
-    lines: {
-      id: 'Bapak, Ibu, dan para tamu yang kami hormati, sebentar lagi kedua mempelai akan memasuki ruangan. Mari kita sambut dengan tepuk tangan yang paling meriah.',
-      en: 'Ladies and gentlemen, in just a moment the bride and groom will make their entrance. Let us welcome them with your warmest applause.',
-      jv: 'Para rawuh ingkang kinurmatan, sakedhap malih penganten sarimbit badhe tumuju ing sasana pawiwahan. Sumangga kita tampi kanthi keplok ingkang gumyak.',
-    },
-  },
-  corporate: {
-    label: 'Corporate',
-    handles: ['Gathering, launching produk, awarding, seminar', 'Bilingual untuk tamu dan manajemen luar negeri', 'Mengatur sesi tanya jawab dan pergantian pembicara'],
-    lines: {
-      id: 'Selamat pagi. Sebelum kita mulai, mohon ponsel dalam mode senyap. Dua jam ke depan, kita akan mendengar langsung rencana perusahaan untuk tahun 2027.',
-      en: 'Good morning, everyone. Before we begin, please set your phones to silent. Over the next two hours, we will hear first-hand about the company’s plans for 2027.',
-      jv: 'Sugeng enjing. Saderengipun kawiwitan, nyuwun tulung ponselipun dipun damel mode senyap. Kalih jam ngajeng, kita badhe mirengaken rancangan perusahaan kangge taun 2027.',
-    },
-  },
-  family: {
-    label: 'Keluarga',
-    handles: ['Ulang tahun, sweet seventeen, lamaran', 'Games dan ice breaking untuk semua umur', 'Bahasa disesuaikan dengan keluarga besar'],
-    lines: {
-      id: 'Malam ini kita berkumpul untuk satu orang yang sedang berulang tahun. Siapkan ponsel kalian, karena sebentar lagi lilinnya akan ditiup.',
-      en: 'Tonight we are all here for one very special birthday. Get your phones ready, because the candles are about to be blown out.',
-      jv: 'Dalu menika kita sami ngempal kangge satunggaling tiyang ingkang saweg ambal warsa. Cepakaken ponselipun, amargi sakedhap malih lilinipun badhe dipun sebul.',
-    },
-  },
-} as const;
-type EventKey = keyof typeof EVENTS;
-const LANGS: { key: Lang; label: string }[] = [
-  { key: 'id', label: 'Indonesia' },
-  { key: 'en', label: 'English' },
-  { key: 'jv', label: 'Jawa krama' },
-];
+type Media = { url: string; kind: 'image' | 'video'; name: string };
 
-export function VoiceSamples() {
-  const [ev, setEv] = useState<EventKey>('wedding');
-  const [lang, setLang] = useState<Lang>('id');
-  const e = EVENTS[ev];
+export function MediaSlot({ label }: { label: string }) {
+  const [media, setMedia] = useState<Media | null>(null);
+  const input = useRef<HTMLInputElement>(null);
+
+  // Lepas URL lokal saat diganti atau saat halaman ditutup
+  useEffect(() => () => { if (media) URL.revokeObjectURL(media.url); }, [media]);
+
+  const pick = (f: File | undefined) => {
+    if (!f) return;
+    const kind = f.type.startsWith('video/') ? 'video' : f.type.startsWith('image/') ? 'image' : null;
+    if (!kind) return;
+    setMedia({ url: URL.createObjectURL(f), kind, name: f.name });
+  };
+
   return (
-    <div className="mc-voice">
-      <div className="mc-tabs" role="tablist" aria-label="Jenis acara">
-        {(Object.keys(EVENTS) as EventKey[]).map((k) => (
-          <button key={k} type="button" role="tab" id={`mc-tab-${k}`} aria-selected={ev === k} aria-controls="mc-panel" className={ev === k ? 'is-on' : ''} onClick={() => setEv(k)}>
-            {EVENTS[k].label}
-          </button>
-        ))}
-      </div>
-      <div id="mc-panel" role="tabpanel" aria-labelledby={`mc-tab-${ev}`} className="mc-panel">
-        <ul className="mc-handles">{e.handles.map((h) => <li key={h}>{h}</li>)}</ul>
-        <div className="mc-line">
-          <div className="mc-line-head">
-            <p>Contoh kalimat pembuka</p>
-            <div className="mc-langs" role="group" aria-label="Bahasa">
-              {LANGS.map((l) => (
-                <button key={l.key} type="button" aria-pressed={lang === l.key} className={lang === l.key ? 'is-on' : ''} onClick={() => setLang(l.key)}>{l.label}</button>
-              ))}
-            </div>
-          </div>
-          {/* key berganti -> kalimat muncul ulang dengan animasi pendek (0,4 detik) */}
-          <blockquote key={`${ev}-${lang}`} lang={lang === 'en' ? 'en' : lang === 'jv' ? 'jv' : 'id'}>
-            {e.lines[lang]}
-          </blockquote>
+    <div className={`mc-media${media ? ' has-media' : ''}`}>
+      {media ? (
+        media.kind === 'video'
+          ? <video src={media.url} controls playsInline preload="metadata" aria-label={`Video testimoni: ${label}`} />
+          // eslint-disable-next-line @next/next/no-img-element
+          : <img src={media.url} alt={`Foto acara: ${label}`} />
+      ) : (
+        <div className="mc-media-empty">
+          <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
+          <span>Foto atau video acara</span>
         </div>
+      )}
+      <input ref={input} type="file" accept="image/*,video/*" className="sr-only" tabIndex={-1} aria-hidden="true"
+        onChange={(e) => { pick(e.target.files?.[0]); e.target.value = ''; }} />
+      <div className="mc-media-actions">
+        <button type="button" onClick={() => input.current?.click()}>{media ? 'Ganti' : 'Coba unggah'}</button>
+        {media && <button type="button" onClick={() => setMedia(null)}>Hapus</button>}
       </div>
     </div>
   );
