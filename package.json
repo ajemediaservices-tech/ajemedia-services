@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/tina-build.mjs && next build",
     "start": "npx serve out",
-    "lint": "next lint"
+    "lint": "next lint",
+    "tina": "tinacms dev -c \"next dev\""
   },
   "dependencies": {
     "@fontsource/caveat": "^5.3.0",
@@ -18,9 +19,11 @@
     "marked": "^15.0.12",
     "next": "14.2.15",
     "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react-dom": "18.3.1",
+    "tinacms": "^3.15.2"
   },
   "devDependencies": {
+    "@tinacms/cli": "^4.0.5",
     "@types/node": "20.14.10",
     "@types/react": "18.3.3",
     "@types/react-dom": "18.3.0",

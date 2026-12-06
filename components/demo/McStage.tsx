@@ -13,7 +13,7 @@ import { useEffect, useRef, useState } from 'react';
 
 const BARS = 36;
 
-export function ShowreelPlayer() {
+export function ShowreelPlayer({ title = 'Showreel 2026', caption = '' }: { title?: string; caption?: string }) {
   const [playing, setPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
   const raf = useRef<number | null>(null);
@@ -60,8 +60,8 @@ export function ShowreelPlayer() {
             : <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor" /></svg>}
         </button>
         <span>
-          <strong>Showreel 2026</strong>
-          <small>{playing || progress > 0 ? 'Di website asli, video showreel diputar di sini.' : 'Pembukaan akad, games gathering, penutupan resepsi'}</small>
+          <strong>{title}</strong>
+          <small>{playing || progress > 0 ? 'Di website asli, video showreel diputar di sini.' : caption}</small>
         </span>
       </figcaption>
     </figure>
@@ -112,14 +112,17 @@ const MONTH = new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric' 
 const WEEK = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
-// Contoh jadwal terisi. Di website asli, tanggal ini diatur MC lewat halaman admin.
-function isBooked(d: Date) {
+// Tanpa daftar dari admin, pakai pola contoh: akhir pekan kebanyakan sudah terisi.
+function demoBooked(d: Date) {
   const day = d.getDay(), n = d.getDate() + d.getMonth() * 3;
-  if (day === 6 || day === 0) return n % 3 !== 1; // akhir pekan kebanyakan sudah terisi
+  if (day === 6 || day === 0) return n % 3 !== 1;
   return n % 9 === 4;
 }
 
-function Calendar({ value, onPick }: { value: string; onPick: (v: string) => void }) {
+function Calendar({ value, onPick, booked }: { value: string; onPick: (v: string) => void; booked: string[] }) {
+  // Tanggal dari admin disimpan sebagai waktu UTC; ubah ke tanggal lokal pengunjung
+  const set = new Set(booked.map((b) => iso(new Date(b))));
+  const isBooked = set.size ? (d: Date) => set.has(iso(d)) : demoBooked;
   const [today, setToday] = useState<Date | null>(null);
   const [view, setView] = useState<Date | null>(null);
   useEffect(() => {
@@ -164,14 +167,14 @@ function Calendar({ value, onPick }: { value: string; onPick: (v: string) => voi
       </div>
       <ul className="mc-cal-key" aria-label="Keterangan">
         <li><i className="k-free" />Kosong</li>
-        <li><i className="k-booked" />Terisi (contoh)</li>
+        <li><i className="k-booked" />{set.size ? 'Terisi' : 'Terisi (contoh)'}</li>
         <li><i className="k-on" />Pilihanmu</li>
       </ul>
     </div>
   );
 }
 
-export function DateCheck() {
+export function DateCheck({ booked = [], name = 'Nadia' }: { booked?: string[]; name?: string }) {
   const [date, setDate] = useState('');
   const [kind, setKind] = useState('Wedding (akad + resepsi)');
   const [city, setCity] = useState('Semarang');
@@ -180,7 +183,7 @@ export function DateCheck() {
     <form className="mc-check" onSubmit={(e) => { e.preventDefault(); if (date) window.dispatchEvent(new Event('ajemedia:demo-cta')); }}>
       <fieldset>
         <legend>Tanggal acara</legend>
-        <Calendar value={date} onPick={setDate} />
+        <Calendar value={date} onPick={setDate} booked={booked} />
       </fieldset>
       <label>
         Jenis acara
@@ -197,7 +200,7 @@ export function DateCheck() {
       </label>
       <p className="mc-check-preview" aria-live="polite">
         {pretty
-          ? <>Pesan yang terkirim: <q>Halo Nadia, apakah {pretty} masih kosong untuk {kind.toLowerCase()} di {city || 'kota saya'}?</q></>
+          ? <>Pesan yang terkirim: <q>Halo {name}, apakah {pretty} masih kosong untuk {kind.toLowerCase()} di {city || 'kota saya'}?</q></>
           : 'Pilih tanggal yang masih kosong, pesan WhatsApp akan terisi otomatis.'}
       </p>
       <button type="submit" className="mc-btn" disabled={!date}>Cek tanggal di WhatsApp</button>

@@ -1,0 +1,150 @@
+{
+  "name": "Nadia Larasati",
+  "role": "MC wedding & corporate · Semarang",
+  "lead": "Membawakan acara dengan tenang, menyebut setiap nama dengan benar, dan menutupnya tepat waktu.",
+  "showreel": {
+    "title": "Showreel 2026",
+    "caption": "Pembukaan akad, games gathering, penutupan resepsi",
+    "video": ""
+  },
+  "strengths": [
+    {
+      "title": "Nama tidak salah sebut",
+      "text": "Nama, gelar, dan urutan sambutan dicek bersama keluarga atau panitia sebelum acara."
+    },
+    {
+      "title": "Tiga bahasa",
+      "text": "Indonesia, English, dan Jawa krama, berpindah sesuai tamu yang hadir."
+    },
+    {
+      "title": "Selesai tepat waktu",
+      "text": "Rundown disusun bersama WO, tim sound, dan fotografer sejak gladi."
+    }
+  ],
+  "eventsIntro": "Di website asli, setiap kartu memakai foto dari acara tersebut.",
+  "events": [
+    {
+      "category": "Wedding",
+      "title": "Wedding adat Jawa",
+      "venue": "Gedung Pertemuan, Semarang",
+      "guests": "800 tamu",
+      "language": "Jawa krama"
+    },
+    {
+      "category": "Corporate",
+      "title": "Annual gathering",
+      "venue": "Hotel, Semarang",
+      "guests": "350 karyawan",
+      "language": "Indonesia"
+    },
+    {
+      "category": "Corporate",
+      "title": "Product launching",
+      "venue": "Mal, Semarang",
+      "guests": "Terbuka untuk umum",
+      "language": "Indonesia, English"
+    },
+    {
+      "category": "Wedding",
+      "title": "Wedding internasional",
+      "venue": "Resort, Ungaran",
+      "guests": "200 tamu",
+      "language": "English"
+    },
+    {
+      "category": "Keluarga",
+      "title": "Sweet seventeen",
+      "venue": "Kafe, Semarang",
+      "guests": "120 tamu",
+      "language": "Indonesia"
+    },
+    {
+      "category": "Corporate",
+      "title": "Seminar nasional",
+      "venue": "Kampus, Semarang",
+      "guests": "500 peserta",
+      "language": "Indonesia"
+    }
+  ],
+  "testimonialsIntro": "Nadia mengunggah foto atau video dari tiap acara lewat halaman admin. Coba unggah dari HP-mu untuk melihat tampilannya; file hanya tampil di perangkatmu.",
+  "testimonials": [
+    {
+      "client": "",
+      "role": "Pengantin",
+      "event": "Wedding adat Jawa",
+      "quote": "",
+      "video": ""
+    },
+    {
+      "client": "",
+      "role": "Panitia HR",
+      "event": "Annual gathering",
+      "quote": "",
+      "video": ""
+    },
+    {
+      "client": "",
+      "role": "Orang tua",
+      "event": "Sweet seventeen",
+      "quote": "",
+      "video": ""
+    }
+  ],
+  "packagesIntro": "Harga mulai, area Semarang. Luar kota ditambah transport dan akomodasi.",
+  "packages": [
+    {
+      "name": "Akad",
+      "duration": "Sampai 2 jam",
+      "price": "Rp1.500.000",
+      "includes": [
+        "Briefing keluarga",
+        "Susunan acara akad",
+        "Koordinasi dengan fotografer"
+      ]
+    },
+    {
+      "name": "Resepsi",
+      "duration": "Sampai 3 jam",
+      "price": "Rp2.500.000",
+      "includes": [
+        "Technical meeting",
+        "Gladi di venue",
+        "Rundown resepsi"
+      ]
+    },
+    {
+      "name": "Akad + resepsi",
+      "duration": "Satu hari, venue sama",
+      "price": "Rp3.500.000",
+      "includes": [
+        "Semua isi paket akad dan resepsi",
+        "Satu briefing untuk dua acara",
+        "Gladi di venue"
+      ]
+    },
+    {
+      "name": "Corporate",
+      "duration": "Setengah hari",
+      "price": "Rp3.000.000",
+      "includes": [
+        "Rundown bersama panitia",
+        "Cek teknis dan gladi",
+        "Indonesia atau English"
+      ]
+    }
+  ],
+  "addon": {
+    "name": "Bilingual",
+    "text": "Tambahan untuk acara dua bahasa",
+    "price": "+ Rp1.000.000"
+  },
+  "packagesNote": "Semua paket sudah termasuk technical meeting dan penyusunan rundown. Lembur dihitung per jam setelah durasi paket.",
+  "bookedDates": [],
+  "steps": [
+    "Kirim tanggal dan jenis acara lewat WhatsApp.",
+    "DP 30% untuk mengunci tanggal.",
+    "Technical meeting dengan keluarga atau panitia, H-7.",
+    "Gladi di venue, lalu hari H."
+  ],
+  "instagram": "@nadia.onstage"
+}
