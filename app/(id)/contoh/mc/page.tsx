@@ -1,7 +1,4 @@
 import type { Metadata } from 'next';
-import '@fontsource/bricolage-grotesque/500.css';
-import '@fontsource/bricolage-grotesque/700.css';
-import '@fontsource/bricolage-grotesque/800.css';
 import { DemoCta, DemoToast } from '@/components/DemoCta';
 import { DemoPack, DemoRibbon } from '@/components/DemoShell';
 import { DateCheck, ShowreelPlayer, VoiceSamples } from '@/components/demo/McStage';
@@ -20,7 +17,7 @@ export const metadata: Metadata = {
   dengan bahasa visual panggung acara. Dial ENERGY 3 / RHYTHM 3 / MOTION 2.
   - Warna: biru-ungu gelap seperti panggung saat lampu dimatikan (hanya di hero & rundown), krem hangat
     untuk bagian yang dibaca, amber seperti lampu sorot sebagai satu-satunya aksen. Merah kecil hanya untuk lampu ON AIR.
-  - Huruf: Bricolage Grotesque, tebal dan ramah seperti poster acara, cocok untuk profesi yang suaranya "besar".
+  - Huruf: Plus Jakarta Sans (huruf utama ajemedia), judul tebal 800 dengan skala ukuran tetap.
   - Motif: gelombang suara (showreel, garis pemisah) karena yang dijual MC adalah suara dan cara bicara.
   - Motion hanya di tiga tempat: gelombang saat showreel diputar, kalimat contoh yang berganti,
     dan garis rundown yang terisi saat di-scroll. Semua berhenti dengan prefers-reduced-motion.
