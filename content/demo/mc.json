@@ -25,11 +25,11 @@
   "testimonialsIntro": "Foto dan video dari acara yang sudah dibawakan, lengkap dengan kata klien. Di website asli diunggah lewat halaman admin; di contoh ini kamu bisa mencoba mengunggah dari HP, file hanya tampil di perangkatmu.",
   "testimonials": [
     {
-      "client": "",
+      "client": "Dhilah dan Haidar",
       "role": "Pengantin",
-      "event": "Wedding adat Jawa",
+      "event": "Wedding",
       "quote": "",
-      "video": ""
+      "video": "https://www.instagram.com/reel/Dd2akShyNUD/?avpt=MTFrcmprdmppaXdoZg=="
     },
     {
       "client": "",
