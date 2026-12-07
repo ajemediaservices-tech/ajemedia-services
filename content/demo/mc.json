@@ -2,7 +2,7 @@
   "name": "Nadia Larasati",
   "role": "MC Professional | Semarang",
   "lead": "Membawakan acara dengan tenang, menyebut setiap nama dengan benar, dan menutupnya tepat waktu.",
-  "photo": "",
+  "photo": "/uploads/mc/IMG_2317.jpeg",
   "showreel": {
     "title": "Showreel 2026",
     "caption": "Pembukaan akad, games gathering, penutupan resepsi",
@@ -91,43 +91,38 @@
       "video": ""
     },
     {
+      "client": "",
+      "role": "Panitia",
       "event": "Product launching",
-      "role": "Panitia",
-      "client": "",
       "quote": "",
-      "photo": "",
       "video": ""
     },
     {
-      "event": "Wedding internasional",
+      "client": "",
       "role": "Pengantin",
-      "client": "",
+      "event": "Wedding internasional",
       "quote": "",
-      "photo": "",
       "video": ""
     },
     {
-      "event": "Seminar nasional",
+      "client": "",
       "role": "Panitia",
-      "client": "",
+      "event": "Seminar nasional",
       "quote": "",
-      "photo": "",
       "video": ""
     },
     {
-      "event": "Akad nikah",
+      "client": "",
       "role": "Keluarga",
-      "client": "",
+      "event": "Akad nikah",
       "quote": "",
-      "photo": "",
       "video": ""
     },
     {
-      "event": "Family gathering",
-      "role": "Panitia HR",
       "client": "",
+      "role": "Panitia HR",
+      "event": "Family gathering",
       "quote": "",
-      "photo": "",
       "video": ""
     }
   ],
