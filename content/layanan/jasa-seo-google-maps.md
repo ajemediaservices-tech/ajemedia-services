@@ -11,7 +11,7 @@ facts:
   - label: Akun Google
     value: Atas nama kamu
 seoTitle: Jasa SEO Lokal & Google Maps | ajemedia services
-description: Jasa SEO lokal untuk usaha yang ingin muncul di Google Maps dan pencarian sekitar. Kelola Google Business Profile, posting rutin, dan laporan bulanan.
+description: Jasa SEO lokal untuk UMKM di Semarang, Jember, Malang, dan kota lain di Indonesia. Kelola Google Business Profile, posting rutin, ulasan, dan laporan bulanan.
 lead: Saat orang mencari jasa atau toko di sekitar mereka, Google Maps biasanya muncul paling atas. Kami bantu usahamu tampil di sana dengan profil yang lengkap dan aktif.
 plans: [Local SEO Starter, Local SEO Plus]
 related: [cara-bisnis-muncul-di-google-maps, biaya-membuat-website-umkm]
@@ -22,6 +22,19 @@ related: [cara-bisnis-muncul-di-google-maps, biaya-membuat-website-umkm]
 Layanan ini cocok untuk usaha yang pelanggannya datang dari sekitar lokasi: kafe, klinik, bengkel, salon, toko, atau jasa yang melayani satu kota. Kalau calon pelanggan biasanya mengetik "di dekat saya" atau nama kota di Google, Google Business Profile yang terawat adalah salah satu cara paling langsung untuk ditemukan.
 
 Mau mencoba sendiri dulu? Langkah dasarnya kami tulis di [panduan agar bisnis muncul di Google Maps](/artikel/cara-bisnis-muncul-di-google-maps/).
+
+## Area layanan: Semarang, Jember, Malang, dan kota lain
+
+Kami berbasis di Semarang dan melayani usaha di seluruh Indonesia. Google Business Profile, website, dan laporan semuanya dikelola online, jadi lokasi usahamu tidak menjadi kendala. Konsultasi lewat WhatsApp, email, atau Zoom.
+
+Yang berbeda dari satu kota ke kota lain adalah cara orang mencari. Karena itu, pekerjaan SEO lokal selalu dimulai dari kata-kata yang dipakai calon pelanggan di kotamu:
+
+- **Semarang.** Orang jarang mencari dengan nama kota saja. Mereka memakai nama area atau patokan, seperti "Banyumanik", "Tembalang", atau "dekat Undip". Nama area ini perlu muncul di profil dan website. Selengkapnya di [SEO lokal di Semarang](/artikel/seo-lokal-google-maps-semarang/).
+- **Jember.** Banyak pencari adalah mahasiswa baru dan pendatang yang belum mengenal kota, sehingga mereka sangat bergantung pada Maps, foto, dan ulasan. Lihat [Google Maps untuk UMKM Jember](/artikel/google-maps-umkm-jember/).
+- **Malang.** Persaingan ketat, terutama untuk kafe dan kuliner. Pengunjung membandingkan foto, atribut seperti Wi-Fi, dan ulasan sebelum memilih. Lihat [strategi Google Maps untuk kafe di Malang](/artikel/google-maps-kafe-malang/).
+- **Surabaya dan Yogyakarta.** Panduan untuk [usaha kuliner di Surabaya](/artikel/google-maps-usaha-kuliner-surabaya/) dan [kuliner serta kafe di Jogja](/artikel/google-maps-kuliner-kafe-jogja/) juga sudah tersedia.
+
+Usahamu di kota lain? Prosesnya sama: kami pelajari dulu cara orang di area itu mencari, lalu menyesuaikan profil dan websitenya.
 
 ## Dua pilihan paket
 
