@@ -463,6 +463,9 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .prose code { font-size: .92em; background: var(--sky-50); padding: 1px 6px; border-radius: 6px; }
 .prose table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 15px; display: block; overflow-x: auto; }
 .prose th, .prose td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+/* Alamat web di tabel boleh dipatah supaya tabel muat di HP; kata biasa tetap utuh */
+.prose td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .prose th, .prose td { padding: 9px 8px; } }
 .prose th { background: var(--sky-50); }
 .article-cta { margin-top: 40px; padding: 28px; border-radius: var(--radius); background: var(--navy); color: #fff; }
 .article-cta h2 { font-size: 22px; font-weight: 800; }

@@ -11,8 +11,8 @@ Banyak mahasiswa dan freelancer membagikan karya lewat link profil Instagram, Li
 
 | | Link profil platform | Domain nama sendiri |
 |---|---|---|
-| Contoh | instagram.com/namakamu | namakamu.com |
-| Kepemilikan | Milik platform | Milikmu, selama diperpanjang |
+| Contoh | `instagram.com/namakamu` | `namakamu.com` |
+| Pemilik | Milik platform | Milikmu, selama diperpanjang |
 | Tampilan | Mengikuti aturan platform | Bebas diatur |
 | Kesan | Kasual | Profesional |
 | Biaya | Gratis | Biaya tahunan |

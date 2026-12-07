@@ -14,7 +14,7 @@ This guide covers why it helps, how to choose the name, and which extensions you
 
 | | Profile link | Your own domain |
 |---|---|---|
-| Example | instagram.com/yourname | yourname.com |
+| Example | `instagram.com/yourname` | `yourname.com` |
 | Who controls it | The platform | You, as long as you renew it |
 | Layout | The platform's rules | Whatever you choose |
 | Impression | Casual | Professional |
