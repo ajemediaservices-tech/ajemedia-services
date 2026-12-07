@@ -52,19 +52,6 @@ export default defineConfig({
               { type: 'string', name: 'text', label: 'Penjelasan', ui: { component: 'textarea' } },
             ],
           },
-          { type: 'string', name: 'eventsIntro', label: 'Pengantar jejak acara' },
-          {
-            type: 'object', name: 'events', label: 'Jejak acara', list: true,
-            ui: { itemProps: (i: { title?: string }) => ({ label: i?.title || 'Acara baru' }) },
-            fields: [
-              { type: 'string', name: 'category', label: 'Jenis', options: ['Wedding', 'Corporate', 'Keluarga'] },
-              { type: 'string', name: 'title', label: 'Nama acara' },
-              { type: 'string', name: 'venue', label: 'Tempat' },
-              { type: 'string', name: 'guests', label: 'Jumlah tamu' },
-              { type: 'string', name: 'language', label: 'Bahasa' },
-              { type: 'image', name: 'photo', label: 'Foto acara' },
-            ],
-          },
           { type: 'string', name: 'testimonialsIntro', label: 'Pengantar galeri testimoni', ui: { component: 'textarea' } },
           {
             type: 'object', name: 'testimonials', label: 'Galeri testimoni', list: true,
@@ -74,8 +61,11 @@ export default defineConfig({
               { type: 'string', name: 'role', label: 'Sebagai (misal: Pengantin)' },
               { type: 'string', name: 'event', label: 'Acara' },
               { type: 'string', name: 'quote', label: 'Kutipan klien', ui: { component: 'textarea' } },
-              { type: 'image', name: 'photo', label: 'Foto' },
-              { type: 'string', name: 'video', label: 'Link video YouTube atau Instagram (opsional)' },
+              { type: 'image', name: 'photo', label: 'Foto (juga jadi sampul video Instagram)' },
+              {
+                type: 'string', name: 'video', label: 'Link video YouTube atau Instagram (opsional)',
+                description: 'Tempel link post atau reel Instagram, misal instagram.com/reel/... Akun dan post harus publik supaya videonya bisa diputar.',
+              },
             ],
           },
           { type: 'string', name: 'packagesIntro', label: 'Pengantar paket' },

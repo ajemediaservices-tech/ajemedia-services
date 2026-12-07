@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from 'react';
 */
 
 const LINKS = [
-  { href: '#acara', label: 'Acara' },
+  { href: '#showreel', label: 'Showreel' },
   { href: '#galeri', label: 'Galeri' },
   { href: '#paket-mc', label: 'Paket' },
   { href: '#booking', label: 'Booking' },

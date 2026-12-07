@@ -22,51 +22,6 @@
       "text": "Rundown disusun bersama WO, tim sound, dan fotografer sejak gladi."
     }
   ],
-  "eventsIntro": "Di website asli, setiap kartu memakai foto dari acara tersebut.",
-  "events": [
-    {
-      "category": "Wedding",
-      "title": "Wedding adat Jawa",
-      "venue": "Gedung Pertemuan, Semarang",
-      "guests": "800 tamu",
-      "language": "Jawa krama"
-    },
-    {
-      "category": "Corporate",
-      "title": "Annual gathering",
-      "venue": "Hotel, Semarang",
-      "guests": "350 karyawan",
-      "language": "Indonesia"
-    },
-    {
-      "category": "Corporate",
-      "title": "Product launching",
-      "venue": "Mal, Semarang",
-      "guests": "Terbuka untuk umum",
-      "language": "Indonesia, English"
-    },
-    {
-      "category": "Wedding",
-      "title": "Wedding internasional",
-      "venue": "Resort, Ungaran",
-      "guests": "200 tamu",
-      "language": "English"
-    },
-    {
-      "category": "Keluarga",
-      "title": "Sweet seventeen",
-      "venue": "Kafe, Semarang",
-      "guests": "120 tamu",
-      "language": "Indonesia"
-    },
-    {
-      "category": "Corporate",
-      "title": "Seminar nasional",
-      "venue": "Kampus, Semarang",
-      "guests": "500 peserta",
-      "language": "Indonesia"
-    }
-  ],
   "testimonialsIntro": "Foto dan video dari acara yang sudah dibawakan, lengkap dengan kata klien. Di website asli diunggah lewat halaman admin; di contoh ini kamu bisa mencoba mengunggah dari HP, file hanya tampil di perangkatmu.",
   "testimonials": [
     {

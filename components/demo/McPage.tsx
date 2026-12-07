@@ -17,8 +17,6 @@ export type McData = {
   name: Str; role: Str; lead: Str; photo?: Str;
   showreel?: { title?: Str; caption?: Str; video?: Str } | null;
   strengths?: ({ title?: Str; text?: Str } | null)[] | null;
-  eventsIntro?: Str;
-  events?: ({ category?: Str; title?: Str; venue?: Str; guests?: Str; language?: Str; photo?: Str } | null)[] | null;
   testimonialsIntro?: Str;
   testimonials?: ({ client?: Str; role?: Str; event?: Str; quote?: Str; photo?: Str; video?: Str } | null)[] | null;
   packagesIntro?: Str;
@@ -35,8 +33,6 @@ const QUERY = `query mc($relativePath: String!) { mc(relativePath: $relativePath
   name role lead photo
   showreel { title caption video }
   strengths { title text }
-  eventsIntro
-  events { category title venue guests language photo }
   testimonialsIntro
   testimonials { client role event quote photo video }
   packagesIntro
@@ -115,35 +111,6 @@ export function McPage({ initial }: { initial: McData }) {
               )
               : <ShowreelPlayer title={s(d.showreel?.title) || 'Showreel'} caption={s(d.showreel?.caption)} />}
           </div>
-        </section>
-
-        {/* ---------- Jejak acara ---------- */}
-        <section id="acara" className="mc-sec" aria-labelledby="mc-jejak">
-          <div className="mc-head">
-            <h2 id="mc-jejak">Jejak acara</h2>
-            <p data-tina-field={tinaField(d, 'eventsIntro')}>{d.eventsIntro}</p>
-          </div>
-          <ul className="mc-events" aria-label="Daftar acara">
-            {(d.events || []).map((e, i) => e && (
-              <li key={i} className="mc-event" data-tina-field={tinaField(e)}>
-                <div className={`mc-event-media${e.photo ? ' has-photo' : ''}`} data-tina-field={tinaField(e, 'photo')}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {e.photo && <img src={e.photo} alt={`Foto acara: ${e.title}`} width="640" height="400" loading="lazy" />}
-                  <span className="mc-chip">{e.category}</span>
-                  {!e.photo && <span className="mc-event-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>}
-                  {!e.photo && <span className="mc-event-ph">[Foto acara]</span>}
-                </div>
-                <div className="mc-event-body">
-                  <h3 data-tina-field={tinaField(e, 'title')}>{e.title}</h3>
-                  <p data-tina-field={tinaField(e, 'venue')}>{e.venue}</p>
-                  <ul className="mc-event-meta">
-                    {e.guests && <li data-tina-field={tinaField(e, 'guests')}>{e.guests}</li>}
-                    {e.language && <li data-tina-field={tinaField(e, 'language')}>{e.language}</li>}
-                  </ul>
-                </div>
-              </li>
-            ))}
-          </ul>
         </section>
 
         {/* ---------- Galeri testimoni ---------- */}
