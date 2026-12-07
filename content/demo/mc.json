@@ -2,6 +2,7 @@
   "name": "Nadia Larasati",
   "role": "MC Professional | Semarang",
   "lead": "Membawakan acara dengan tenang, menyebut setiap nama dengan benar, dan menutupnya tepat waktu.",
+  "photo": "",
   "showreel": {
     "title": "Showreel 2026",
     "caption": "Pembukaan akad, games gathering, penutupan resepsi",
@@ -66,7 +67,7 @@
       "language": "Indonesia"
     }
   ],
-  "testimonialsIntro": "Nadia mengunggah foto atau video dari tiap acara lewat halaman admin. Coba unggah dari HP-mu untuk melihat tampilannya; file hanya tampil di perangkatmu.",
+  "testimonialsIntro": "Foto dan video dari acara yang sudah dibawakan, lengkap dengan kata klien. Di website asli diunggah lewat halaman admin; di contoh ini kamu bisa mencoba mengunggah dari HP, file hanya tampil di perangkatmu.",
   "testimonials": [
     {
       "client": "",
@@ -87,6 +88,46 @@
       "role": "Orang tua",
       "event": "Sweet seventeen",
       "quote": "",
+      "video": ""
+    },
+    {
+      "event": "Product launching",
+      "role": "Panitia",
+      "client": "",
+      "quote": "",
+      "photo": "",
+      "video": ""
+    },
+    {
+      "event": "Wedding internasional",
+      "role": "Pengantin",
+      "client": "",
+      "quote": "",
+      "photo": "",
+      "video": ""
+    },
+    {
+      "event": "Seminar nasional",
+      "role": "Panitia",
+      "client": "",
+      "quote": "",
+      "photo": "",
+      "video": ""
+    },
+    {
+      "event": "Akad nikah",
+      "role": "Keluarga",
+      "client": "",
+      "quote": "",
+      "photo": "",
+      "video": ""
+    },
+    {
+      "event": "Family gathering",
+      "role": "Panitia HR",
+      "client": "",
+      "quote": "",
+      "photo": "",
       "video": ""
     }
   ],

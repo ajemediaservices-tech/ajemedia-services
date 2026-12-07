@@ -35,6 +35,7 @@ export default defineConfig({
           { type: 'string', name: 'name', label: 'Nama', required: true },
           { type: 'string', name: 'role', label: 'Profesi dan kota' },
           { type: 'string', name: 'lead', label: 'Kalimat nilai diri', ui: { component: 'textarea' } },
+          { type: 'image', name: 'photo', label: 'Foto MC (bagian atas, tegak 4:5)' },
           {
             type: 'object', name: 'showreel', label: 'Showreel',
             fields: [
@@ -64,9 +65,9 @@ export default defineConfig({
               { type: 'image', name: 'photo', label: 'Foto acara' },
             ],
           },
-          { type: 'string', name: 'testimonialsIntro', label: 'Pengantar testimoni', ui: { component: 'textarea' } },
+          { type: 'string', name: 'testimonialsIntro', label: 'Pengantar galeri testimoni', ui: { component: 'textarea' } },
           {
-            type: 'object', name: 'testimonials', label: 'Testimoni', list: true,
+            type: 'object', name: 'testimonials', label: 'Galeri testimoni', list: true,
             ui: { itemProps: (i: { client?: string; event?: string }) => ({ label: i?.client || i?.event || 'Testimoni baru' }) },
             fields: [
               { type: 'string', name: 'client', label: 'Nama klien' },
