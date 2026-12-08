@@ -142,6 +142,8 @@ button { cursor: pointer; }
 .grid-2, .grid-3, .grid-4, .grid-5 { display: grid; gap: 16px; }
 .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* 4 bundling = 2x2, tidak ada kartu yatim */
 .grid-3 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+/* Testimoni berjumlah genap (misal 4): 2x2 di layar lebar supaya tidak ada kartu yatim. Di HP tetap carousel geser. */
+@media (min-width: 641px) { .grid-3.is-2x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .grid-4 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .grid-5 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); align-items: stretch; padding-top: 14px; }
 /* Paket aplikasi: hanya 2 kartu, lebarnya dibatasi supaya tidak melar memenuhi layar dan tetap sebanding dengan rate card website */

@@ -249,7 +249,8 @@ export function Testimonials() {
   return (
     <section id="testimoni" className="section" aria-labelledby="testimoni-title">
       <SectionHead id="testimoni-title" title="Kata mereka yang sudah bekerja sama" />
-      <Swipe className="grid-3" label="Testimoni klien, geser untuk melihat lainnya">
+      {/* 4 testimoni = 2x2 supaya tidak ada kartu yatim; selain itu grid 3 kolom */}
+      <Swipe className={testimonials.length % 3 !== 0 && testimonials.length % 2 === 0 ? 'grid-3 is-2x2' : 'grid-3'} label="Testimoni klien, geser untuk melihat lainnya">
         {testimonials.map((t) => {
           const [person, ...biz] = t.name.split(',');
           return (
