@@ -4,7 +4,7 @@ import Swipe from './Swipe';
 import OrderDialog, { OrderButton } from './OrderDialog';
 import { PromoBanner, PromoPrice } from './Promo';
 import {
-  bundles, features, plans, settings, promises, rates, steps, testimonials, waLink, siapOnline, SIAP_MONTHS,
+  bundles, features, plans, settings, promises, rates, steps, testimonials, waLink, siapOnline, SIAP_MONTHS, apps, appsNote,
 } from '@/lib/data';
 
 /* Judul section rata kiri dengan keterangan di kanan: memberi ritme berbeda dari hero yang besar. */
@@ -59,6 +59,45 @@ export function RateItem({ r }: { r: (typeof rates)[number] }) {
       <OrderButton rate={r.name} className="rate-btn" />
       {r.demo && <a href={r.demo} className="rate-demo">Lihat contoh {r.name.toLowerCase()}</a>}
     </article>
+  );
+}
+
+/* Paket aplikasi: kartu sama dengan rate card website supaya harga mudah dibandingkan,
+   tapi tombolnya langsung ke WhatsApp karena pilihan domain & hosting di dialog pesan tidak berlaku */
+export function AppRateCard() {
+  if (!apps.length) return null;
+  return (
+    <section id="paket-aplikasi" className="section" aria-labelledby="apps-title">
+      <SectionHead
+        id="apps-title"
+        title="Harga jasa pembuatan aplikasi"
+        lead="Untuk usaha yang pelanggannya kembali berulang kali, seperti booking, member, dan langganan. Lingkup fitur dibahas dulu sebelum harga final."
+      />
+      <Swipe className="grid-apps" label="Paket aplikasi, geser untuk melihat paket lain">
+        {apps.map((a) => (
+          <article key={a.name} className="rate">
+            <span className="rate-icon"><Icon name={a.icon} size={24} /></span>
+            <h3>{a.name}</h3>
+            <p className="rate-fit">{a.fit}</p>
+            <p className="rate-price"><span className="rate-from">mulai</span>{a.price}</p>
+            <p className="rate-time">{a.time}</p>
+            <ul className="checklist">
+              {a.items.map((it) => <li key={it}>{it}</li>)}
+            </ul>
+            <a href={waLink(`Halo ajemedia, saya tertarik paket ${a.name}.`)} target="_blank" rel="noopener noreferrer"
+              className="rate-btn" data-track="app_order" data-track-label={a.name}>
+              Konsultasi {a.name}
+            </a>
+          </article>
+        ))}
+      </Swipe>
+      {appsNote && (
+        <div className="rate-notice" role="note">
+          <span className="rate-notice-icon" aria-hidden="true">i</span>
+          <p>{appsNote}</p>
+        </div>
+      )}
+    </section>
   );
 }
 

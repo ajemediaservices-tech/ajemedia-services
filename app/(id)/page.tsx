@@ -4,7 +4,7 @@ import ScrollTop from '@/components/ScrollTop';
 import MobileBar from '@/components/MobileBar';
 import DomainHosting from '@/components/DomainHosting';
 import {
-  Bundles, Contact, Features, Footer, Gallery, MonthlyPlans, RateCard, SiapOnline, Steps, Testimonials,
+  AppRateCard, Bundles, Contact, Features, Footer, Gallery, MonthlyPlans, RateCard, SiapOnline, Steps, Testimonials,
 } from '@/components/Sections';
 
 export default function Home() {
@@ -17,6 +17,7 @@ export default function Home() {
         <RateCard />
         <DomainHosting />
         <SiapOnline />
+        <AppRateCard />
         <MonthlyPlans />
         <Bundles />
         <Gallery />

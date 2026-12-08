@@ -81,6 +81,20 @@ collections:
               - { name: price, label: Harga (mulai), widget: string, hint: "Contoh: Rp50rb" }
               - { name: unit, label: Satuan, widget: string, required: false, hint: "Contoh: /halaman" }
               - { name: desc, label: Keterangan, widget: text }
+          - name: apps
+            label: Paket aplikasi
+            label_singular: Paket aplikasi
+            widget: list
+            required: false
+            summary: "{{fields.name}} · {{fields.price}}"
+            fields:
+              - { name: name, label: Nama paket, widget: string }
+              - { name: fit, label: Cocok untuk, widget: string }
+              - { name: price, label: Harga (mulai), widget: string, hint: "Contoh: Rp5jt atau Rp11,5jt" }
+              - { name: time, label: Lama pengerjaan, widget: string }
+              - { name: icon, label: Ikon, widget: select, options: [layout, mobile, globe, store, user, page] }
+              - { name: items, label: Isi paket, widget: list, field: { name: item, label: Poin, widget: string } }
+          - { name: appsNote, label: Catatan di bawah paket aplikasi, widget: text, required: false }
           - name: plans
             label: Layanan bulanan
             label_singular: Layanan

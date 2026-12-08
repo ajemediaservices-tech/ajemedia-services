@@ -144,6 +144,8 @@ button { cursor: pointer; }
 .grid-3 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .grid-4 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .grid-5 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); align-items: stretch; padding-top: 14px; }
+/* Paket aplikasi: hanya 2 kartu, lebarnya dibatasi supaya tidak melar memenuhi layar dan tetap sebanding dengan rate card website */
+.grid-apps { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 340px)); align-items: stretch; padding-top: 14px; }
 
 .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding: 0; list-style: none; }
 .tag { font-size: 12px; font-weight: 700; color: var(--brand); background: var(--sky-100); border-radius: 8px; padding: 5px 9px; }

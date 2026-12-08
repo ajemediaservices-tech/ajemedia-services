@@ -115,6 +115,33 @@
       "desc": "Untuk semua paket. Harga menyesuaikan tingkat kesulitan dan fitur halamannya, misalnya halaman teks dan foto biasa lebih murah daripada halaman dengan galeri, form, atau katalog. Harga pastinya kami sampaikan setelah melihat brief."
     }
   ],
+  "apps": [
+    {
+      "name": "Aplikasi Web",
+      "fit": "Aplikasi berbasis web untuk booking, member, katalog, dan sistem internal usaha",
+      "price": "Rp5jt",
+      "time": "Selesai 2–3 minggu",
+      "icon": "layout",
+      "items": [
+        "Bisa dipasang di layar HP seperti aplikasi",
+        "Login pengguna & panel admin",
+        "Database paket gratis atau langganan, sesuai kebutuhan"
+      ]
+    },
+    {
+      "name": "Android Starter",
+      "fit": "Aplikasi Android untuk usaha dengan pelanggan berulang: booking, member, dan langganan",
+      "price": "Rp11,5jt",
+      "time": "Selesai 5–7 minggu",
+      "icon": "mobile",
+      "items": [
+        "Aplikasi Android siap pakai",
+        "Panel admin untuk kelola isi",
+        "Termasuk akun Google Play Console & rilis di Play Store"
+      ]
+    }
+  ],
+  "appsNote": "Database bisa memakai paket gratis penyedia selama pengguna masih sedikit. Kalau sudah butuh paket berbayar, biaya langganannya dibayar langsung ke penyedia. Akun Google Play Console didaftarkan atas nama kamu, dan jadwal rilis sudah termasuk masa uji tertutup 14 hari yang diwajibkan Google untuk akun perorangan baru.",
   "plans": [
     {
       "name": "Maintenance",
