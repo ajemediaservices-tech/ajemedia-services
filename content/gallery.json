@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "title": "Portfolio Fajar Shodiq",
+      "category": "Website",
+      "tag": "WEBSITE PORTFOLIO",
+      "desc": "Website personal branding untuk profesional marketing.",
+      "image": "/gallery/portfolio-fajar-shodiq.webp",
+      "url": "https://fajarshodiq-portofolio.netlify.app/",
+      "mono": ""
+    },
+    {
       "title": "WFC Hunters",
       "category": "Aplikasi",
       "tag": "WEB APP · PWA",
