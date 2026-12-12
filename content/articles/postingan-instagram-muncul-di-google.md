@@ -79,4 +79,4 @@ Pendekatan yang paling masuk akal: Instagram untuk menarik perhatian, website un
 
 Cek pengaturan akunmu hari ini, lalu biasakan menulis kalimat pertama caption yang jelas dan menyebut lokasi. Perubahan kecil ini membuat postingan yang sudah kamu buat bisa bekerja lebih lama.
 
-Butuh website yang menampilkan karya dari Instagram dengan rapi? Paket **Website Portfolio** ajemedia mulai Rp1,49 juta dan **Landing Page** mulai Rp990 ribu. Lihat [rate card](/#rate-card), atau baca dulu [isi wajib website portfolio](/artikel/website-portfolio-freelancer/).
+Butuh website yang menampilkan karya dari Instagram dengan rapi? Paket **Website Portfolio** ajemedia mulai Rp1,19 juta dan **Landing Page** mulai Rp990 ribu. Lihat [rate card](/#rate-card), atau baca dulu [isi wajib website portfolio](/artikel/website-portfolio-freelancer/).

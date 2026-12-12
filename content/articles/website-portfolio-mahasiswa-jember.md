@@ -39,4 +39,4 @@ Website portfolio yang terakhir diperbarui dua tahun lalu justru memberi kesan k
 
 ## Mulai dari mana
 
-Panduan umum ada di artikel [website portfolio untuk mahasiswa](/artikel/website-portfolio-mahasiswa/). Kalau ingin dibuatkan, paket [Portfolio](/layanan/jasa-website-portfolio/) kami mulai Rp1,49 juta. Untuk website tugas kuliah, ada paket Coursework mulai Rp500 ribu dengan source code dan penjelasan alur kodenya. Semua dikerjakan online untuk mahasiswa di Jember.
+Panduan umum ada di artikel [website portfolio untuk mahasiswa](/artikel/website-portfolio-mahasiswa/). Kalau ingin dibuatkan, paket [Portfolio](/layanan/jasa-website-portfolio/) kami mulai Rp1,19 juta. Untuk website tugas kuliah, ada paket Coursework mulai Rp500 ribu dengan source code dan penjelasan alur kodenya. Semua dikerjakan online untuk mahasiswa di Jember.

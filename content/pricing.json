@@ -17,7 +17,7 @@
     {
       "name": "Portfolio",
       "fit": "Website personal, CV online, freelancer, dan showcase karya",
-      "price": "Rp1,49jt",
+      "price": "Rp1,19jt",
       "time": "Selesai 3–5 hari",
       "icon": "user",
       "items": [
@@ -88,7 +88,7 @@
         "rate": "Portfolio",
         "domain": ".com",
         "hosting": "Small",
-        "price": 1599000
+        "price": 1299000
       },
       {
         "name": "Siap Online Company Profile",

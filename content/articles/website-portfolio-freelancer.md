@@ -60,4 +60,4 @@ Tombol WhatsApp dengan pesan otomatis, misalnya *"Halo, saya mau tanya paket fot
 
 ## Mulai dari mana?
 
-Kalau kamu ingin website portfolio yang rapi tanpa repot mengurus teknisnya, paket **Website Portfolio** ajemedia mulai Rp1,49 juta. Isinya galeri karya, paket dan testimoni, serta tampilan yang sesuai personal branding-mu, dan selesai dalam 3 sampai 5 hari. Lihat [rate card](/#rate-card) atau [ceritakan kebutuhanmu](/#mulai) lewat konsultasi gratis.
+Kalau kamu ingin website portfolio yang rapi tanpa repot mengurus teknisnya, paket **Website Portfolio** ajemedia mulai Rp1,19 juta. Isinya galeri karya, paket dan testimoni, serta tampilan yang sesuai personal branding-mu, dan selesai dalam 3 sampai 5 hari. Lihat [rate card](/#rate-card) atau [ceritakan kebutuhanmu](/#mulai) lewat konsultasi gratis.

@@ -36,4 +36,4 @@ Alamat seperti `namakamu.com` atau `namakamu.id` lebih mudah ditulis di CV dan d
 
 ## Mulai dari mana
 
-Paket [Portfolio](/layanan/jasa-website-portfolio/) kami mulai Rp1,49 juta, selesai 3 sampai 5 hari. Untuk tugas kuliah yang membutuhkan website, ada paket Coursework mulai Rp500 ribu dengan source code dan penjelasan alur kodenya. Semua dikerjakan online untuk mahasiswa di Yogyakarta.
+Paket [Portfolio](/layanan/jasa-website-portfolio/) kami mulai Rp1,19 juta, selesai 3 sampai 5 hari. Untuk tugas kuliah yang membutuhkan website, ada paket Coursework mulai Rp500 ribu dengan source code dan penjelasan alur kodenya. Semua dikerjakan online untuk mahasiswa di Yogyakarta.

@@ -59,4 +59,4 @@ Alamat seperti `namakamu.com` atau `namakamu.my.id` lebih mudah diingat dan terl
 
 Kalau kamu belajar web development, membangun portfolio sendiri adalah proyek yang bagus untuk dipamerkan. Tapi kalau fokusmu di bidang lain, seperti desain, fotografi, akuntansi, atau teknik, waktumu mungkin lebih baik dipakai untuk memperbanyak karya.
 
-ajemedia menyediakan paket **Website Portfolio** mulai Rp1,49 juta, selesai 3 sampai 5 hari, dengan galeri karya dan halaman profil. Domain didaftarkan atas namamu. Lihat detailnya di [rate card](/#rate-card), atau [konsultasi gratis](/#mulai) dulu untuk membahas isi portfoliomu.
+ajemedia menyediakan paket **Website Portfolio** mulai Rp1,19 juta, selesai 3 sampai 5 hari, dengan galeri karya dan halaman profil. Domain didaftarkan atas namamu. Lihat detailnya di [rate card](/#rate-card), atau [konsultasi gratis](/#mulai) dulu untuk membahas isi portfoliomu.

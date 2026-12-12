@@ -21,7 +21,7 @@ Konsultasi lewat Zoom sudah cukup untuk sebagian besar proyek. Bertemu langsung 
 Jasa pembuatan website dibayar sekali, terpisah dari domain dan hosting:
 
 - **Landing Page** mulai Rp990 ribu, satu halaman fokus jualan, selesai 1 sampai 3 hari.
-- **Portfolio** mulai Rp1,49 juta, untuk personal dan freelancer.
+- **Portfolio** mulai Rp1,19 juta, untuk personal dan freelancer.
 - **Company Profile** mulai Rp1,99 juta, 5 halaman lengkap, selesai 5 sampai 7 hari.
 - **E-commerce** mulai Rp2,49 juta, katalog hingga 30 produk dengan pemesanan lewat WhatsApp.
 - **Coursework** mulai Rp500 ribu, untuk website tugas kuliah.

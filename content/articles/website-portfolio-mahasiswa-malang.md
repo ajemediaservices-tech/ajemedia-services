@@ -35,4 +35,4 @@ Idealnya satu semester sebelum mulai melamar magang, supaya ada waktu mengumpulk
 
 ## Butuh bantuan membuatnya
 
-Paket [Portfolio](/layanan/jasa-website-portfolio/) kami mulai Rp1,49 juta, berisi galeri karya dan personal branding, selesai 3 sampai 5 hari. Untuk tugas kuliah yang membutuhkan website, ada paket Coursework mulai Rp500 ribu dengan source code dan penjelasan alur kodenya. Semua dikerjakan online untuk mahasiswa di Malang.
+Paket [Portfolio](/layanan/jasa-website-portfolio/) kami mulai Rp1,19 juta, berisi galeri karya dan personal branding, selesai 3 sampai 5 hari. Untuk tugas kuliah yang membutuhkan website, ada paket Coursework mulai Rp500 ribu dengan source code dan penjelasan alur kodenya. Semua dikerjakan online untuk mahasiswa di Malang.
