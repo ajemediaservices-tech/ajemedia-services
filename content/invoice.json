@@ -1,9 +1,9 @@
 {
-  "bankName": "BANK JAGO",
-  "accountNumber": "105160639686",
+  "bankName": "BANK BNI",
+  "accountNumber": "2114891630",
   "accountName": "MOCH. FAJAR MAULANA",
   "paymentNote": "Mohon kirim bukti transfer ke WhatsApp 0851-1731-3583 setelah pembayaran.",
-  "terms": "Pengerjaan dimulai setelah DP 50% diterima. Pelunasan dilakukan sebelum serah terima akses. Harga belum termasuk hosting dan domain kecuali tertulis di rincian.",
+  "terms": "Pengerjaan dimulai setelah DP 50% diterima. Pelunasan dilakukan sebelum serah terima akses.",
   "prefix": "INV",
   "paypal": "[email PayPal]",
   "wise": "[detail rekening Wise]",
