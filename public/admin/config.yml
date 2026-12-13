@@ -4,7 +4,7 @@
 
 backend:
   name: github
-  repo: ajayworkstudio/ajemedia-services
+  repo: ajemediaservices-tech/ajemedia-services
   branch: main
   commit_messages:
     update: "Admin: ubah {{slug}}"
