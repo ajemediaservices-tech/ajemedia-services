@@ -15,9 +15,9 @@ export default function Home() {
         <ConsultForm />
         <Features />
         <RateCard />
+        <AppRateCard />
         <DomainHosting />
         <SiapOnline />
-        <AppRateCard />
         <MonthlyPlans />
         <Bundles />
         <Gallery />
