@@ -48,4 +48,4 @@ Jelaskan cara pengemasan, terutama untuk produk yang mudah pecah seperti gerabah
 
 Marketplace membantu menjangkau pembeli eceran, sementara website sendiri lebih cocok untuk cerita produk, pesanan khusus, dan pembeli grosir. Pertimbangannya kami bahas di artikel [toko online sendiri atau marketplace](/artikel/toko-online-umkm-surabaya/).
 
-Paket [E-commerce](/layanan/jasa-pembuatan-website/) kami berisi katalog hingga 30 produk dengan pemesanan lewat WhatsApp, mulai Rp2,49 juta, dan produk baru bisa kamu tambahkan sendiri. Kami mengerjakannya online untuk perajin di Yogyakarta.
+Paket [Katalog Produk](/layanan/jasa-pembuatan-website/) kami berisi katalog hingga 30 produk dengan pemesanan lewat WhatsApp, mulai Rp2,49 juta, dan produk baru bisa kamu tambahkan sendiri. Kami mengerjakannya online untuk perajin di Yogyakarta.

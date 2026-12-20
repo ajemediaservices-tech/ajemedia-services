@@ -46,4 +46,4 @@ Tampilkan izin usaha dan sertifikat yang memang kamu miliki. Kalau belum ada, ti
 
 ## Paket yang cocok
 
-Paket [E-commerce](/layanan/jasa-pembuatan-website/) kami berisi katalog hingga 30 produk dengan pemesanan lewat WhatsApp, mulai Rp2,49 juta. Kalau produknya sedikit dan kamu lebih fokus pada pembeli grosir, Company Profile mulai Rp1,99 juta bisa lebih tepat. Semua dikerjakan online untuk usaha di Jember.
+Paket [Katalog Produk](/layanan/jasa-pembuatan-website/) kami berisi katalog hingga 30 produk dengan pemesanan lewat WhatsApp, mulai Rp2,49 juta. Kalau produknya sedikit dan kamu lebih fokus pada pembeli grosir, Company Profile mulai Rp1,99 juta bisa lebih tepat. Semua dikerjakan online untuk usaha di Jember.

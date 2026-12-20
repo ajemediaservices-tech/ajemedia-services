@@ -2,7 +2,7 @@
   "rates": [
     {
       "name": "Landing Page",
-      "fit": "Website promosi produk, jasa, event, dan kampanye digital",
+      "fit": "Satu halaman untuk satu tujuan: klik WhatsApp, daftar event, atau beli produk promo dari iklan",
       "price": "Rp990rb",
       "time": "Selesai 1–3 hari",
       "icon": "page",
@@ -12,11 +12,12 @@
         "Siap dipasang iklan"
       ],
       "featured": false,
-      "demo": "/contoh/landing-page/"
+      "demo": "/contoh/landing-page/",
+      "nego": "jumlah bagian halaman, teks dan foto disiapkan sendiri"
     },
     {
       "name": "Portfolio",
-      "fit": "Website personal, CV online, freelancer, dan showcase karya",
+      "fit": "Website personal untuk CV online, freelancer, dan menampilkan hasil karya",
       "price": "Rp1,19jt",
       "time": "Selesai 3–5 hari",
       "icon": "user",
@@ -26,11 +27,12 @@
         "Personal branding"
       ],
       "featured": false,
-      "demo": "/contoh/portfolio/"
+      "demo": "/contoh/portfolio/",
+      "nego": "jumlah karya di galeri, konten diisi sendiri"
     },
     {
       "name": "Company Profile",
-      "fit": "Website perusahaan, UMKM, startup, dan organisasi",
+      "fit": "Beranda, Tentang, Layanan, Galeri, dan Kontak untuk profil resmi usaha, klinik, atau instansi",
       "price": "Rp1,99jt",
       "time": "Selesai 5–7 hari",
       "icon": "building",
@@ -40,11 +42,12 @@
         "Terhubung Google Maps"
       ],
       "featured": true,
-      "demo": "/contoh/company-profile/"
+      "demo": "/contoh/company-profile/",
+      "nego": "jumlah halaman, teks dan foto disiapkan sendiri"
     },
     {
-      "name": "E-commerce",
-      "fit": "Toko online, katalog produk, fashion, dan marketplace",
+      "name": "Katalog Produk",
+      "fit": "Daftar produk dengan foto, kategori, dan spesifikasi. Pesanan lewat WhatsApp, tanpa keranjang belanja",
       "price": "Rp2,49jt",
       "time": "Selesai 7–10 hari",
       "icon": "store",
@@ -54,7 +57,36 @@
         "Mudah tambah produk"
       ],
       "featured": false,
-      "demo": "/contoh/e-commerce/"
+      "demo": "/contoh/e-commerce/",
+      "nego": "jumlah produk awal, produk diunggah sendiri"
+    },
+    {
+      "name": "Booking / Reservasi",
+      "fit": "Pelanggan memilih jadwal atau kuota di kalender, lalu pesanan terkonfirmasi otomatis",
+      "price": "Rp4jt",
+      "time": "Selesai 2–3 minggu",
+      "icon": "calendar",
+      "items": [
+        "Kalender ketersediaan",
+        "Pilih jadwal atau kuota",
+        "Konfirmasi pesanan otomatis"
+      ],
+      "featured": false,
+      "nego": "jumlah layanan atau ruangan, bayar di tempat atau online"
+    },
+    {
+      "name": "Toko Online",
+      "fit": "Jual-beli otomatis: keranjang belanja, ongkir otomatis, stok, dan bayar lewat QRIS atau Virtual Account",
+      "price": "Rp5,5jt",
+      "time": "Selesai 3–5 minggu",
+      "icon": "cart",
+      "items": [
+        "Keranjang & checkout",
+        "Ongkir otomatis & manajemen stok",
+        "Pembayaran QRIS & Virtual Account"
+      ],
+      "featured": false,
+      "nego": "jumlah produk awal, pilihan kurir, dibangun bertahap"
     },
     {
       "name": "Coursework",
@@ -68,7 +100,8 @@
         "Penjelasan alur kode"
       ],
       "featured": false,
-      "demo": "/contoh/coursework/"
+      "demo": "/contoh/coursework/",
+      "nego": "fitur tambahan di luar brief dosen"
     }
   ],
   "siapOnline": {
@@ -99,8 +132,8 @@
         "featured": true
       },
       {
-        "name": "Siap Online Toko",
-        "rate": "E-commerce",
+        "name": "Siap Online Katalog",
+        "rate": "Katalog Produk",
         "domain": ".com",
         "hosting": "Medium",
         "price": 2599000
@@ -117,16 +150,17 @@
   ],
   "apps": [
     {
-      "name": "Aplikasi Web",
-      "fit": "Aplikasi berbasis web untuk booking, member, katalog, dan sistem internal usaha",
+      "name": "Website Custom / Web App",
+      "fit": "Dibangun dari nol sesuai alur kerja bisnismu: portal member, e-learning, direktori khusus, atau dashboard internal",
       "price": "Rp5jt",
-      "time": "Selesai 2–3 minggu",
+      "time": "Selesai 3–8 minggu",
       "icon": "layout",
       "items": [
-        "Bisa dipasang di layar HP seperti aplikasi",
         "Login pengguna & panel admin",
+        "Fitur sesuai alur kerja usahamu",
         "Database paket gratis atau langganan, sesuai kebutuhan"
-      ]
+      ],
+      "nego": "dibangun bertahap (fitur inti dulu), jumlah peran pengguna"
     },
     {
       "name": "Android Starter",
@@ -138,7 +172,8 @@
         "Aplikasi Android siap pakai",
         "Panel admin untuk kelola isi",
         "Termasuk akun Google Play Console & rilis di Play Store"
-      ]
+      ],
+      "nego": "fitur tahap pertama, pembayaran per tahap"
     }
   ],
   "appsNote": "Database bisa memakai paket gratis penyedia selama pengguna masih sedikit. Kalau sudah butuh paket berbayar, biaya langganannya dibayar langsung ke penyedia. Akun Google Play Console didaftarkan atas nama kamu, dan jadwal rilis sudah termasuk masa uji tertutup 14 hari yang diwajibkan Google untuk akun perorangan baru.",

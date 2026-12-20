@@ -16,9 +16,24 @@
       "rec": "Company Profile, mulai Rp1.990.000"
     },
     {
-      "id": "E-commerce",
-      "label": "E-commerce",
-      "rec": "Website E-commerce, mulai Rp2.490.000"
+      "id": "Katalog Produk",
+      "label": "Katalog Produk",
+      "rec": "Katalog Produk, mulai Rp2.490.000"
+    },
+    {
+      "id": "Booking / Reservasi",
+      "label": "Booking / Reservasi",
+      "rec": "Booking / Reservasi, mulai Rp4.000.000"
+    },
+    {
+      "id": "Toko Online",
+      "label": "Toko Online",
+      "rec": "Toko Online, mulai Rp5.500.000"
+    },
+    {
+      "id": "Website Custom / Web App",
+      "label": "Website Custom / Web App",
+      "rec": "Website Custom / Web App, mulai Rp5.000.000"
     },
     {
       "id": "Coursework",

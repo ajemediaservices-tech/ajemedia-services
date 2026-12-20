@@ -44,4 +44,4 @@ Pilihannya tidak harus salah satu. Pola yang sering berjalan baik:
 
 Untuk UMKM, toko online tidak wajib punya sistem pembayaran otomatis. Katalog dengan foto, harga, deskripsi, dan tombol **pesan lewat WhatsApp** sudah cukup untuk banyak usaha, dan jauh lebih sederhana dirawat.
 
-Paket [E-commerce](/layanan/jasa-pembuatan-website/) kami berisi katalog hingga 30 produk dengan pemesanan lewat WhatsApp, dan produk baru bisa kamu tambahkan sendiri. Kami mengerjakannya online untuk UMKM di Surabaya, mulai konsultasi lewat Zoom sampai serah terima akses.
+Paket [Katalog Produk](/layanan/jasa-pembuatan-website/) kami berisi katalog hingga 30 produk dengan pemesanan lewat WhatsApp, dan produk baru bisa kamu tambahkan sendiri. Kami mengerjakannya online untuk UMKM di Surabaya, mulai konsultasi lewat Zoom sampai serah terima akses.

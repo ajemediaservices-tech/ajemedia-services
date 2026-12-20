@@ -63,7 +63,7 @@ export default function ContohEcommerce() {
         <p className="dw-foot">Detik Lawas, daftar jam, harga, dan ketentuan di halaman ini fiktif untuk contoh. Nama merek jam hanya ilustrasi katalog.</p>
       </main>
 
-      <DemoPack rateName="E-commerce" title="Mau toko online seperti ini?"
+      <DemoPack rateName="Katalog Produk" title="Mau katalog produk seperti ini?"
         lead="Katalog produk yang bisa difilter, status stok yang jelas, dan pemesanan langsung lewat WhatsApp. Produk baru bisa kamu tambahkan sendiri tanpa menghubungi kami."
         extras={['Desain mengikuti karakter tokomu', 'Kelola produk sendiri', 'Revisi 2 kali']} />
       <DemoToast what="toko online titip jual jam tua" />

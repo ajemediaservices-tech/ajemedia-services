@@ -13,7 +13,7 @@ import hostingJson from '@/content/hosting.json';
 export type IconName =
   | 'page' | 'user' | 'building' | 'store' | 'cap'
   | 'shield' | 'pin' | 'chart' | 'target' | 'report' | 'video' | 'key'
-  | 'eye' | 'cursor' | 'route' | 'phone' | 'globe' | 'layout' | 'server' | 'mobile';
+  | 'eye' | 'cursor' | 'route' | 'phone' | 'globe' | 'layout' | 'server' | 'mobile' | 'calendar' | 'cart';
 
 export const settings: {
   waNumber: string; rateExcl: string; rateNoticeTitle: string; rateNoticeBody: string; rateExtraNote: string;
@@ -69,13 +69,13 @@ export const features = featuresJson.items as { icon: IconName; title: string; d
 
 /* ---------- Rate card, layanan bulanan, bundling ---------- */
 export const rates = pricingJson.rates as {
-  name: string; fit: string; price: string; time: string; icon: IconName; items: string[]; featured?: boolean; demo?: string;
+  name: string; fit: string; price: string; time: string; icon: IconName; items: string[]; featured?: boolean; demo?: string; nego?: string;
 }[];
 // Add-on yang bisa ditambahkan ke paket mana pun (contoh: halaman tambahan)
 export const addons: { name: string; price: string; unit: string; desc: string }[] = pricingJson.addons ?? [];
 /* Paket aplikasi: tampil di bagian sendiri, karena isi standar paket website (GA4, Search Console, revisi 2x) tidak berlaku */
 export const apps = ((pricingJson as { apps?: unknown[] }).apps ?? []) as {
-  name: string; fit: string; price: string; time: string; icon: IconName; items: string[];
+  name: string; fit: string; price: string; time: string; icon: IconName; items: string[]; nego?: string;
 }[];
 export const appsNote: string = (pricingJson as { appsNote?: string }).appsNote ?? '';
 export const plans = pricingJson.plans as {

@@ -66,10 +66,11 @@ collections:
                 name: icon
                 label: Ikon
                 widget: select
-                options: [page, user, building, store, cap, shield, pin, chart, target, report, video, key]
+                options: [page, user, building, store, cart, calendar, cap, shield, pin, chart, target, report, video, key]
               - { name: items, label: Isi paket, widget: list, field: { name: item, label: Poin, widget: string } }
               - { name: featured, label: Tandai "Rekomendasi kami", widget: boolean, default: false, required: false }
               - { name: demo, label: Link contoh (opsional), widget: string, required: false, hint: "Contoh: /contoh/landing-page/. Kosongkan kalau belum ada contoh." }
+              - { name: nego, label: Bisa disesuaikan saat nego, widget: string, required: false, hint: "Muncul di atas tombol Nego. Contoh: jumlah halaman, konten diisi sendiri" }
           - name: addons
             label: Add-on rate card
             label_singular: Add-on
@@ -94,6 +95,7 @@ collections:
               - { name: time, label: Lama pengerjaan, widget: string }
               - { name: icon, label: Ikon, widget: select, options: [layout, mobile, globe, store, user, page] }
               - { name: items, label: Isi paket, widget: list, field: { name: item, label: Poin, widget: string } }
+              - { name: nego, label: Bisa disesuaikan saat nego, widget: string, required: false }
           - { name: appsNote, label: Catatan di bawah paket aplikasi, widget: text, required: false }
           - name: plans
             label: Layanan bulanan

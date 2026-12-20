@@ -21,7 +21,7 @@ Biaya website terdiri dari domain (per tahun), hosting (per bulan atau per tahun
 
 - **Landing Page** Rp990 ribu, selesai 1 sampai 3 hari,
 - **Company Profile** Rp1,99 juta, 5 halaman, selesai 5 sampai 7 hari,
-- **E-commerce** Rp2,49 juta, katalog hingga 30 produk, selesai 7 sampai 10 hari.
+- **Katalog Produk** Rp2,49 juta, katalog hingga 30 produk, selesai 7 sampai 10 hari.
 
 Harga domain dan hosting bisa kamu lihat di [daftar harga domain dan hosting](/#domain-hosting). Penjelasan lengkap tentang komponen biaya ada di artikel [rincian biaya membuat website UMKM](/artikel/biaya-membuat-website-umkm/).
 

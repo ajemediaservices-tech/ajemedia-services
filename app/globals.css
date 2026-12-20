@@ -145,7 +145,7 @@ button { cursor: pointer; }
 /* Testimoni berjumlah genap (misal 4): 2x2 di layar lebar supaya tidak ada kartu yatim. Di HP tetap carousel geser. */
 @media (min-width: 641px) { .grid-3.is-2x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .grid-4 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.grid-5 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); align-items: stretch; padding-top: 14px; }
+.grid-5 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); align-items: stretch; padding-top: 14px; }
 /* Paket aplikasi: hanya 2 kartu, lebarnya dibatasi supaya tidak melar memenuhi layar dan tetap sebanding dengan rate card website */
 .grid-apps { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 340px)); align-items: stretch; padding-top: 14px; }
 
@@ -213,6 +213,14 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .rate.is-featured .checklist li::before { color: var(--accent); }
 .rate.is-featured .rate-btn { background: #fff; color: var(--brand); }
 .rate.is-featured .rate-btn:hover { background: var(--sky-100); }
+/* Nego: di bawah tombol utama, dipisah garis putus-putus supaya terbaca sebagai pilihan kedua, bukan tombol pesan */
+.rate-nego { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.rate-nego-hint { margin: 0 0 4px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.rate-nego-btn { display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 14px; font-weight: 700; color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+.rate-nego-btn:hover { color: #083d8f; }
+.rate.is-featured .rate-nego { border-top-color: rgba(255,255,255,.28); }
+.rate.is-featured .rate-nego-hint { color: #c9dcf7; }
+.rate.is-featured .rate-nego-btn, .rate.is-featured .rate-nego-btn:hover { color: #fff; }
 .badge-top { position: absolute; top: -13px; left: 20px; background: var(--accent); color: var(--navy); font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 8px; }
 
 /* ===== Layanan bulanan: band biru solid (tanpa gradient) memisahkan "setelah website" dari harga website ===== */

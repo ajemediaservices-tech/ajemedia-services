@@ -42,6 +42,21 @@ export function Features() {
   );
 }
 
+/* Tombol nego di setiap kartu paket: membuka WhatsApp dengan pesan yang sudah menyebut paket dan harganya,
+   plus satu baris tentang bagian paket yang bisa disesuaikan dengan budget */
+function NegoLink({ name, price, nego }: { name: string; price: string; nego?: string }) {
+  const msg = `Halo ajemedia, saya tertarik paket ${name} (mulai ${price}). Apakah harganya bisa dinego?\nKebutuhan saya: \nBudget saya: `;
+  return (
+    <div className="rate-nego">
+      {nego && <p className="rate-nego-hint"><strong>Bisa disesuaikan:</strong> {nego}</p>}
+      <a href={waLink(msg)} target="_blank" rel="noopener noreferrer" className="rate-nego-btn"
+        data-track="nego_request" data-track-label={name}>
+        Nego harga paket ini
+      </a>
+    </div>
+  );
+}
+
 /* Kartu paket website & kartu layanan bulanan, dipakai di beranda dan di halaman /layanan/ */
 export function RateItem({ r }: { r: (typeof rates)[number] }) {
   return (
@@ -58,6 +73,7 @@ export function RateItem({ r }: { r: (typeof rates)[number] }) {
       </ul>
       <OrderButton rate={r.name} className="rate-btn" />
       {r.demo && <a href={r.demo} className="rate-demo">Lihat contoh {r.name.toLowerCase()}</a>}
+      <NegoLink name={r.name} price={r.price} nego={r.nego} />
     </article>
   );
 }
@@ -70,8 +86,8 @@ export function AppRateCard() {
     <section id="paket-aplikasi" className="section" aria-labelledby="apps-title">
       <SectionHead
         id="apps-title"
-        title="Harga jasa pembuatan aplikasi"
-        lead="Untuk usaha yang pelanggannya kembali berulang kali, seperti booking, member, dan langganan. Lingkup fitur dibahas dulu sebelum harga final."
+        title="Harga website custom dan aplikasi"
+        lead="Untuk sistem yang dibangun dari nol sesuai alur kerja usahamu, seperti member, e-learning, dashboard internal, atau aplikasi Android. Fitur dirinci dulu sebelum harga final."
       />
       <Swipe className="grid-apps" label="Paket aplikasi, geser untuk melihat paket lain">
         {apps.map((a) => (
@@ -86,8 +102,9 @@ export function AppRateCard() {
             </ul>
             <a href={waLink(`Halo ajemedia, saya tertarik paket ${a.name}.`)} target="_blank" rel="noopener noreferrer"
               className="rate-btn" data-track="app_order" data-track-label={a.name}>
-              Konsultasi {a.name}
+              Konsultasi paket ini
             </a>
+            <NegoLink name={a.name} price={a.price} nego={a.nego} />
           </article>
         ))}
       </Swipe>

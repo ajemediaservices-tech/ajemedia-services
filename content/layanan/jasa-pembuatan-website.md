@@ -13,7 +13,7 @@ facts:
 seoTitle: Jasa Pembuatan Website Mulai Rp500rb | ajemedia services
 description: Jasa pembuatan website landing page, company profile, toko online, dan portfolio. Siap SEO, tombol WhatsApp, GA4, revisi 2x, domain atas nama kamu.
 lead: Website yang bisa ditemukan di Google, enak dibuka di HP, dan langsung menghubungkan pengunjung ke WhatsApp-mu. Kamu tinggal pilih paket sesuai tujuan.
-rates: [Landing Page, Portfolio, Company Profile, E-commerce, Coursework]
+rates: [Landing Page, Portfolio, Company Profile, Katalog Produk, Booking / Reservasi, Toko Online, Coursework]
 related: [biaya-membuat-website-umkm, landing-page-atau-company-profile]
 ---
 
@@ -21,7 +21,9 @@ related: [biaya-membuat-website-umkm, landing-page-atau-company-profile]
 
 - **Landing Page** untuk satu tujuan jelas: promosi produk, jasa, event, atau halaman tujuan iklan. Satu halaman yang fokus mengajak pengunjung menghubungi kamu.
 - **Company Profile** untuk usaha yang ingin terlihat lengkap dan dipercaya: profil, layanan, galeri, kontak, dan lokasi di Google Maps dalam 5 halaman.
-- **E-commerce** untuk menampilkan katalog produk dengan pemesanan lewat WhatsApp, dan produk baru bisa kamu tambahkan sendiri.
+- **Katalog Produk** untuk menampilkan daftar produk dengan pemesanan lewat WhatsApp, dan produk baru bisa kamu tambahkan sendiri.
+- **Booking / Reservasi** untuk layanan berbasis jadwal atau kuota, seperti kelas, penginapan, klinik, atau penyewaan.
+- **Toko Online** untuk jual-beli otomatis dengan keranjang belanja, ongkir otomatis, dan pembayaran QRIS atau Virtual Account.
 - **Portfolio** untuk freelancer dan profesional yang ingin punya CV online dan galeri karya.
 - **Coursework** untuk mahasiswa yang membutuhkan website tugas kuliah, lengkap dengan source code dan penjelasan alur kodenya.
 

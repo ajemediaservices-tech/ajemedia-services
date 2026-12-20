@@ -37,4 +37,4 @@ Wisatawan yang sedang di Semarang biasanya mencari "oleh-oleh Semarang" di Googl
 
 ## Paket yang cocok
 
-Untuk toko dengan banyak produk, paket [E-commerce](/layanan/jasa-pembuatan-website/) mulai Rp2,49 juta berisi katalog hingga 30 produk dengan pemesanan lewat WhatsApp, dan produk baru bisa ditambahkan sendiri. Untuk produk yang sedikit, Landing Page mulai Rp990 ribu sudah cukup. Kami berbasis di Semarang, jadi bisa datang langsung untuk melihat produk dan tokomu.
+Untuk toko dengan banyak produk, paket [Katalog Produk](/layanan/jasa-pembuatan-website/) mulai Rp2,49 juta berisi katalog hingga 30 produk dengan pemesanan lewat WhatsApp, dan produk baru bisa ditambahkan sendiri. Untuk produk yang sedikit, Landing Page mulai Rp990 ribu sudah cukup. Kami berbasis di Semarang, jadi bisa datang langsung untuk melihat produk dan tokomu.

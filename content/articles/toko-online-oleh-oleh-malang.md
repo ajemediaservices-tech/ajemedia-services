@@ -37,4 +37,4 @@ Banyak toko oleh-oleh sudah berjualan di marketplace. Website sendiri melengkapi
 
 Wisatawan yang sedang di Malang sering mencari "oleh-oleh Malang" di Google Maps. Pastikan toko fisikmu punya profil Google Business yang lengkap, dengan link ke website.
 
-Paket [E-commerce](/layanan/jasa-pembuatan-website/) kami berisi katalog hingga 30 produk dengan pemesanan lewat WhatsApp, mulai Rp2,49 juta, dan produk baru bisa kamu tambahkan sendiri. Kami mengerjakannya online untuk usaha oleh-oleh di Malang.
+Paket [Katalog Produk](/layanan/jasa-pembuatan-website/) kami berisi katalog hingga 30 produk dengan pemesanan lewat WhatsApp, mulai Rp2,49 juta, dan produk baru bisa kamu tambahkan sendiri. Kami mengerjakannya online untuk usaha oleh-oleh di Malang.

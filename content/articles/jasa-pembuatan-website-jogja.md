@@ -30,7 +30,7 @@ Sisihkan juga anggaran untuk perawatan kalau kamu tidak ingin mengurus pembaruan
 - **Landing Page** mulai Rp990 ribu, selesai 1 sampai 3 hari.
 - **Portfolio** mulai Rp1,19 juta, untuk personal, freelancer, dan pekerja kreatif.
 - **Company Profile** mulai Rp1,99 juta, 5 halaman, selesai 5 sampai 7 hari.
-- **E-commerce** mulai Rp2,49 juta, katalog hingga 30 produk dengan pemesanan lewat WhatsApp.
+- **Katalog Produk** mulai Rp2,49 juta, katalog hingga 30 produk dengan pemesanan lewat WhatsApp.
 - **Coursework** mulai Rp500 ribu, untuk website tugas kuliah.
 
 Semua sudah termasuk tampilan HP, tombol WhatsApp, setup Google Analytics 4 dan Search Console, bantuan Google Business Profile, SEO dasar, dan revisi 2 kali. Harga domain dan hosting ada di [daftar harga domain dan hosting](/#domain-hosting).

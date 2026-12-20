@@ -23,9 +23,10 @@ Ini biaya terbesar di awal, dan besarnya tergantung jenis website:
 
 - **Landing page**: satu halaman untuk satu tujuan, misalnya promo atau pendaftaran. Paling cepat dan paling hemat.
 - **Company profile**: beberapa halaman berisi profil, layanan, galeri, dan kontak. Cocok untuk klinik, bengkel, atau kontraktor.
-- **E-commerce / toko online**: ada katalog produk dan tombol pesan lewat WhatsApp.
+- **Katalog produk**: daftar produk dengan foto dan kategori, pesanan lewat WhatsApp.
+- **Toko online**: keranjang belanja, ongkir otomatis, dan pembayaran digital seperti QRIS.
 
-Sebagai gambaran, di ajemedia paket dimulai dari Rp990 ribu untuk landing page sampai Rp2,49 juta untuk website e-commerce. Rincian lengkapnya ada di [rate card](/#rate-card), termasuk [harga domain dan hosting](/#domain-hosting).
+Sebagai gambaran, di ajemedia paket dimulai dari Rp990 ribu untuk landing page Rp2,49 juta untuk katalog produk, dan Rp5,5 juta untuk toko online dengan pembayaran otomatis. Rincian lengkapnya ada di [rate card](/#rate-card), termasuk [harga domain dan hosting](/#domain-hosting).
 
 Saat membandingkan harga antar penyedia, jangan hanya lihat angkanya. Tanyakan juga:
 
