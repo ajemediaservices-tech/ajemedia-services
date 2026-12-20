@@ -181,8 +181,8 @@
     {
       "name": "Maintenance",
       "desc": "Website tetap aman & cepat",
-      "price": "Rp150rb",
-      "hook": "Cuma Rp5rb per hari",
+      "price": "Rp175rb",
+      "hook": "Kurang dari Rp6rb per hari",
       "icon": "shield",
       "items": [
         "Hosting & backup rutin",
@@ -256,8 +256,8 @@
     {
       "name": "Tenang Setahun",
       "desc": "Maintenance 12 bulan, bayar di muka",
-      "price": "Rp1.500.000",
-      "normal": "Rp1.800.000",
+      "price": "Rp1.750.000",
+      "normal": "Rp2.100.000",
       "save": "2 bulan gratis"
     }
   ]
