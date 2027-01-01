@@ -1,5 +1,6 @@
 import Script from 'next/script';
 import { GA_ID, GOOGLE_TAG_ID, GTM_ID } from '@/lib/data';
+import { safeJsonLd } from '@/lib/share';
 import ClickTracker from './ClickTracker';
 
 /* GTM, GA4, dan data terstruktur dipakai sama oleh layout Indonesia (/) dan Inggris (/en/). */
@@ -17,7 +18,7 @@ export default function SiteScripts({ ld }: { ld: object }) {
   return (
     <>
       {/* Data terstruktur: membantu Google memahami jenis bisnis dan layanannya */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(ld) }} />
       {GTM_ID && (
         /* Google Tag Manager: dimuat setelah halaman interaktif supaya tidak memperlambat tampilan pertama */
         <Script id="gtm" strategy="afterInteractive">

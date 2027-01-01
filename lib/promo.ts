@@ -10,7 +10,8 @@ export type Period = { start: string; end: string };
 export type DiscountPromo = Period & { title: string; percent: number; packages: string[] };
 export type ReferralPromo = Period & { title: string; percent: number; codes?: string[] };
 
-const p = promoJson as { discount?: DiscountPromo; referral?: ReferralPromo; terms?: string };
+const p = promoJson as { bannerTitle?: string; discount?: DiscountPromo; referral?: ReferralPromo; terms?: string };
+export const promoBannerTitle = (p.bannerTitle || '').trim() || 'Promo spesial';
 export const discountPromo = p.discount && p.discount.percent > 0 ? p.discount : null;
 export const referralPromo = p.referral && p.referral.percent > 0 ? p.referral : null;
 export const promoTerms = p.terms ?? '';

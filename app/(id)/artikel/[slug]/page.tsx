@@ -5,6 +5,7 @@ import SubPage from '@/components/SubPage';
 import { CtaBanner, IconCard, PageBanner, Toc } from '@/components/PageParts';
 import { SITE_URL } from '@/lib/data';
 import { formatDate, getArticle, getArticles, getRelatedArticles, slugify } from '@/lib/content';
+import { safeJsonLd } from '@/lib/share';
 
 export const dynamicParams = false;
 
@@ -68,7 +69,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
           </ul>
         </section>
       )}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(ld) }} />
     </SubPage>
   );
 }

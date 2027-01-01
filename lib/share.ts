@@ -32,3 +32,21 @@ export function waDigits(raw: string): string {
   const d = raw.replace(/\D/g, '');
   return d.startsWith('0') ? '62' + d.slice(1) : d;
 }
+
+/** Hanya mengizinkan URL http(s), path relatif (/...), atau anchor (#...), menolak javascript:/data:. */
+export function safeUrl(raw?: string | null): string {
+  const s = (raw ?? '').trim();
+  if (!s) return '';
+  if (s.startsWith('#')) return s;
+  if (s.startsWith('/') && !s.startsWith('//')) return s;
+  try {
+    const u = new URL(s);
+    if (u.protocol === 'https:' || u.protocol === 'http:') return s;
+  } catch { /* URL tidak valid */ }
+  return '';
+}
+
+/** Serialisasi JSON-LD aman untuk dimasukkan ke <script type="application/ld+json"> (cegah penutupan </script>). */
+export function safeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}

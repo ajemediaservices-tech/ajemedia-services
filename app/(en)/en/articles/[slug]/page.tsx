@@ -6,6 +6,7 @@ import { Toc } from '@/components/PageParts';
 import { SITE_URL } from '@/lib/data';
 import { formatDateEn, getEnArticle, getEnArticles } from '@/lib/content';
 import { en, mailto } from '@/lib/en';
+import { safeJsonLd } from '@/lib/share';
 
 export const dynamicParams = false;
 
@@ -110,8 +111,8 @@ export default function EnArticlePage({ params }: { params: { slug: string } }) 
           )}
         </div>
       </main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(crumbs) }} />
     </EnShell>
   );
 }

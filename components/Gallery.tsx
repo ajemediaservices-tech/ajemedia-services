@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Swipe from './Swipe';
 import { gallery, galleryCategories, type GalleryCategory } from '@/lib/data';
+import { safeUrl } from '@/lib/share';
 
 type Filter = 'Semua' | GalleryCategory;
 
@@ -37,22 +38,25 @@ export default function Gallery() {
 
       {/* key memaksa carousel HP mulai dari awal dan titiknya dihitung ulang tiap ganti kategori */}
       <Swipe id="galeri-list" key={`${filter}-${expanded}`} className="gallery-grid" label="Galeri karya, geser untuk melihat proyek lain">
-        {items.map((g) => (
-          <figure key={g.title} className="gallery-item">
-            <div className="gallery-cover">
-              {g.image
-                ? <img src={g.image} alt={`Tampilan ${g.title}`} width={640} height={400} loading="lazy" />
-                : <div className="gallery-fallback" aria-hidden="true">{g.mono || g.title.split(' ').slice(0, 2).map((w) => w[0]).join('').toUpperCase()}</div>}
-            </div>
-            <figcaption>
-              <span className="gallery-tag">{g.tag}</span>
-              <p className="gallery-title">
-                {g.url ? <a href={g.url} target="_blank" rel="noopener noreferrer">{g.title}</a> : g.title}
-              </p>
-              <p className="muted small">{g.desc}</p>
-            </figcaption>
-          </figure>
-        ))}
+        {items.map((g) => {
+          const href = safeUrl(g.url);
+          return (
+            <figure key={g.title} className="gallery-item">
+              <div className="gallery-cover">
+                {g.image
+                  ? <img src={g.image} alt={`Tampilan ${g.title}`} width={640} height={400} loading="lazy" />
+                  : <div className="gallery-fallback" aria-hidden="true">{g.mono || g.title.split(' ').slice(0, 2).map((w) => w[0]).join('').toUpperCase()}</div>}
+              </div>
+              <figcaption>
+                <span className="gallery-tag">{g.tag}</span>
+                <p className="gallery-title">
+                  {href ? <a href={href} target="_blank" rel="noopener noreferrer">{g.title}</a> : g.title}
+                </p>
+                <p className="muted small">{g.desc}</p>
+              </figcaption>
+            </figure>
+          );
+        })}
       </Swipe>
 
       {all.length > LIMIT && (

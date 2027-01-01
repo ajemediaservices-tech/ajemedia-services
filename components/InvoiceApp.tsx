@@ -70,10 +70,51 @@ function fresh(): Inv {
   };
 }
 
+const str = (v: unknown, max = 500) => (typeof v === 'string' ? v.slice(0, max) : '');
+const numSafe = (v: unknown) => {
+  const n = Number(v);
+  return Number.isFinite(n) && n >= 0 ? n : 0;
+};
+
+function sanitizeInv(raw: unknown): Inv | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const v = raw as Partial<Inv>;
+  if (!Array.isArray(v.items) || v.items.length === 0) return null;
+  const base = fresh();
+  const items: Item[] = v.items
+    .slice(0, 50)
+    .filter((it): it is Item => Boolean(it) && typeof it === 'object')
+    .map((it) => ({
+      desc: str((it as Partial<Item>).desc, 300),
+      qty: numSafe((it as Partial<Item>).qty),
+      price: numSafe((it as Partial<Item>).price),
+    }));
+  if (!items.length) return null;
+  const stage: Stage = STAGES.includes(v.stage as Stage) ? (v.stage as Stage) : base.stage;
+  const cur: Cur = v.cur === 'USD' ? 'USD' : 'IDR';
+  const lang: Lang = v.lang === 'en' ? 'en' : 'id';
+  return {
+    no: str(v.no, 60) || base.no,
+    date: /^\d{4}-\d{2}-\d{2}$/.test(str(v.date, 10)) ? str(v.date, 10) : base.date,
+    due: /^\d{4}-\d{2}-\d{2}$/.test(str(v.due, 10)) ? str(v.due, 10) : base.due,
+    client: str(v.client, 200),
+    clientWa: str(v.clientWa, 40),
+    clientEmail: str(v.clientEmail, 120),
+    clientInfo: str(v.clientInfo, 400),
+    items,
+    discount: numSafe(v.discount),
+    discountLabel: str(v.discountLabel, 120),
+    stage,
+    paidBefore: numSafe(v.paidBefore),
+    notes: str(v.notes, 1000),
+    cur,
+    lang,
+  };
+}
+
 const encode = (inv: Inv) => encodeShare(inv);
 function decode(s: string): Inv | null {
-  const v = decodeShare<Partial<Inv>>(s);
-  return v && Array.isArray(v.items) ? { ...fresh(), ...v } : null;
+  return sanitizeInv(decodeShare<unknown>(s));
 }
 
 function totals(inv: Inv) {
@@ -209,16 +250,22 @@ export default function InvoiceApp({ area = 'admin' }: { area?: 'admin' | 'clien
     }
     // Dari halaman brief (#b=...): isi klien & paket otomatis, lalu bersihkan URL
     if (h.startsWith('#b=')) {
-      const v = decodeShare<Partial<Inv>>(h.slice(3));
+      const v = sanitizeInv(decodeShare<unknown>(h.slice(3)));
       if (v) {
-        setInv({ ...fresh(), ...v, items: Array.isArray(v.items) && v.items.length ? v.items : fresh().items });
+        setInv(v);
         window.history.replaceState(null, '', window.location.pathname);
         setMode('edit');
         setMsg('Data klien dan paket diisi dari brief. Cek harga sebelum mengirim.');
         return;
       }
     }
-    try { const raw = localStorage.getItem(DRAFT_KEY); if (raw) setInv({ ...fresh(), ...JSON.parse(raw) }); } catch { /* storage tidak tersedia */ }
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (raw) {
+        const parsed = sanitizeInv(JSON.parse(raw));
+        if (parsed) setInv(parsed);
+      }
+    } catch { /* storage tidak tersedia */ }
     setMode('edit');
   }, [area]);
 
@@ -426,7 +473,7 @@ export default function InvoiceApp({ area = 'admin' }: { area?: 'admin' | 'clien
             {inv.discount > 0 && <button type="button" className="chip" onClick={() => setInv((p) => ({ ...p, discount: 0, discountLabel: '' }))}>Hapus diskon</button>}
             {refCode.trim() && !isValidReferral(refCode) && <span className="inv-promo-bad" role="alert">Kode {refCode.trim()} tidak berlaku.</span>}
           </div>}
-          {cur === 'USD' && <p className="bf-hint">Promo Desember hanya untuk invoice Rupiah. Diskon untuk klien luar bisa diisi manual di bawah.</p>}
+          {cur === 'USD' && <p className="bf-hint">Promo kampanye hanya untuk invoice Rupiah. Diskon untuk klien luar bisa diisi manual di bawah.</p>}
           {promoMsg && <p className="bf-hint" role="status">{promoMsg}</p>}
           <label>Diskon ({curLabel})<input inputMode="numeric" value={shown(inv.discount)} onChange={(e) => set('discount', num(e.target.value))} /></label>
           <label>Keterangan diskon (opsional)<input value={inv.discountLabel ?? ''} placeholder="Contoh: Diskon 20% Landing Page" onChange={(e) => setInv((p) => ({ ...p, discountLabel: e.target.value }))} /></label>

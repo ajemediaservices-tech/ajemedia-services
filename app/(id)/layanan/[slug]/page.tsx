@@ -9,7 +9,7 @@ import { PromoBanner } from '@/components/Promo';
 import { PlanItem, RateItem } from '@/components/Sections';
 import { CtaBanner, FlowSteps, IconCard, PageBanner } from '@/components/PageParts';
 import { plans, rates, SITE_URL, waLink, type IconName } from '@/lib/data';
-import { priceFromLabel } from '@/lib/share';
+import { priceFromLabel, safeJsonLd } from '@/lib/share';
 import { getArticle, getService, getServices } from '@/lib/content';
 
 export const dynamicParams = false;
@@ -126,7 +126,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
       )}
 
       <CtaBanner title="Belum yakin paket mana yang cocok?" />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(ld) }} />
     </SubPage>
   );
 }

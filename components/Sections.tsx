@@ -6,6 +6,7 @@ import { PromoBanner, PromoPrice } from './Promo';
 import {
   bundles, features, plans, settings, promises, rates, steps, testimonials, waLink, siapOnline, SIAP_MONTHS, apps, appsNote,
 } from '@/lib/data';
+import { safeUrl } from '@/lib/share';
 
 /* Judul section rata kiri dengan keterangan di kanan: memberi ritme berbeda dari hero yang besar. */
 function SectionHead({ id, title, lead }: { id?: string; title: string; lead?: string }) {
@@ -72,7 +73,7 @@ export function RateItem({ r }: { r: (typeof rates)[number] }) {
         {r.items.map((it) => <li key={it}>{it}</li>)}
       </ul>
       <OrderButton rate={r.name} className="rate-btn" />
-      {r.demo && <a href={r.demo} className="rate-demo">Lihat contoh {r.name.toLowerCase()}</a>}
+      {safeUrl(r.demo) && <a href={safeUrl(r.demo)} className="rate-demo">Lihat contoh {r.name.toLowerCase()}</a>}
       <NegoLink name={r.name} price={r.price} nego={r.nego} />
     </article>
   );

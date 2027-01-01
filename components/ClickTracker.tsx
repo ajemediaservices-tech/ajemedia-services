@@ -14,7 +14,7 @@ import { useEffect } from 'react';
   nama event ini, jadi semua event masuk ke GA4 tanpa perlu satu tag per tombol.
   Halaman internal tim (invoice, lihat brief, admin, tagihan) tidak dicatat.
 */
-const INTERNAL = /^\/(invoice|brief\/lihat|admin|tagihan)(\/|$)/;
+const INTERNAL = /^\/(invoice|brief\/lihat|admin|mc-admin|tagihan|t)(\/|$)/;
 
 type DL = Record<string, unknown>[];
 

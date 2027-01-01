@@ -9,6 +9,7 @@ import featuresJson from '@/content/features.json';
 import stepsJson from '@/content/steps.json';
 import testimonialsJson from '@/content/testimonials.json';
 import hostingJson from '@/content/hosting.json';
+import { priceFromLabel } from './share';
 
 export type IconName =
   | 'page' | 'user' | 'building' | 'store' | 'cap'
@@ -112,11 +113,6 @@ export const hosting = hostingJson as {
 */
 type SiapItem = { name: string; rate: string; domain: string; hosting: string; price: number; featured?: boolean };
 const siapRaw = (pricingJson as { siapOnline?: { title: string; lead: string; terms: string; items: SiapItem[] } }).siapOnline;
-const toNum = (label: string) => {
-  const s = label.toLowerCase().replace(/rp|\s/g, '');
-  const n = parseFloat(s.replace(/\./g, '').replace(',', '.'));
-  return s.endsWith('jt') ? Math.round(n * 1_000_000) : s.endsWith('rb') ? Math.round(n * 1_000) : Math.round(n);
-};
 export const SIAP_MONTHS = 12;
 export const siapOnline = siapRaw
   ? {
@@ -127,7 +123,8 @@ export const siapOnline = siapRaw
           const dom = hosting.domains.find((x) => x.ext === b.domain);
           const host = hosting.shared.find((x) => x.name === b.hosting);
           if (!rate || !dom || !host) return null;
-          const jasa = toNum(rate.price);
+          const jasa = priceFromLabel(rate.price);
+          if (!jasa) return null;
           const hostYear = host.price * SIAP_MONTHS;
           const normal = jasa + dom.price + hostYear;
           const jasaLeft = b.price - dom.price - hostYear; // yang tersisa untuk jasa (anggap domain tidak gratis)

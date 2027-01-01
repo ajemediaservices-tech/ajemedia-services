@@ -6,6 +6,7 @@ import { RocketMark } from '@/components/Rocket';
 import { FlowSteps, PageBanner } from '@/components/PageParts';
 import { SITE_URL, settings, waLink, type IconName } from '@/lib/data';
 import { getPage } from '@/lib/content';
+import { safeJsonLd, safeUrl } from '@/lib/share';
 
 const page = getPage('tentang');
 const d = page.data as Record<string, unknown>;
@@ -63,7 +64,7 @@ export default function Tentang() {
           <ul className="ab-services">
             {services.map((s) => (
               <li key={s.title}>
-                <Link href={s.href || '/layanan/'} className="ab-service">
+                <Link href={safeUrl(s.href) || '/layanan/'} className="ab-service">
                   <span className="ab-service-icon"><Icon name={s.icon || 'page'} size={26} /></span>
                   <span className="ab-service-title">{s.title}</span>
                   <span className="ab-service-desc">{s.desc}</span>
@@ -142,7 +143,7 @@ export default function Tentang() {
         </dl>
       </section>
 
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(ld) }} />
     </SubPage>
   );
 }

@@ -6,6 +6,7 @@ import PackageSlider from '@/components/en/PackageSlider';
 import { formatDateEn, getEnArticles } from '@/lib/content';
 import { settings, waLink } from '@/lib/data';
 import { en, mailto } from '@/lib/en';
+import { safeUrl } from '@/lib/share';
 
 /*
   Halaman bahasa Inggris untuk klien luar negeri (Singapura, Malaysia, Australia, dan agensi white-label).
@@ -78,9 +79,15 @@ export default function EnglishHome() {
             </div>
 
             <article className="enx-case">
-              <a href={cs.url} target="_blank" rel="noopener noreferrer" className="enx-case-shot" aria-label={`${cs.title}: open the full Search Console report (new tab)`}>
-                <img src={cs.image} alt="Google Search Console performance chart for WFC Hunters" width={1280} height={800} loading="lazy" decoding="async" />
-              </a>
+              {safeUrl(cs.url) ? (
+                <a href={safeUrl(cs.url)} target="_blank" rel="noopener noreferrer" className="enx-case-shot" aria-label={`${cs.title}: open the full Search Console report (new tab)`}>
+                  <img src={cs.image} alt="Google Search Console performance chart for WFC Hunters" width={1280} height={800} loading="lazy" decoding="async" />
+                </a>
+              ) : (
+                <div className="enx-case-shot">
+                  <img src={cs.image} alt="Google Search Console performance chart for WFC Hunters" width={1280} height={800} loading="lazy" decoding="async" />
+                </div>
+              )}
               <div className="enx-case-copy">
                 <p className="enx-tag">{cs.tag}</p>
                 <h3>{cs.title}</h3>
@@ -97,13 +104,14 @@ export default function EnglishHome() {
                     <strong className="is-to">{cs.growth.to}</strong>
                   </p>
                 )}
-                <a href={cs.url} target="_blank" rel="noopener noreferrer" className="enx-link">Open the full report</a>
+                {safeUrl(cs.url) && <a href={safeUrl(cs.url)} target="_blank" rel="noopener noreferrer" className="enx-link">Open the full report</a>}
               </div>
             </article>
 
             {en.work.length > 0 && (
               <ul className="enx-more" aria-label="More projects">
                 {en.work.map((w) => {
+                  const href = safeUrl(w.url);
                   const body = (
                     <>
                       <img src={w.image} alt={`${w.title}: ${w.tag.toLowerCase()} screenshot`} width={160} height={100} loading="lazy" decoding="async" />
@@ -116,8 +124,8 @@ export default function EnglishHome() {
                   );
                   return (
                     <li key={w.title}>
-                      {w.url
-                        ? <a href={w.url} target="_blank" rel="noopener noreferrer" className="enx-more-item" aria-label={`${w.title} (opens in a new tab)`}>{body}</a>
+                      {href
+                        ? <a href={href} target="_blank" rel="noopener noreferrer" className="enx-more-item" aria-label={`${w.title} (opens in a new tab)`}>{body}</a>
                         : <div className="enx-more-item">{body}</div>}
                     </li>
                   );

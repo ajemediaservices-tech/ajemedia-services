@@ -1,8 +1,8 @@
-# ajemedia services: Landing Page
+# ajemedia services
 
 > Helped increase brand awareness and drive business revenue.
 
-Landing page jasa website, Local SEO, Google Ads, dan maintenance. Dibuat dengan **Next.js 14 (App Router) + TypeScript**, CSS murni (tanpa Tailwind), lalu diekspor sebagai **website statis**. Font di-host sendiri lewat `@fontsource`.
+Website resmi **ajemedia services** (jasa website, website custom/aplikasi, Local SEO, Google Ads, dan maintenance) dalam Bahasa Indonesia (`/`) dan Bahasa Inggris (`/en/`). Dibuat dengan **Next.js 14 (App Router) + TypeScript**, CSS murni (tanpa Tailwind), diekspor sebagai **website statis (`out/`)**, dan dijalankan di depan **Cloudflare Workers Static Assets** (`worker.js`). Font di-host sendiri lewat `@fontsource`.
 
 Desain mengikuti aturan anti AI slop: tidak ada statistik/testimoni karangan, kontras teks lolos WCAG AA, alasan tiap keputusan visual ditulis di `app/globals.css`.
 
@@ -14,60 +14,55 @@ cp .env.example .env.local   # isi NEXT_PUBLIC_WA_NUMBER, contoh 6281234567890
 npm run dev                  # buka http://localhost:3000
 ```
 
-Build untuk produksi:
+Validasi konten & build produksi:
 
 ```bash
-npm run build                # hasil statis ada di folder out/
+npm run check                # validasi keamanan & konsistensi content/
+npm run build                # validasi konten + build statis ke folder out/
 npm start                    # cek hasil build di lokal
 ```
 
-## Struktur
+## Struktur utama
 
 ```
 app/
-  layout.tsx       metadata SEO, font Google
-  page.tsx         susunan section
-  globals.css      semua style + responsif
-components/
-  Hero.tsx         hero + maskot roket
-  Navbar.tsx       menu + hamburger di HP
-  ConsultForm.tsx  form "Sudah punya website?" → pilihan jasa → link WhatsApp
-  Sections.tsx     keunggulan, rate card, bulanan, bundling, galeri, testimoni, cara kerja, kontak
-  Rocket.tsx       logo roket, maskot hero, gunung low-poly
-  Icon.tsx         ikon garis
-content/           SEMUA teks, harga, galeri, testimoni (JSON, diedit lewat /admin)
-lib/
-  data.ts          membaca content/*.json dan memberi tipe
-public/admin/      halaman admin (Sveltia CMS) + config.yml
+  (id)/              halaman Bahasa Indonesia (/, /layanan/, /artikel/, /tentang/, /brief/, /invoice/, /tagihan/, /contoh/*)
+  (en)/              halaman Bahasa Inggris (/en/, /en/articles/)
+  globals.css        seluruh style + responsif
+  robots.ts          aturan crawler (memblokir /admin/, /mc-admin/, /invoice/, /tagihan/, /t/, /brief/)
+  sitemap.ts         sitemap dinamis (ID, EN, layanan, artikel, kategori, kota)
+components/          komponen UI, ConsultForm, OrderDialog, BriefApp, InvoiceApp, ClickTracker, demo/*
+content/             SEMUA teks, harga, galeri, testimoni, promo, artikel (JSON & Markdown)
+lib/                 pembaca data (data.ts, content.ts, en.ts, promo.ts), SEO (seo.ts), utilitas aman (share.ts)
+public/admin/        halaman admin (Sveltia CMS) + config.yml
+tina/                konfigurasi TinaCMS opsional untuk editor demo MC (/mc-admin/)
+scripts/             validate-content.mjs (cek konten) & tina-build.mjs
+worker.js            Cloudflare Worker: redirect 301 kanonis, header keamanan, Basic Auth admin, short-link invoice KV
+wrangler.jsonc       konfigurasi deploy Cloudflare Workers + static assets + KV TAGIHAN
 ```
+
+## Keamanan & Pengaturan Cloudflare Workers
+
+`worker.js` berjalan di depan seluruh file statis (`run_worker_first: true`) untuk menangani:
+
+1. **Redirect 301 kanonis**: `http://` dan `www.` otomatis dialihkan ke `https://ajemediaservices.com`.
+2. **Header keamanan global**: `Strict-Transport-Security` (HTTPS kanonis), `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, dan `Permissions-Policy`.
+3. **Proteksi halaman internal (HTTP Basic Auth)**: `/admin/`, `/invoice/`, `/brief/lihat/`, dan `/api/tagihan` terkunci *fail-closed* dengan perbandingan `SHA-256` + `timingSafeEqual`.
+   - Wajib atur secret **`ADMIN_USER`** dan **`ADMIN_PASSWORD`** di **Cloudflare Dashboard > Workers > `ajemedia-services` > Settings > Variables and Secrets**.
+4. **Link invoice pendek (`/t/<kode>`)**: disimpan di Cloudflare KV binding **`TAGIHAN`** dengan masa berlaku 1 tahun, proteksi CSRF (`Origin`, `Sec-Fetch-Site`, `Content-Type: application/json`), dan batas ukuran payload.
+5. **Privasi repositori**: disarankan menjadikan repositori GitHub ini **Private** karena `content/invoice.json` memuat nomor rekening bank dan `content/promo.json` memuat kode referral. Sveltia CMS dan Cloudflare Workers tetap berfungsi penuh dengan repo private.
 
 ## Halaman admin (edit tanpa coding)
 
-Buka `https://ajemediaservices.com/admin`, pilih **Sign In Using Access Token**, lalu tempel token GitHub.
+Buka `https://ajemediaservices.com/admin`, masukkan login Basic Auth Cloudflare, lalu pilih **Sign In Using Access Token** dan tempel token GitHub.
 
-Membuat token (sekali saja): GitHub, Settings, Developer settings, Personal access tokens, **Fine-grained tokens**, Generate new token.
-Repository access: **Only select repositories**, pilih `ajemedia-services`. Permissions: **Contents: Read and write**. Simpan tokennya di tempat aman.
+Membuat token (sekali saja): GitHub > Settings > Developer settings > Personal access tokens > **Fine-grained tokens** > Generate new token.
+Repository access: **Only select repositories**, pilih `ajemedia-services`. Permissions: **Contents: Read and write**.
 
-Setiap klik Simpan di admin = 1 commit ke `main`, lalu Cloudflare build ulang (1 sampai 3 menit).
-Yang bisa diedit: galeri (termasuk upload screenshot), rate card, layanan bulanan, bundling, nomor WhatsApp, catatan harga, testimoni, form konsultasi, keunggulan, cara kerja.
-Desain dan tata letak tetap diubah lewat kode.
-
+Setiap klik Simpan di admin = 1 commit ke `main`, lalu Cloudflare build ulang (1–3 menit).
 Kalau menambah kategori galeri baru, ubah di dua tempat: `galleryCategories` di `lib/data.ts` dan `options` kategori di `public/admin/config.yml`.
-
-## Yang perlu diisi sebelum online
-
-Semua bisa diisi lewat `/admin` (atau langsung di `content/*.json`):
-
-1. **Nomor WhatsApp**: Pengaturan di admin (cadangan: variabel build `NEXT_PUBLIC_WA_NUMBER`). Semua tombol "Pilih", "Jadwalkan Zoom", dan "Chat WhatsApp" membuka WhatsApp dengan pesan otomatis sesuai pilihan klien. Kalau nomor masih kosong, tombol hanya scroll ke bagian kontak.
-2. **Paket Tugas Kuliah**: ganti `[HARGA]` dan `[WAKTU]` di Rate Card dan Form Konsultasi.
-3. **Testimoni**: isi menu Testimoni dengan kutipan asli klien (minta izin untuk menampilkan nama). Selama masih kosong, section dan menu Testimoni otomatis disembunyikan, supaya tidak ada testimoni palsu yang tampil.
-4. **Galeri**: tambah proyek dan upload screenshot lewat menu Galeri. Isi Link kalau proyeknya bisa dikunjungi.
 
 ## Deploy
 
-Karena hasilnya statis (`out/`), bisa di-hosting di Netlify, Cloudflare Pages, atau Vercel.
-
-- **Netlify / Cloudflare Pages**: build command `npm run build`, publish directory `out`.
-- **Vercel**: impor repo, otomatis terdeteksi sebagai Next.js.
-
-Catatan: cek ketentuan paket gratis hosting yang dipilih. Paket gratis Vercel (Hobby) ditujukan untuk penggunaan non-komersial, sedangkan website jasa ini komersial.
+Dideploy ke **Cloudflare Workers** menggunakan `wrangler.jsonc` (`npm run build`, aset statis dari `out/`).
+Untuk mengaktifkan editor visual demo MC (`/mc-admin/`), tambahkan build variables `NEXT_PUBLIC_TINA_CLIENT_ID` dan `TINA_TOKEN` dari TinaCloud (jika kosong, build tetap berjalan normal tanpa `/mc-admin/`).

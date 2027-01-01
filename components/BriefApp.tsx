@@ -160,15 +160,43 @@ export default function BriefApp({ area = 'form' }: { area?: 'form' | 'team' }) 
   }, []);
 
   useEffect(() => {
+    const str = (v: unknown, max = 1000) => (typeof v === 'string' ? v.slice(0, max) : '');
+    const arr = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string').slice(0, 30).map((x) => x.slice(0, 120)) : []);
+    const sanitize = (raw: unknown): Brief | null => {
+      if (!raw || typeof raw !== 'object') return null;
+      const v = raw as Partial<Brief>;
+      return {
+        business: str(v.business, 200), field: str(v.field, 200), city: str(v.city, 150),
+        about: str(v.about), products: str(v.products), audience: str(v.audience), edge: str(v.edge),
+        links: str(v.links, 500), pic: str(v.pic, 150), wa: str(v.wa, 40), email: str(v.email, 150),
+        goal: str(v.goal, 200), action: str(v.action, 300), pkg: str(v.pkg, 200),
+        pages: arr(v.pages), features: arr(v.features), assets: arr(v.assets),
+        copy: str(v.copy, 200), drive: str(v.drive, 500), refs: str(v.refs),
+        mood: arr(v.mood), avoid: str(v.avoid, 500),
+        hasDomain: str(v.hasDomain, 60), domain: str(v.domain, 200),
+        deadline: /^\d{4}-\d{2}-\d{2}$/.test(str(v.deadline, 10)) ? str(v.deadline, 10) : '',
+        extras: arr(v.extras),
+        zoomDate: /^\d{4}-\d{2}-\d{2}$/.test(str(v.zoomDate, 10)) ? str(v.zoomDate, 10) : '',
+        zoomTime: str(v.zoomTime, 20), notes: str(v.notes), agree: Boolean(v.agree),
+      };
+    };
+
     const h = window.location.hash;
     // Link brief lama (/brief/#d=...) dibuka di halaman tim yang dikunci
     if (area === 'form' && h.startsWith('#d=')) { window.location.replace(`/brief/lihat/${h}`); return; }
     if (area === 'team') {
-      const v = h.startsWith('#d=') ? decodeShare<Brief>(h.slice(3)) : null;
-      if (v && typeof v.business === 'string') { setB({ ...empty(), ...v }); setMode('view'); } else setMode('bad');
+      const raw = h.startsWith('#d=') ? decodeShare<unknown>(h.slice(3)) : null;
+      const v = raw && typeof (raw as Partial<Brief>).business === 'string' ? sanitize(raw) : null;
+      if (v) { setB(v); setMode('view'); } else setMode('bad');
       return;
     }
-    try { const raw = localStorage.getItem(DRAFT_KEY); if (raw) setB({ ...empty(), ...JSON.parse(raw) }); } catch { /* storage tidak tersedia */ }
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (raw) {
+        const parsed = sanitize(JSON.parse(raw));
+        if (parsed) setB(parsed);
+      }
+    } catch { /* storage tidak tersedia */ }
     setMode('form');
   }, [area]);
 

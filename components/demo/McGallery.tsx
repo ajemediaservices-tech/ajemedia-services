@@ -44,7 +44,7 @@ function InstagramEmbed({ code, title }: { code: string; title: string }) {
       try {
         const m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
         const h = Number(m?.details?.height);
-        if (m?.type === 'MEASURE' && h > 100) setHeight(Math.ceil(h));
+        if (m?.type === 'MEASURE' && h > 100) setHeight(Math.min(Math.ceil(h), 1400));
       } catch { /* pesan lain dari Instagram, abaikan */ }
     };
     window.addEventListener('message', onMsg);
@@ -116,6 +116,7 @@ export function McGallery({ items }: { items: GalleryItem[] }) {
   };
   const cur = open !== null ? items[open] : null;
   const curKind = cur ? kind(cur) : null;
+  const curIg = cur ? igCode(cur.video) : undefined;
 
   return (
     <>
@@ -161,8 +162,8 @@ export function McGallery({ items }: { items: GalleryItem[] }) {
               <p className="mc-gal-event">{[cur.event, cur.role].filter(Boolean).join(' · ')}</p>
               {cur.quote && <blockquote>{cur.quote}</blockquote>}
               {cur.client && <p className="mc-gal-who">{cur.client}</p>}
-              {curKind === 'ig' && (
-                <a className="mc-lb-link" href={cur.video} target="_blank" rel="noopener noreferrer">Video tidak muncul? Buka di Instagram</a>
+              {curKind === 'ig' && curIg && (
+                <a className="mc-lb-link" href={`https://www.instagram.com/p/${curIg}/`} target="_blank" rel="noopener noreferrer">Video tidak muncul? Buka di Instagram</a>
               )}
             </div>
             <div className="mc-lb-nav">

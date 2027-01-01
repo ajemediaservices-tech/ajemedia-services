@@ -1,21 +1,12 @@
 import { plans, rates, SITE_URL, WA_NUMBER } from '@/lib/data';
-
-// "Rp990rb" -> 990000, "Rp1,49jt" -> 1490000. Harga yang belum pasti ([HARGA]) dilewati.
-function toRupiah(label: string): number | undefined {
-  const m = label.replace(/\s/g, '').match(/^Rp([\d.,]+)(rb|jt)?/i);
-  if (!m) return undefined;
-  const n = parseFloat(m[1].replace(/\./g, '').replace(',', '.'));
-  if (Number.isNaN(n)) return undefined;
-  const unit = m[2]?.toLowerCase();
-  return Math.round(unit === 'jt' ? n * 1_000_000 : unit === 'rb' ? n * 1_000 : n);
-}
+import { priceFromLabel } from '@/lib/share';
 
 function offer(name: string, description: string, price: string) {
-  const value = toRupiah(price);
+  const value = priceFromLabel(price);
   return {
     '@type': 'Offer',
     itemOffered: { '@type': 'Service', name, description },
-    ...(value ? { priceSpecification: { '@type': 'PriceSpecification', price: value, priceCurrency: 'IDR', minPrice: value } } : {}),
+    ...(value > 0 ? { priceSpecification: { '@type': 'PriceSpecification', price: value, priceCurrency: 'IDR', minPrice: value } } : {}),
   };
 }
 

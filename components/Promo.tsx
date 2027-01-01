@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { afterCut, discountFor, discountPromo, isActive, promoTerms, referralPromo, shortDate } from '@/lib/promo';
+import { afterCut, discountFor, discountPromo, isActive, promoBannerTitle, promoTerms, referralPromo, shortDate } from '@/lib/promo';
 
 const rp = (n: number) => 'Rp' + n.toLocaleString('id-ID');
 
@@ -38,7 +38,7 @@ export function PromoBanner() {
     <div className="promo-banner" role="note">
       <span className="promo-banner-icon" aria-hidden="true">%</span>
       <div>
-        <p className="promo-banner-title">Promo Desember</p>
+        <p className="promo-banner-title">{promoBannerTitle}</p>
         <ul>
           {disc && <li><strong>{disc.title}</strong> untuk {disc.packages.join(' dan ')}, sampai {shortDate(disc.end)}.</li>}
           {ref && <li><strong>{ref.title}</strong> dengan kode referral untuk semua paket website, sampai {shortDate(ref.end)}.</li>}
